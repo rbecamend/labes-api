@@ -1,0 +1,103 @@
+{
+  "SIE_TDI_2022_2025_recorte_preliminar.csv": {
+    "sha256_preliminar": "c56e3ec44530df30f463dad9f9041281e6d780b8322856d17e67afe66d57a90d",
+    "chaves_preliminares": 1258,
+    "chaves_locais": 1258,
+    "comparadas": 1258,
+    "duplicadas_preliminar": [],
+    "duplicadas_local": [],
+    "ausentes_preliminar": [],
+    "extras_preliminar": [],
+    "campos_comparados": 25160,
+    "diferencas_valores": 0,
+    "exemplos": []
+  },
+  "SIE_TDI_2022_2025_normalizado.csv": {
+    "sha256_preliminar": "71ded0cc9a64273f1bbde58b3de67454d51beb5ee445300d3cef7068d58c2a58",
+    "chaves_preliminares": 21386,
+    "chaves_locais": 21386,
+    "comparadas": 21386,
+    "duplicadas_preliminar": [],
+    "duplicadas_local": [],
+    "ausentes_preliminar": [],
+    "extras_preliminar": [],
+    "campos_comparados": 171088,
+    "diferencas_valores": 0,
+    "exemplos": []
+  },
+  "SIE_TDI_2022_2025_cobertura.csv": {
+    "sha256_preliminar": "222b59f0e4003d4e81779e117346aca921a7f1829f8d2856369ca0fb65dd9a56",
+    "chaves_preliminares": 1224,
+    "chaves_locais": 1224,
+    "comparadas": 1224,
+    "duplicadas_preliminar": [],
+    "duplicadas_local": [],
+    "ausentes_preliminar": [],
+    "extras_preliminar": [],
+    "campos_comparados": 6120,
+    "diferencas_valores": 0,
+    "exemplos": []
+  },
+  "SIE_TDI_auditoria_2022_2025.json": {
+    "sha256_preliminar": "bf6b586692d754cca13a4f275c8f93d318d4190a2e285b600e22f1f9a0801589",
+    "chaves_preliminares": 6,
+    "chaves_locais": 6,
+    "comparadas": 6,
+    "duplicadas_preliminar": [],
+    "duplicadas_local": [],
+    "ausentes_preliminar": [],
+    "extras_preliminar": [],
+    "campos_comparados": 76,
+    "diferencas_valores": 4,
+    "exemplos": [
+      {
+        "chave": [
+          "2022"
+        ],
+        "campo": "notas_posicao",
+        "preliminar": [
+          65558
+        ],
+        "local": [
+          65559
+        ]
+      },
+      {
+        "chave": [
+          "2023"
+        ],
+        "campo": "notas_posicao",
+        "preliminar": [
+          65582
+        ],
+        "local": [
+          65583
+        ]
+      },
+      {
+        "chave": [
+          "2024"
+        ],
+        "campo": "notas_posicao",
+        "preliminar": [
+          65544
+        ],
+        "local": [
+          65545
+        ]
+      },
+      {
+        "chave": [
+          "2025"
+        ],
+        "campo": "notas_posicao",
+        "preliminar": [
+          65618
+        ],
+        "local": [
+          65619
+        ]
+      }
+    ]
+  }
+}
