@@ -1,0 +1,19 @@
+{
+  "resultado": "aprovado",
+  "inicio_utc": "2026-11-30T17:01:30.485231+00:00",
+  "fim_utc": "2026-11-30T17:02:01.796384+00:00",
+  "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "carga": {
+    "2022": 5185,
+    "2023": 5406,
+    "2024": 5389,
+    "2025": 5406
+  },
+  "medidas": 21386,
+  "municipios": 22,
+  "checksum_infraestrutura_antes": "6500667b2ac00c8247166c2ce5846f52",
+  "checksum_infraestrutura_depois": "6500667b2ac00c8247166c2ce5846f52",
+  "pipeline_commit": "5ee039b1cf62aaaf9cafe3a3ac75024c5c8afd39",
+  "integracao_commit": "ac665104e4146ba6e148b99721aafa4f86b4895d",
+  "limite": "Carga no Docker local. O horário desta execução é evidência operacional, não substitui metadado persistido de carga na fonte."
+}

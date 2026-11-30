@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.886" timestamp="2026-11-30T14:03:17.098569-03:00" hostname="rebeca-pc"><testcase classname="tests.routes.test_dad04_conciliacao_oficial" name="test_http_compara_serie_e_oraculo_sintetico_independente" time="0.010"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">async def test_http_compara_serie_e_oraculo_sintetico_independente():
+        a, b = 9990001, 9990002
+        records = [
+            row(SCHOOL, 2022, a, [1, 1, 0] + [None] * 14),
+            row(99000002, 2022, a, [1, 0, 0] + [None] * 14),
+            row(99000003, 2022, a, [None] * 17),
+            row(99000004, 2022, b, [1] * 17),
+            row(SCHOOL, 2023, a, [None] * 17),
+            row(99000005, 2023, a, [1] * 17),
+            row(SCHOOL, 2024, b, [1] * 17),
+            row(99000006, 2024, b, [0] * 17),
+            row(99000007, 2024, b, [1, 1, 0] + [None] * 14),
+            row(SCHOOL, 2025, b, [0] * 17),
+        ]
+        repository = ControlledRepository(records)
+        response = await request(repository)
+
+&gt;       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/routes/test_dad04_conciliacao_oficial.py:188: AssertionError</failure></testcase><testcase classname="tests.routes.test_dad04_conciliacao_oficial" name="test_http_preserva_ano_sem_observacao_e_sem_pares_validos" time="0.005"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">async def test_http_preserva_ano_sem_observacao_e_sem_pares_validos():
+        records = [
+            row(SCHOOL, 2022, 9990001, [1] * 17),
+            row(99000002, 2022, 9990001, [None] * 17),
+            row(SCHOOL, 2024, 9990001, [0] * 17),
+            row(99000003, 2024, 9990001, [1] * 17),
+        ]
+        repository = ControlledRepository(records)
+        response = await request(repository)
+&gt;       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/routes/test_dad04_conciliacao_oficial.py:216: AssertionError</failure></testcase><testcase classname="tests.services.test_conectividade_service" name="test_escolas_hover_traz_pibid_e_ideb" time="0.149"><failure message="AssertionError: assert '7' == 7">fake_repo_full = &lt;tests.services.conftest.FakeConectividadeRepository object at 0x7aad9f744e60&gt;
+
+    async def test_escolas_hover_traz_pibid_e_ideb(fake_repo_full):
+        service = ConectividadeService(fake_repo_full)
+        grafico = (await service.build_painel_escolas(ano=2024, municipios=None))["grafico"]
+        bar_traces = [t for t in grafico["plotly"]["data"] if t.get("type") == "bar"]
+        # customdata da 1ª barra, 1ª escola (Escola A, co_entidade 101): PIBID + IDEB.
+        cd_escola_a = bar_traces[0]["customdata"][0]
+        # índices: [rotulo, possui, ano, subprojeto, bolsistas, ideb_texto]
+        assert cd_escola_a[3] == "Matemática / Física"
+&gt;       assert cd_escola_a[4] == 7
+E       AssertionError: assert '7' == 7
+
+tests/services/test_conectividade_service.py:228: AssertionError</failure></testcase></testsuite></testsuites>

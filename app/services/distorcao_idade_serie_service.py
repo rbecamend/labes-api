@@ -1,0 +1,129 @@
+from dataclasses import asdict
+
+from pydantic import ValidationError
+from app.core.exceptions import AppError, NotFoundError, SourceDataInconsistentError, WarehouseUnavailableError
+from app.domain.distorcao_idade_serie import (
+    ANOS_TDI, CATALOGO_TDI, DependenciaTdi, FONTE_TDI_NOME, FONTE_TDI_URL,
+    INDICADORES_TDI, LocalizacaoTdi, POR_CAMPO_INEP,
+)
+from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
+from app.schemas.distorcao_idade_serie import FiltrosTdiResponse, TaxaTdi, VisaoGeralTdiResponse
+
+
+class FiltroTdiInvalidoError(AppError):
+    status_code = 422
+    code = 'validation_error'
+
+
+def _fonte(anos):
+    return dict(nome=FONTE_TDI_NOME, url=FONTE_TDI_URL, anos_referencia=anos, data_carga=None)
+
+
+class DistorcaoIdadeSerieService:
+    def __init__(self, repository: DistorcaoIdadeSerieRepository):
+        self._repository = repository
+
+    async def _municipio(self, codigo):
+        municipio = await self._repository.find_municipio(codigo)
+        if municipio is None:
+            raise NotFoundError(f'Município {codigo} não encontrado no recorte do SIE.')
+        return municipio
+
+    @staticmethod
+    def _validar_ano(ano, anos):
+        if ano not in ANOS_TDI or ano not in anos:
+            raise FiltroTdiInvalidoError('Ano não disponível para a Distorção Idade-Série.')
+
+    async def build_filtros(self, *, co_municipio=None, ano=None) -> FiltrosTdiResponse:
+        if co_municipio is not None:
+            await self._municipio(co_municipio)
+        anos = await self._repository.find_anos_disponiveis()
+        if not anos:
+            raise WarehouseUnavailableError('Nenhum exercício TDI está carregado no recorte do SIE.')
+        if ano is not None:
+            self._validar_ano(ano, anos)
+        registros = await self._repository.find_disponibilidade(co_municipio=co_municipio, ano=ano)
+        municipios = {}
+        for r in registros:
+            if (r['indicador'] not in POR_CAMPO_INEP or r['dependencia'] not in DependenciaTdi
+                    or r['localizacao'] not in LocalizacaoTdi):
+                raise SourceDataInconsistentError('Catálogo TDI contém dimensões desconhecidas.')
+            municipios[r['co_municipio']] = r['no_municipio']
+        campos = {r['indicador'] for r in registros}
+        catalogo = []
+        for ordem, indicador in enumerate(CATALOGO_TDI, 1):
+            if indicador.campo_inep in campos:
+                catalogo.append({**asdict(indicador), 'ordem': ordem})
+        data = dict(
+            municipios=[dict(co_municipio=c, no_municipio=municipios[c]) for c in sorted(municipios)],
+            anos=sorted({r['ano'] for r in registros}),
+            dependencias=[d.value for d in DependenciaTdi if d.value in {r['dependencia'] for r in registros}],
+            localizacoes=[l.value for l in LocalizacaoTdi if l.value in {r['localizacao'] for r in registros}],
+            indicadores=catalogo, fonte=_fonte(anos),
+        )
+        return FiltrosTdiResponse(descricao='filtros_distorcao_idade_serie', data=data)
+
+    async def build_visao_geral(self, *, co_municipio: int, ano=None,
+                               dependencia='Total', localizacao='Total', indicadores=None) -> VisaoGeralTdiResponse:
+        if dependencia not in DependenciaTdi or localizacao not in LocalizacaoTdi:
+            raise FiltroTdiInvalidoError('Dependência administrativa ou localização inválida.')
+        selecionados = list(INDICADORES_TDI) if indicadores is None else list(indicadores)
+        if (not selecionados or len(selecionados) != len(set(selecionados))
+                or any(chave not in INDICADORES_TDI for chave in selecionados)):
+            raise FiltroTdiInvalidoError('Selecione de 1 a 17 indicadores conhecidos, sem repetições.')
+        # Ordem comum às telas, independente da ordem dos parâmetros repetidos.
+        selecionados = [i.chave for i in CATALOGO_TDI if i.chave in selecionados]
+        municipio = await self._municipio(co_municipio)
+        anos = await self._repository.find_anos_disponiveis()
+        if not anos:
+            raise WarehouseUnavailableError('Nenhum exercício TDI está carregado no recorte do SIE.')
+        ano = max(anos) if ano is None else ano
+        self._validar_ano(ano, anos)
+        registros = await self._repository.find_taxas(
+            co_municipio=co_municipio, ano=ano, dependencia=dependencia, localizacao=localizacao,
+            indicadores=[INDICADORES_TDI[chave].campo_inep for chave in selecionados],
+        )
+        por_indicador = {}
+        for r in registros:
+            campo = r['indicador']
+            if (campo not in POR_CAMPO_INEP or POR_CAMPO_INEP[campo].chave not in selecionados
+                    or campo in por_indicador or r['co_municipio'] != co_municipio
+                    or r['ano'] != ano or r['dependencia'] != dependencia or r['localizacao'] != localizacao):
+                raise SourceDataInconsistentError('Chave duplicada ou recorte TDI inconsistente.')
+            por_indicador[campo] = r
+        taxas = []
+        precisao = 1
+        for chave in selecionados:
+            registro = por_indicador.get(INDICADORES_TDI[chave].campo_inep)
+            if registro is None:
+                taxas.append(TaxaTdi(indicador=chave, taxa_percentual=None, estado='sem_registro',
+                                     valor_original=None, proveniencia=None))
+                continue
+            try:
+                estados = {'disponivel': 'disponivel', 'sem_taxa_publicada': 'nao_informado'}
+                estado = estados[registro['disponibilidade']]
+                taxa = TaxaTdi(
+                    indicador=chave, taxa_percentual=registro['taxa'], estado=estado,
+                    valor_original=registro['valor_original'],
+                    proveniencia={k: registro[k] for k in ('sha256', 'origem', 'arquivo', 'planilha', 'linha')},
+                )
+            except (ValidationError, KeyError, ArithmeticError) as exc:
+                raise SourceDataInconsistentError('Taxa, disponibilidade ou proveniência TDI inconsistente.') from exc
+            if taxa.taxa_percentual is not None:
+                precisao = max(precisao, -taxa.taxa_percentual.normalize().as_tuple().exponent)
+            taxas.append(taxa)
+        return VisaoGeralTdiResponse(
+            descricao='visao_geral_distorcao_idade_serie_municipio',
+            data=dict(municipio=municipio,
+                      filtros=dict(ano=ano, dependencia=dependencia, localizacao=localizacao, indicadores=selecionados),
+                      taxas=taxas, fonte=_fonte(anos),
+                      metodologia=dict(
+                          versao='distorcao-idade-serie-v1-provisoria', homologada=False,
+                          definicao='Percentual de matrículas de estudantes com idade pelo menos dois anos superior à recomendada para a série.',
+                          precisao_casas_decimais=precisao,
+                          avisos=['Taxas oficiais do INEP, apresentadas sem recálculo.',
+                                  'Total e Pública são agregados oficiais; não são médias das redes.',
+                                  'Ausência de taxa e combinação sem registro não equivalem a zero.',
+                                  'Data de carga não fornecida pelo contrato atual da DAD10.'],
+                      )),
+        )

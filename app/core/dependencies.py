@@ -13,10 +13,12 @@ from app.core.config import settings
 from app.repositories.acessibilidade_repository import AcessibilidadeRepository
 from app.repositories.conectividade_repository import ConectividadeRepository
 from app.repositories.infraestrutura_repository import InfraestruturaRepository
+from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
 from app.services.acessibilidade_service import AcessibilidadeService
 from app.services.conectividade_service import ConectividadeService
 from app.services.filtros_service import FiltrosService
 from app.services.infraestrutura_service import InfraestruturaService
+from app.services.distorcao_idade_serie_service import DistorcaoIdadeSerieService
 
 
 async_engine = create_async_engine(
@@ -97,6 +99,16 @@ def get_filtros_service(
     return FiltrosService(repository)
 
 
+def get_distorcao_idade_serie_repository() -> DistorcaoIdadeSerieRepository:
+    return DistorcaoIdadeSerieRepository(SessionLocal, semaphore=warehouse_query_semaphore)
+
+
+def get_distorcao_idade_serie_service(
+    repository: DistorcaoIdadeSerieRepository = Depends(get_distorcao_idade_serie_repository),
+) -> DistorcaoIdadeSerieService:
+    return DistorcaoIdadeSerieService(repository)
+
+
 __all__ = [
     "get_current_user",
     "get_warehouse_session",
@@ -107,6 +119,8 @@ __all__ = [
     "get_infraestrutura_repository",
     "get_infraestrutura_service",
     "get_filtros_service",
+    "get_distorcao_idade_serie_repository",
+    "get_distorcao_idade_serie_service",
     "async_engine",
     "SessionLocal",
     "warehouse_query_semaphore",
