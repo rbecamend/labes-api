@@ -9,7 +9,7 @@ for chave in ('DB_USER', 'DB_PASS', 'DB_NAME'):
     os.environ.setdefault(chave, 'test')
 os.environ.setdefault('DB_HOST', 'localhost')
 
-from app.models.distorcao_idade_serie import dim_municipio, fato_tdi_municipal
+from app.models.distorcao_idade_serie import dim_municipio, fato_tdi_municipal, tdi_carga_municipal
 from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
 
 AMOSTRAS = json.loads(Path(__file__).with_name('amostras_dad09.json').read_text())['amostras']
@@ -57,6 +57,7 @@ def banco():
         conn.exec_driver_sql("ATTACH DATABASE ':memory:' AS gold")
         dim_municipio.create(conn)
         fato_tdi_municipal.create(conn)
+        tdi_carga_municipal.create(conn)
         municipios = {a['co_municipio']: a['no_municipio'] for a in AMOSTRAS}
         municipios[1501402] = 'Belém'  # Município da dimensão sem células na amostra.
         conn.execute(insert(dim_municipio), [dict(co_municipio=k, no_municipio=v) for k, v in municipios.items()])

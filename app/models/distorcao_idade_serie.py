@@ -1,5 +1,5 @@
 """Mapeamento de leitura da view DAD10; não cria objetos no banco."""
-from sqlalchemy import Column, Integer, Numeric, String, Table
+from sqlalchemy import Column, DateTime, Integer, Numeric, String, Table
 from app.models.acessibilidade import dim_municipio, gold_metadata
 
 fato_tdi_municipal = Table(
@@ -13,4 +13,10 @@ fato_tdi_municipal = Table(
     Column('planilha', String), Column('linha', Integer),
 )
 
-__all__ = ['fato_tdi_municipal', 'dim_municipio']
+tdi_carga_municipal = Table(
+    'tdi_carga_municipal', gold_metadata,
+    Column('co_municipio', Integer), Column('ano', Integer),
+    Column('carregado_em', DateTime(timezone=True)),
+)
+
+__all__ = ['fato_tdi_municipal', 'tdi_carga_municipal', 'dim_municipio']

@@ -35,3 +35,16 @@ SELECT m.co_municipio, d.no_municipio, m.ano, m.localizacao, m.dependencia,
 FROM silver.tdi_municipal m
 JOIN silver.tdi_fonte f USING (ano, sha256)
 JOIN gold.dim_municipio d USING (co_municipio);
+
+-- Sem backfill: uma carga antiga não recebe uma data inventada pela migração.
+CREATE TABLE IF NOT EXISTS silver.tdi_carga_municipal (
+    co_municipio integer NOT NULL REFERENCES gold.dim_municipio(co_municipio),
+    ano integer NOT NULL,
+    carregado_em timestamptz NOT NULL,
+    PRIMARY KEY (co_municipio, ano)
+);
+
+CREATE OR REPLACE VIEW gold.tdi_carga_municipal AS
+SELECT c.co_municipio, c.ano, c.carregado_em
+FROM silver.tdi_carga_municipal c
+JOIN gold.dim_municipio d USING (co_municipio);

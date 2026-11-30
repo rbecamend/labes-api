@@ -1,7 +1,7 @@
 {
   "resultado": "aprovado",
-  "inicio_utc": "2026-11-30T17:01:30.485231+00:00",
-  "fim_utc": "2026-11-30T17:02:01.796384+00:00",
+  "inicio_utc": "2026-11-30T17:16:49.463450+00:00",
+  "fim_utc": "2026-11-30T17:17:22.179385+00:00",
   "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
   "carga": {
     "2022": 5185,
@@ -11,9 +11,15 @@
   },
   "medidas": 21386,
   "municipios": 22,
+  "recortes_com_data_carga": 88,
+  "data_carga_utc_min": "2026-11-30T17:17:20.885498+00:00",
+  "data_carga_utc_max": "2026-11-30T17:17:21.235802+00:00",
+  "checksum_taxas_antes": "23a3ebe03187174b67938f07d3c57ac5",
+  "checksum_taxas_depois": "23a3ebe03187174b67938f07d3c57ac5",
   "checksum_infraestrutura_antes": "6500667b2ac00c8247166c2ce5846f52",
   "checksum_infraestrutura_depois": "6500667b2ac00c8247166c2ce5846f52",
-  "pipeline_commit": "5ee039b1cf62aaaf9cafe3a3ac75024c5c8afd39",
-  "integracao_commit": "ac665104e4146ba6e148b99721aafa4f86b4895d",
-  "limite": "Carga no Docker local. O horário desta execução é evidência operacional, não substitui metadado persistido de carga na fonte."
+  "pipeline_base_commit": "5ee039b1cf62aaaf9cafe3a3ac75024c5c8afd39",
+  "pipeline_sha256": "c26f212f17a5364869cb5d6b4834f0c4454493998af12c1603cf5d0f7fe12fda",
+  "ddl_sha256": "d8348fed5535108b0668ef6e57c3c1047f577a3faeaac975b52b1f5ab26f6316",
+  "limite": "Carga exclusiva no Docker local; demais ambientes precisam executar o pipeline atualizado."
 }

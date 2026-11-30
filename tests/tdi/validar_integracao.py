@@ -62,13 +62,14 @@ async def snapshot(conn):
     return fingerprint([r['payload'] for r in rows])
 
 
-async def reconciliar_api(cliente, referencia, esperados, municipios):
+async def reconciliar_api(cliente, referencia, esperados, municipios, datas_carga):
     from app.domain.distorcao_idade_serie import CATALOGO_TDI, DependenciaTdi, LocalizacaoTdi
 
     base = '/distorcao-idade-serie'
     resposta = await cliente.get(base + '/filtros')
     conferir(resposta.status_code == 200, 'Catálogo indisponível')
     catalogo = resposta.json()['data']
+    conferir(catalogo['fonte']['data_carga'] == max(datas_carga.values()), 'Data do catálogo global divergente')
     conferir(catalogo['municipios'] == municipios, 'Municípios do catálogo divergentes')
     conferir(catalogo['anos'] == sorted(map(int, referencia)), 'Anos do catálogo divergentes')
     conferir(catalogo['dependencias'] == [d.value for d in DependenciaTdi], 'Redes divergentes')
@@ -92,7 +93,7 @@ async def reconciliar_api(cliente, referencia, esperados, municipios):
                  localizacao=localizacao, indicadores=[i.chave for i in CATALOGO_TDI]),
                  f'Filtros divergentes: {recorte}')
         conferir(len(data['taxas']) == 17, f'Quantidade de indicadores divergente: {recorte}')
-        conferir(data['fonte']['data_carga'] is None, 'Data de carga não verificável')
+        conferir(data['fonte']['data_carga'] == datas_carga[(codigo, ano)], 'Data de carga do município/ano divergente')
         fatos, ausentes, zeros, marcadores = [], 0, 0, 0
         for indicador, taxa in zip(CATALOGO_TDI, data['taxas'], strict=True):
             chave = (*recorte, indicador.campo_inep)
@@ -152,6 +153,8 @@ async def reconciliar_api(cliente, referencia, esperados, municipios):
             conferir(response.status_code == 200, 'Filtro municipal indisponível')
             data = response.json()['data']
             conferir(data['anos'] == [ano] and data['municipios'] == [m], 'Filtro municipal divergente')
+            conferir(data['fonte']['data_carga'] == datas_carga[(m['co_municipio'], ano)],
+                     'Data de carga do catálogo filtrado divergente')
     response = await cliente.get(base + '/municipios/1500107')
     conferir(response.status_code == 200 and response.json()['data']['filtros']['ano'] == 2025,
              'Ano padrão divergente')
@@ -229,9 +232,14 @@ async def validar(args):
         async with engine.connect() as session:
             readonly = await session.scalar(text("SHOW transaction_read_only"))
             versao = await session.scalar(text('SHOW server_version'))
+            cargas = (await session.execute(text('SELECT co_municipio,ano,carregado_em FROM gold.tdi_carga_municipal'))).mappings().all()
+        datas_carga = {(r['co_municipio'], r['ano']): r['carregado_em'].astimezone(timezone.utc).date().isoformat()
+                      for r in cargas}
+        conferir(set(datas_carga) == {(r[0], int(ano)) for r in dim for ano in referencia},
+                 'Metadados de carga incompletos para os 22 municípios e quatro anos')
         conferir(readonly == 'on', 'API precisa de conexões somente leitura')
         async with AsyncClient(transport=ASGITransport(app=app), base_url='http://validacao-local') as cliente:
-            resultado = await reconciliar_api(cliente, referencia, esperados, [dict(r) for r in dim])
+            resultado = await reconciliar_api(cliente, referencia, esperados, [dict(r) for r in dim], datas_carga)
         async with engine.connect() as session:
             rows = (await session.execute(text('SELECT to_jsonb(t)::text AS payload '
                             'FROM gold.fato_tdi_municipal t ORDER BY payload'))).mappings()
@@ -242,12 +250,14 @@ async def validar(args):
             aplicacao=('main.app com repositório em modo somente leitura no SIE local' if usar_banco_local
                        else 'main.app com dependência de repositório isolada'),
             **resultado, sha256_gold_antes=antes, sha256_gold_depois=depois,
+            metadados_carga=dict(registros=len(cargas), data_minima=min(datas_carga.values()),
+                                data_maxima=max(datas_carga.values()), rf38_conferida=True),
             sha256_csv_dad09=hashes_csv, sha256_pipeline_dad10={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in (args.dad10_dir / 'carregar.py', args.dad10_dir / 'modelo.sql')},
             tdi_disponivel_no_banco_sie=tdi_sie,
             ambiente='sie_local' if usar_banco_local else 'base_temporaria',
             base_temporaria_removida=None if usar_banco_local else True,
-            limite='Validação local. Data de carga na fonte, aprovação do contrato e QA continuam pendentes.')
+            limite='Validação técnica local; implantação em outros ambientes e homologação metodológica não fazem parte desta execução.')
     finally:
         app.dependency_overrides.pop(get_distorcao_idade_serie_repository, None)
         if engine is not None:

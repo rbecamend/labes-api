@@ -1,4 +1,5 @@
 from dataclasses import asdict
+from datetime import timezone
 
 from pydantic import ValidationError
 from app.core.exceptions import AppError, NotFoundError, SourceDataInconsistentError, WarehouseUnavailableError
@@ -15,8 +16,12 @@ class FiltroTdiInvalidoError(AppError):
     code = 'validation_error'
 
 
-def _fonte(anos):
-    return dict(nome=FONTE_TDI_NOME, url=FONTE_TDI_URL, anos_referencia=anos, data_carga=None)
+def _fonte(anos, data_carga):
+    if data_carga is not None:
+        # PostgreSQL fornece timestamptz; SQLite dos testes não preserva o fuso.
+        data_carga = data_carga.replace(tzinfo=timezone.utc) if data_carga.tzinfo is None else data_carga
+        data_carga = data_carga.astimezone(timezone.utc).date()
+    return dict(nome=FONTE_TDI_NOME, url=FONTE_TDI_URL, anos_referencia=anos, data_carga=data_carga)
 
 
 class DistorcaoIdadeSerieService:
@@ -43,6 +48,7 @@ class DistorcaoIdadeSerieService:
         if ano is not None:
             self._validar_ano(ano, anos)
         registros = await self._repository.find_disponibilidade(co_municipio=co_municipio, ano=ano)
+        data_carga = await self._repository.find_data_carga(co_municipio=co_municipio, ano=ano)
         municipios = {}
         for r in registros:
             if (r['indicador'] not in POR_CAMPO_INEP or r['dependencia'] not in DependenciaTdi
@@ -59,7 +65,7 @@ class DistorcaoIdadeSerieService:
             anos=sorted({r['ano'] for r in registros}),
             dependencias=[d.value for d in DependenciaTdi if d.value in {r['dependencia'] for r in registros}],
             localizacoes=[l.value for l in LocalizacaoTdi if l.value in {r['localizacao'] for r in registros}],
-            indicadores=catalogo, fonte=_fonte(anos),
+            indicadores=catalogo, fonte=_fonte(anos, data_carga),
         )
         return FiltrosTdiResponse(descricao='filtros_distorcao_idade_serie', data=data)
 
@@ -83,6 +89,7 @@ class DistorcaoIdadeSerieService:
             co_municipio=co_municipio, ano=ano, dependencia=dependencia, localizacao=localizacao,
             indicadores=[INDICADORES_TDI[chave].campo_inep for chave in selecionados],
         )
+        data_carga = await self._repository.find_data_carga(co_municipio=co_municipio, ano=ano)
         por_indicador = {}
         for r in registros:
             campo = r['indicador']
@@ -116,14 +123,15 @@ class DistorcaoIdadeSerieService:
             descricao='visao_geral_distorcao_idade_serie_municipio',
             data=dict(municipio=municipio,
                       filtros=dict(ano=ano, dependencia=dependencia, localizacao=localizacao, indicadores=selecionados),
-                      taxas=taxas, fonte=_fonte(anos),
+                      taxas=taxas, fonte=_fonte(anos, data_carga),
                       metodologia=dict(
                           versao='distorcao-idade-serie-v1-provisoria', homologada=False,
                           definicao='Percentual de matrículas de estudantes com idade pelo menos dois anos superior à recomendada para a série.',
                           precisao_casas_decimais=precisao,
                           avisos=['Taxas oficiais do INEP, apresentadas sem recálculo.',
                                   'Total e Pública são agregados oficiais; não são médias das redes.',
-                                  'Ausência de taxa e combinação sem registro não equivalem a zero.',
-                                  'Data de carga não fornecida pelo contrato atual da DAD10.'],
+                                  'Ausência de taxa e combinação sem registro não equivalem a zero.']
+                                 + (['Data de carga desconhecida para registros anteriores à instrumentação.']
+                                    if data_carga is None else []),
                       )),
         )

@@ -1,4 +1,5 @@
 from decimal import Decimal
+from datetime import date
 from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_serializer, model_validator
@@ -18,7 +19,7 @@ class FonteTdi(ContratoTdi):
     nome: str
     url: str
     anos_referencia: list[int]
-    data_carga: str | None = Field(default=None, description='NULL: DAD10 não expõe data de carga verificável.')
+    data_carga: date | None = Field(default=None, description='Última data UTC de carga do recorte. NULL apenas para cargas antigas sem metadado.')
 
 
 class ProvenienciaTdi(ContratoTdi):

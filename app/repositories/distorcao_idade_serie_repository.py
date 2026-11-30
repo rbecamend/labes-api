@@ -1,11 +1,11 @@
 import asyncio
 from contextlib import asynccontextmanager
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.domain.distorcao_idade_serie import ANOS_TDI
-from app.models.distorcao_idade_serie import dim_municipio, fato_tdi_municipal
+from app.models.distorcao_idade_serie import dim_municipio, fato_tdi_municipal, tdi_carga_municipal
 
 
 class DistorcaoIdadeSerieRepository:
@@ -38,6 +38,17 @@ class DistorcaoIdadeSerieRepository:
         return fato_tdi_municipal.join(
             dim_municipio, fato_tdi_municipal.c.co_municipio == dim_municipio.c.co_municipio,
         )
+
+    async def find_data_carga(self, *, co_municipio=None, ano=None):
+        c = tdi_carga_municipal.c
+        origem = tdi_carga_municipal.join(dim_municipio, c.co_municipio == dim_municipio.c.co_municipio)
+        stmt = select(func.max(c.carregado_em).label('data_carga')).select_from(origem).where(c.ano.in_(ANOS_TDI))
+        if co_municipio is not None:
+            stmt = stmt.where(c.co_municipio == co_municipio)
+        if ano is not None:
+            stmt = stmt.where(c.ano == ano)
+        row = (await self._execute(stmt)).mappings().first()
+        return row['data_carga'] if row is not None else None
 
     async def find_anos_disponiveis(self) -> list[int]:
         t = fato_tdi_municipal.c

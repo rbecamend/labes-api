@@ -119,7 +119,7 @@
           "distorcao-idade-serie"
         ],
         "summary": "Visão geral municipal da Distorção Idade-Série",
-        "description": "Retorna a taxa oficial e sua proveniência para o recorte solicitado.\n\nTotal e Pública são consultados diretamente, sem médias entre redes. Zero\né válido. `--` vira `nao_informado` com NULL; ausência da combinação vira\n`sem_registro` com NULL, ambos com HTTP 200. A ordem segue o catálogo INEP.\nA data de carga permanece NULL enquanto a DAD10 não fornecer esse metadado.",
+        "description": "Retorna a taxa oficial e sua proveniência para o recorte solicitado.\n\nTotal e Pública são consultados diretamente, sem médias entre redes. Zero\né válido. `--` vira `nao_informado` com NULL; ausência da combinação vira\n`sem_registro` com NULL, ambos com HTTP 200. A ordem segue o catálogo INEP.\nA fonte informa a última data UTC de carga persistida para o município/ano.",
         "operationId": "get_visao_geral_tdi_distorcao_idade_serie_municipios__co_municipio__get",
         "parameters": [
           {
@@ -449,14 +449,15 @@
           "data_carga": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "format": "date"
               },
               {
                 "type": "null"
               }
             ],
             "title": "Data Carga",
-            "description": "NULL: DAD10 não expõe data de carga verificável."
+            "description": "Última data UTC de carga do recorte. NULL apenas para cargas antigas sem metadado."
           }
         },
         "additionalProperties": false,

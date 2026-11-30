@@ -1,4 +1,5 @@
 from decimal import Decimal
+from datetime import datetime, timezone
 
 import pytest
 from fastapi import FastAPI
@@ -10,13 +11,37 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.dependencies import get_distorcao_idade_serie_service
 from app.core.exceptions import AppError, app_error_handler
 from app.domain.distorcao_idade_serie import CATALOGO_TDI, POR_CAMPO_INEP
-from app.models.distorcao_idade_serie import fato_tdi_municipal
+from app.models.distorcao_idade_serie import fato_tdi_municipal, tdi_carga_municipal
 from app.routes.distorcao_idade_serie import router
 from app.schemas.distorcao_idade_serie import TaxaTdi
 from app.services.distorcao_idade_serie_service import DistorcaoIdadeSerieService
 from tests.tdi.conftest import AMOSTRAS, RepositorioSqlite, linha
 
 BASE = '/distorcao-idade-serie'
+
+
+@pytest.mark.parametrize('path,params,esperada', [
+    ('/municipios/1500107', {'ano': 2022}, '2026-11-30'),
+    ('/filtros', {'co_municipio': 1500107, 'ano': 2022}, '2026-11-30'),
+    ('/filtros', {}, '2026-12-02'),
+])
+async def test_data_carga_persistida_respeita_municipio_e_ano(banco, path, params, esperada):
+    with banco.begin() as conn:
+        conn.execute(insert(tdi_carga_municipal), [
+            dict(co_municipio=1500107, ano=2022, carregado_em=datetime(2026, 11, 30, 18, tzinfo=timezone.utc)),
+            dict(co_municipio=1500602, ano=2022, carregado_em=datetime(2026, 12, 1, tzinfo=timezone.utc)),
+            dict(co_municipio=1500107, ano=2025, carregado_em=datetime(2026, 12, 2, tzinfo=timezone.utc)),
+        ])
+    response = await get(banco, BASE + path, params)
+    assert response.status_code == 200
+    assert response.json()['data']['fonte']['data_carga'] == esperada
+
+
+async def test_carga_anterior_sem_metadado_preserva_data_desconhecida(banco):
+    response = await get(banco, f'{BASE}/municipios/1500107', {'ano': 2022})
+    data = response.json()['data']
+    assert data['fonte']['data_carga'] is None
+    assert any('Data de carga desconhecida' in aviso for aviso in data['metodologia']['avisos'])
 
 
 def app_com_servico(service):

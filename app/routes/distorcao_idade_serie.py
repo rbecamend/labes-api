@@ -64,7 +64,7 @@ async def get_visao_geral_tdi(
     Total e Pública são consultados diretamente, sem médias entre redes. Zero
     é válido. `--` vira `nao_informado` com NULL; ausência da combinação vira
     `sem_registro` com NULL, ambos com HTTP 200. A ordem segue o catálogo INEP.
-    A data de carga permanece NULL enquanto a DAD10 não fornecer esse metadado.
+    A fonte informa a última data UTC de carga persistida para o município/ano.
     """
     return await _responder(service.build_visao_geral(
         co_municipio=co_municipio, ano=ano, dependencia=dependencia.value,
