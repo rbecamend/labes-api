@@ -1,0 +1,252 @@
+{
+  "banco": "dad10_validacao_da8ff08f377c",
+  "origem_dimensao": "sie.gold.dim_municipio",
+  "executado_em": "2026-11-29T16:05:57.894143+00:00",
+  "exercicios": {
+    "2022": {
+      "registros": 305,
+      "medidas": 5185,
+      "numericas": 3799,
+      "zeros": 88,
+      "marcadores": 1386,
+      "sha256_medidas": "c593c403f0f0caf27cb03dcd7a7d3c505ea014cbb0c39cb96ea565c91975b278"
+    },
+    "2023": {
+      "registros": 318,
+      "medidas": 5406,
+      "numericas": 3943,
+      "zeros": 120,
+      "marcadores": 1463,
+      "sha256_medidas": "ef6b84c686ac0f9d03c4835f27dba170cdb56581b1456a57c56331d963c9067f"
+    },
+    "2024": {
+      "registros": 317,
+      "medidas": 5389,
+      "numericas": 3894,
+      "zeros": 121,
+      "marcadores": 1495,
+      "sha256_medidas": "5f263906349cc4bea5df916ea92c38ad7ce20be58ffb4f9c2f6ae11e9b259965"
+    },
+    "2025": {
+      "registros": 318,
+      "medidas": 5406,
+      "numericas": 3931,
+      "zeros": 143,
+      "marcadores": 1475,
+      "sha256_medidas": "5b749871eb397e35e65e134d8cf6bc49e994335a0f25a1bd762a83b701839d5b"
+    }
+  },
+  "amostras_sql": [
+    {
+      "chave": [
+        2022,
+        1500107,
+        "Total",
+        "Total",
+        "FUN_CAT_0"
+      ],
+      "caso": "positiva",
+      "coluna": "H",
+      "taxa": "19.5",
+      "disponibilidade": "disponivel",
+      "linha": 1938
+    },
+    {
+      "chave": [
+        2022,
+        1500107,
+        "Rural",
+        "Total",
+        "MED_04_CAT_0"
+      ],
+      "caso": "marcador",
+      "coluna": "X",
+      "taxa": null,
+      "disponibilidade": "sem_taxa_publicada",
+      "linha": 1940
+    },
+    {
+      "chave": [
+        2022,
+        1500602,
+        "Rural",
+        "Total",
+        "MED_02_CAT_0"
+      ],
+      "caso": "zero",
+      "coluna": "V",
+      "taxa": "0",
+      "disponibilidade": "disponivel",
+      "linha": 2030
+    },
+    {
+      "chave": [
+        2023,
+        1500107,
+        "Total",
+        "Total",
+        "FUN_CAT_0"
+      ],
+      "caso": "positiva",
+      "coluna": "H",
+      "taxa": "19.5",
+      "disponibilidade": "disponivel",
+      "linha": 1937
+    },
+    {
+      "chave": [
+        2023,
+        1500107,
+        "Rural",
+        "Total",
+        "MED_04_CAT_0"
+      ],
+      "caso": "marcador",
+      "coluna": "X",
+      "taxa": null,
+      "disponibilidade": "sem_taxa_publicada",
+      "linha": 1939
+    },
+    {
+      "chave": [
+        2023,
+        1500107,
+        "Total",
+        "Privada",
+        "FUN_01_CAT_0"
+      ],
+      "caso": "zero",
+      "coluna": "K",
+      "taxa": "0",
+      "disponibilidade": "disponivel",
+      "linha": 1948
+    },
+    {
+      "chave": [
+        2024,
+        1500107,
+        "Total",
+        "Total",
+        "FUN_CAT_0"
+      ],
+      "caso": "positiva",
+      "coluna": "H",
+      "taxa": "18.9",
+      "disponibilidade": "disponivel",
+      "linha": 1941
+    },
+    {
+      "chave": [
+        2024,
+        1500107,
+        "Total",
+        "Total",
+        "MED_04_CAT_0"
+      ],
+      "caso": "marcador",
+      "coluna": "X",
+      "taxa": null,
+      "disponibilidade": "sem_taxa_publicada",
+      "linha": 1941
+    },
+    {
+      "chave": [
+        2024,
+        1500602,
+        "Total",
+        "Privada",
+        "FUN_01_CAT_0"
+      ],
+      "caso": "zero",
+      "coluna": "K",
+      "taxa": "0",
+      "disponibilidade": "disponivel",
+      "linha": 2045
+    },
+    {
+      "chave": [
+        2025,
+        1500107,
+        "Total",
+        "Total",
+        "FUN_CAT_0"
+      ],
+      "caso": "positiva",
+      "coluna": "H",
+      "taxa": "17",
+      "disponibilidade": "disponivel",
+      "linha": 1937
+    },
+    {
+      "chave": [
+        2025,
+        1500107,
+        "Total",
+        "Total",
+        "MED_04_CAT_0"
+      ],
+      "caso": "marcador",
+      "coluna": "X",
+      "taxa": null,
+      "disponibilidade": "sem_taxa_publicada",
+      "linha": 1937
+    },
+    {
+      "chave": [
+        2025,
+        1500107,
+        "Total",
+        "Privada",
+        "FUN_01_CAT_0"
+      ],
+      "caso": "zero",
+      "coluna": "K",
+      "taxa": "0",
+      "disponibilidade": "disponivel",
+      "linha": 1948
+    }
+  ],
+  "sha256_primeira_carga": [
+    "51bf9adbebe4b8d4738d4b983f993b0eb35262b3bbfb47dc12c1f2e713399b6f",
+    "497ce1f994e372696a37403381c9838d46b4d02c04e4665b6780dcd579e25796",
+    "0ad89b3838b97c7232b60a70f58848aa0632875c8d6239a0b3c8211998df439d"
+  ],
+  "sha256_segunda_carga": [
+    "51bf9adbebe4b8d4738d4b983f993b0eb35262b3bbfb47dc12c1f2e713399b6f",
+    "497ce1f994e372696a37403381c9838d46b4d02c04e4665b6780dcd579e25796",
+    "0ad89b3838b97c7232b60a70f58848aa0632875c8d6239a0b3c8211998df439d"
+  ],
+  "ordem_hashes": [
+    "silver.tdi_fonte",
+    "silver.tdi_municipal",
+    "gold.fato_tdi_municipal"
+  ],
+  "erro_entrada": "TDI_MUNICIPIOS_2025.xlsx:10 FUN_CAT_0: valor inválido 101",
+  "erro_sqlstate_rollback": "23514",
+  "estado_preservado": true,
+  "cli_com_catalogo": true,
+  "recarga_parcial_preservou_estado": true,
+  "consulta_backend": "SELECT ano, taxa, disponibilidade FROM gold.fato_tdi_municipal WHERE co_municipio=1500107 AND localizacao='Total' AND dependencia='Total' AND indicador='FUN_CAT_0' ORDER BY ano",
+  "resultado_backend": [
+    {
+      "ano": 2022,
+      "taxa": "19.5",
+      "disponibilidade": "disponivel"
+    },
+    {
+      "ano": 2023,
+      "taxa": "19.5",
+      "disponibilidade": "disponivel"
+    },
+    {
+      "ano": 2024,
+      "taxa": "18.9",
+      "disponibilidade": "disponivel"
+    },
+    {
+      "ano": 2025,
+      "taxa": "17",
+      "disponibilidade": "disponivel"
+    }
+  ]
+}
