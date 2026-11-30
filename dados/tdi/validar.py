@@ -75,6 +75,11 @@ async def snapshot(conn):
     return result
 
 
+async def cargas_persistidas(conn):
+    rows = await conn.fetch("SELECT co_municipio,ano,carregado_em FROM gold.tdi_carga_municipal ORDER BY 1,2")
+    return {(r[0],r[1]):r[2] for r in rows}
+
+
 def zip_invalido(folder):
     year = 2025
     prefix = f"TDI_{year}_MUNICIPIOS"
@@ -126,7 +131,13 @@ async def main():
         await conn.copy_records_to_table("dim_municipio", schema_name="gold",records=dim)
         for run in (1,2):
             print("Carga",run,flush=True)
+            inicio = await conn.fetchval("SELECT clock_timestamp()")
             await carregar(conn, paths, hashes={year: item["zip_sha256"] for year,item in ref.items()})
+            fim = await conn.fetchval("SELECT clock_timestamp()")
+            datas = await cargas_persistidas(conn)
+            check(set(datas) == {(c,int(a)) for a,item in ref.items() for c in item["codigos"]},
+                  "Metadados não cobrem os 88 escopos municipais/anuais")
+            check(all(inicio <= d <= fim for d in datas.values()), "Data de carga fora da execução real")
             summary,samples = await verificar(conn,ref)
             current = await snapshot(conn)
             if run == 1:
@@ -141,6 +152,7 @@ async def main():
             else:
                 raise RuntimeError("Taxa 101 aceita")
         check(await snapshot(conn) == initial, "Carga inválida alterou dados")
+        check(await cargas_persistidas(conn) == datas, "Carga inválida alterou datas")
         # Injeta erro no COPY depois do DELETE para testar rollback real da publicação.
         await conn.execute("""ALTER TABLE silver.tdi_municipal ADD CONSTRAINT teste_dad10_rollback
             CHECK (ano <> 2025) NOT VALID""")
@@ -154,11 +166,33 @@ async def main():
         finally:
             await conn.execute("ALTER TABLE silver.tdi_municipal DROP CONSTRAINT teste_dad10_rollback")
         check(await snapshot(conn) == initial,"Rollback não preservou o estado válido")
+        check(await cargas_persistidas(conn) == datas, "Rollback não preservou datas de carga")
+        # Falha no metadado ocorre depois do COPY; dados e datas devem voltar juntos.
+        await conn.execute("""ALTER TABLE silver.tdi_carga_municipal ADD CONSTRAINT teste_carga_rollback
+            CHECK (ano <> 2025) NOT VALID""")
+        try:
+            await carregar(conn, [paths[-1]])
+        except asyncpg.CheckViolationError as error:
+            check(error.constraint_name == "teste_carga_rollback", "Falha inesperada no metadado")
+        else:
+            raise RuntimeError("Falha de metadado esperada")
+        finally:
+            await conn.execute("ALTER TABLE silver.tdi_carga_municipal DROP CONSTRAINT teste_carga_rollback")
+        check(await snapshot(conn) == initial and await cargas_persistidas(conn) == datas,
+              "Falha de metadado não preservou dados e datas juntos")
+        await carregar(conn, [paths[0]], codigos=[1500107])
+        parcial = await cargas_persistidas(conn)
+        check(parcial[(1500107,2022)] > datas[(1500107,2022)], "Recarga parcial não atualizou sua data")
+        check(all(parcial[k] == v for k,v in datas.items() if k != (1500107,2022)),
+              "Recarga parcial alterou datas de outros escopos")
+        check(await snapshot(conn) == initial, "Recarga parcial alterou as medidas")
         proof = dict(banco=db, origem_dimensao=cfg["DB_NAME"]+".gold.dim_municipio",
             executado_em=datetime.now(timezone.utc).isoformat(), exercicios=summary,
             amostras_sql=samples, sha256_primeira_carga=initial,sha256_segunda_carga=current,
             ordem_hashes=["silver.tdi_fonte","silver.tdi_municipal","gold.fato_tdi_municipal"],
-            erro_entrada=msg,erro_sqlstate_rollback=sqlstate,estado_preservado=True)
+            erro_entrada=msg,erro_sqlstate_rollback=sqlstate,estado_preservado=True,
+            datas_carga_verificadas=len(datas),rollback_dados_e_metadados=True,
+            recarga_parcial_isolada=True)
         args.evidencia.write_text(json.dumps(proof,indent=2,ensure_ascii=False,default=str)+"\n",encoding="utf8")
         print("Reconciliação, amostras, repetição e falhas verificadas.",flush=True)
     finally:

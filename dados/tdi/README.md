@@ -33,13 +33,14 @@ O destino provisório desta revisão é labes-api. A implementação está isola
 |---|---|
 | silver.tdi_fonte | Uma linha por ano e SHA-256. Registra origem oficial, nome do ZIP e caminho interno da planilha. |
 | silver.tdi_municipal | Uma linha por chave municipal de cinco campos. Armazena taxa decimal sem arredondamento adicional, representação do valor lido, estado, referência à fonte e linha física. |
+| silver.tdi_carga_municipal / gold.tdi_carga_municipal | Um instante UTC real por município e exercício, publicado na mesma transação das medidas. A view expõe apenas códigos da dimensão. |
 | gold.fato_tdi_municipal | View de consulta sobre Silver, catálogo de proveniência e dimensão municipal. A chave primária Silver e as relações muitos-para-um preservam a unicidade na Gold. |
 
 A lista de indicadores corresponde às 17 colunas da linha 9 do XLSX. Abrange fundamental total, anos iniciais, anos finais, 1º a 9º ano, médio total e 1ª a 4ª série. As localizações admitidas são Total, Urbana e Rural. As dependências são Total, Pública, Federal, Estadual, Municipal e Privada.
 
 ## Executar em PostgreSQL
 
-Usar Python 3.12 e PostgreSQL com os esquemas silver e gold e a dimensão gold.dim_municipio (co_municipio com chave única, no_municipio). O papel da carga precisa ler a dimensão, referenciá-la por FK e criar/manter os objetos TDI. O Backend precisa de leitura na view. No diretório desta documentação, em um ambiente virtual:
+Usar Python 3.12 e PostgreSQL com os esquemas silver e gold e a dimensão gold.dim_municipio (co_municipio com chave única, no_municipio). O papel da carga precisa ler a dimensão, referenciá-la por FK e criar/manter os objetos TDI. O Backend precisa de leitura nas views `gold.fato_tdi_municipal` e `gold.tdi_carga_municipal`, além da dimensão. No diretório desta documentação, em um ambiente virtual:
 
 ~~~powershell
 python -m pip install -r requirements.txt
@@ -55,7 +56,7 @@ O padrão seleciona os códigos da dimensão existente. Para recarregar apenas u
 
 Para novos exercícios, fornecer os ZIPs pelo nome oficial. O catálogo opcional aceita um JSON indexado por exercício, com o atributo zip_sha256. Usando --catalogo, cada ZIP fornecido deve coincidir com o hash esperado. Em todas as execuções o leitor calcula o SHA-256, verifica o CRC e os dois MD5 internos, confere cabeçalho, exercício, código, categorias, duplicidade da chave e domínio das 17 células. Uma quebra de layout requer revisão do leitor. Os números fixos de 2022–2025 pertencem ao teste da DAD09.
 
-A leitura e a validação de todos os insumos precedem a publicação. A criação dos objetos, o registro de proveniência e a substituição das medidas compartilham uma transação. Um bloqueio transacional serializa cargas DAD10 concorrentes. O PostgreSQL reforça a unicidade, as chaves estrangeiras e a consistência de taxa, estado e valor original. Um erro aborta o comando e o diagnóstico segue para stderr.
+A leitura e a validação de todos os insumos precedem a publicação. A criação dos objetos, o registro de proveniência, a substituição das medidas e o registro do instante de carga compartilham uma transação. Após cada COPY, `statement_timestamp()` registra o instante real do banco para os municípios/exercícios selecionados, inclusive combinações sem linhas publicadas. Uma recarga parcial preserva os metadados dos demais recortes. O metadado fica em tabela separada para preservar o conteúdo e os hashes das medidas oficiais. Aplicar apenas o DDL não inventa datas para cargas antigas: executar uma carga efetiva pelo pipeline atualizado antes de disponibilizar a BE16. A API apresenta a data UTC desse instante no formato `AAAA-MM-DD`. Um bloqueio transacional serializa cargas DAD10 concorrentes. O PostgreSQL reforça a unicidade, as chaves estrangeiras e a consistência de taxa, estado e valor original. Um erro aborta o comando e o diagnóstico segue para stderr.
 
 ## Reproduzir a validação isolada
 
@@ -76,3 +77,7 @@ A referência referencia_dad09.json traz os quatro hashes dos ZIPs, os 22 códig
 | Total | 1.258 | 21.386 | 15.567 | 472 | 5.819 |
 
 O ensaio local usou o banco **dad10_validacao_da8ff08f377c**, acessado em 127.0.0.1:5432. A segunda carga preservou o conteúdo integral e as 12 amostras SQL. Uma planilha de teste com taxa 101 foi recusada na linha 10. Uma restrição temporária exclusiva do banco de teste provocou SQLSTATE 23514 durante o COPY, após a exclusão no escopo. As três impressões digitais permaneceram iguais após ambos os erros. O arquivo validacao_local.json reúne duas execuções. validar.py gera os totais anuais, as amostras, os hashes das duas cargas e os resultados dos ensaios de falha. Em seguida, no mesmo banco isolado, a revisão executou carregar.py pela CLI com os quatro ZIPs e --catalogo referencia_dad09.json, depois só o ZIP de 2022 com --municipios 1500107 e o mesmo catálogo (289 medidas). Conferiu novamente os três hashes e executou o SELECT de Abaetetuba acima. Os campos cli_com_catalogo, recarga_parcial_preservou_estado, consulta_backend e resultado_backend registram essa segunda etapa e não são produzidos por validar.py. [Resultados locais](validacao_local.json)
+
+## Verificação dos metadados (BE16)
+
+O validador atualizado também confere os 88 instantes das duas cargas integrais, a atualização isolada de Abaetetuba/2022 e a preservação de dados e metadados após falhas de leitura, COPY e escrita do metadado. Os hashes de idempotência das três relações originais continuam verificando somente o conteúdo oficial; os instantes operacionais são verificados separadamente. [Evidência PostgreSQL](../../docs/distorcao-idade-serie/evidencias/be16-carga-metadados.json).

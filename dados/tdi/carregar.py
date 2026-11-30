@@ -110,6 +110,11 @@ async def carregar(conn, paths, codigos=None, hashes=None):
                 WHERE ano=$1 AND co_municipio=ANY($2::integer[])""", source[0], list(scope))
             await conn.copy_records_to_table("tdi_municipal", schema_name="silver",
                                              columns=COLS, records=records)
+            await conn.execute("""INSERT INTO silver.tdi_carga_municipal
+                (co_municipio, ano, carregado_em)
+                SELECT unnest($1::integer[]), $2, statement_timestamp()
+                ON CONFLICT (co_municipio, ano) DO UPDATE
+                SET carregado_em = EXCLUDED.carregado_em""", sorted(scope), source[0])
     return {source[0]: len(rows) for source,rows in batches}
 
 

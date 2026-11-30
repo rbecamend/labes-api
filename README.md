@@ -7,6 +7,7 @@ API do observatório de dados, construída com **FastAPI** seguindo a arquitetur
 - [Arquitetura](docs/ARCHITECTURE.md) — estrutura de camadas, responsabilidades, fluxo de requisição e exemplos de código
 - [Branches](docs/BRANCHING.md) — convenções de branches e fluxo de trabalho com Git
 - [Integração Escola × Município](docs/BE-08-INTEGRACAO-FRONTEND.md) — rota, exemplo JSON, erros e configuração do frontend
+- [Distorção Idade-Série — BE16](docs/distorcao-idade-serie/BE16_API_VISAO_GERAL.md) — contrato de visão geral, filtros, amostras e pendências de integração
 
 ## Estrutura do projeto
 
