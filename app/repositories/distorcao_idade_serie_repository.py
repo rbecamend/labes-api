@@ -78,3 +78,36 @@ class DistorcaoIdadeSerieRepository:
             ).order_by(t.indicador)
         )
         return [dict(r) for r in result.mappings()]
+
+    async def find_taxas_periodo(self, *, co_municipio: int, ano_inicio: int, ano_fim: int,
+                                 dependencia: str, localizacao: str, indicador: str) -> list[dict]:
+        """Consulta uma mesma combinação de filtros em todos os anos do período."""
+        t = fato_tdi_municipal.c
+        stmt = (
+            select(*t).select_from(self._origem())
+            .where(
+                t.co_municipio == co_municipio,
+                t.ano.between(ano_inicio, ano_fim),
+                t.dependencia == dependencia,
+                t.localizacao == localizacao,
+                t.indicador == indicador,
+            )
+            .order_by(t.ano.asc())
+        )
+        result = await self._execute(stmt)
+        return [dict(row) for row in result.mappings()]
+
+    async def find_data_carga_periodo(self, *, co_municipio: int, ano_inicio: int, ano_fim: int):
+        """Retorna o último instante real de carga dentro do período consultado."""
+        c = tdi_carga_municipal.c
+        origem = tdi_carga_municipal.join(dim_municipio, c.co_municipio == dim_municipio.c.co_municipio)
+        stmt = (
+            select(func.max(c.carregado_em).label('data_carga'))
+            .select_from(origem)
+            .where(
+                c.co_municipio == co_municipio,
+                c.ano.between(ano_inicio, ano_fim),
+            )
+        )
+        row = (await self._execute(stmt)).mappings().first()
+        return row['data_carga'] if row is not None else None

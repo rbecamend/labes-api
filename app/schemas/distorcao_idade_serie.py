@@ -128,3 +128,67 @@ class ErroTdiResponse(ContratoTdi):
 
 class ErroValidacaoTdiResponse(ContratoTdi):
     detail: list[dict[str, Any]] | str
+
+
+class FiltrosSerieTemporalTdi(ContratoTdi):
+    ano_inicio: int = Field(ge=2022, le=2025)
+    ano_fim: int = Field(ge=2022, le=2025)
+    dependencia: DependenciaTdi
+    localizacao: LocalizacaoTdi
+    etapa: Literal['fundamental', 'medio']
+    serie: IndicadorTdi
+
+    @model_validator(mode='after')
+    def validar_periodo(self) -> Self:
+        if self.ano_inicio > self.ano_fim:
+            raise ValueError('ano_inicio deve ser menor ou igual a ano_fim.')
+        if self.ano_fim - self.ano_inicio + 1 < 2:
+            raise ValueError('O período deve conter pelo menos dois anos inclusivos.')
+        return self
+
+
+class PontoTemporalTdi(ContratoTdi):
+    ano: int = Field(ge=2022, le=2025)
+    taxa: TaxaTdi
+
+
+class VariacaoTemporalTdi(ContratoTdi):
+    ano_inicio: int = Field(ge=2022, le=2025)
+    ano_fim: int = Field(ge=2022, le=2025)
+    pontos_percentuais: Decimal | None = Field(default=None, description='Taxa final menos taxa inicial, em pontos percentuais; NULL se algum extremo estiver indisponível.')
+    estado: Literal['disponivel', 'indisponivel']
+
+    @field_serializer('pontos_percentuais', when_used='json')
+    def serializar_variacao(self, value: Decimal | None) -> float | None:
+        return float(value) if value is not None else None
+
+    @model_validator(mode='after')
+    def validar_estado(self) -> Self:
+        if (self.estado == 'disponivel') != (self.pontos_percentuais is not None):
+            raise ValueError('Variação disponível exige valor numérico; indisponível exige NULL.')
+        return self
+
+
+class SerieTemporalTdiData(ContratoTdi):
+    municipio: MunicipioTdi
+    filtros: FiltrosSerieTemporalTdi
+    serie: list[PontoTemporalTdi]
+    variacao: VariacaoTemporalTdi
+    fonte: FonteTdi
+    metodologia: MetodologiaTdi
+
+    @model_validator(mode='after')
+    def validar_serie(self) -> Self:
+        anos_esperados = list(range(self.filtros.ano_inicio, self.filtros.ano_fim + 1))
+        if [p.ano for p in self.serie] != anos_esperados:
+            raise ValueError('A série deve conter todos os anos do período em ordem cronológica.')
+        if any(p.taxa.indicador != self.filtros.serie for p in self.serie):
+            raise ValueError('Todos os pontos devem corresponder à série selecionada.')
+        if (self.variacao.ano_inicio, self.variacao.ano_fim) != (self.filtros.ano_inicio, self.filtros.ano_fim):
+            raise ValueError('A variação deve usar os extremos do período selecionado.')
+        return self
+
+
+class SerieTemporalTdiResponse(ContratoTdi):
+    descricao: Literal['serie_temporal_distorcao_idade_serie_municipio']
+    data: SerieTemporalTdiData
