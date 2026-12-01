@@ -5,8 +5,11 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.dependencies import get_distorcao_idade_serie_service
 from app.core.exceptions import AppError, WarehouseUnavailableError
-from app.domain.distorcao_idade_serie import DependenciaTdi, IndicadorTdi, LocalizacaoTdi
-from app.schemas.distorcao_idade_serie import ErroTdiResponse, ErroValidacaoTdiResponse, FiltrosTdiResponse, VisaoGeralTdiResponse
+from app.domain.distorcao_idade_serie import DependenciaTdi, EtapaTdi, IndicadorTdi, LocalizacaoTdi
+from app.schemas.distorcao_idade_serie import (
+    ErroTdiResponse, ErroValidacaoTdiResponse, FiltrosTdiResponse,
+    VisaoGeralTdiResponse, SerieTemporalTdiResponse,
+)
 from app.services.distorcao_idade_serie_service import DistorcaoIdadeSerieService
 
 logger = logging.getLogger(__name__)
@@ -46,6 +49,35 @@ async def get_filtros_tdi(
     17 indicadores disponíveis de etapa, subetapa e série, sem inventar combinações.
     """
     return await _responder(service.build_filtros(co_municipio=co_municipio, ano=ano))
+
+
+@router.get(
+    '/municipios/{co_municipio}/serie-temporal',
+    response_model=SerieTemporalTdiResponse,
+    responses=ERROS,
+    summary='Série temporal da Distorção Idade-Série por município',
+)
+async def get_serie_temporal_tdi(
+    co_municipio: int = Path(..., ge=1_000_000, le=9_999_999, description='Código IBGE de sete dígitos.'),
+    ano_inicio: int = Query(..., ge=2022, le=2025, description='Primeiro exercício, de 2022 a 2025.'),
+    ano_fim: int = Query(..., ge=2022, le=2025, description='Último exercício; o intervalo deve conter pelo menos dois anos inclusivos.'),
+    dependencia: DependenciaTdi = Query(DependenciaTdi.TOTAL),
+    localizacao: LocalizacaoTdi = Query(LocalizacaoTdi.TOTAL),
+    etapa: EtapaTdi = Query(..., description='Etapa de ensino: fundamental ou medio.'),
+    serie: IndicadorTdi = Query(..., description='Chave do indicador no catálogo TDI, compatível com a etapa selecionada.'),
+    service: DistorcaoIdadeSerieService = Depends(get_distorcao_idade_serie_service),
+) -> SerieTemporalTdiResponse:
+    """Retorna a série oficial anual sem substituir ausências por zero.
+
+    Mantém rede, localização, etapa e série fixos ao longo do período.
+    A variação em p.p. é taxa final menos taxa inicial e só existe quando
+    as duas taxas extremas estão publicadas como valores numéricos.
+    """
+    return await _responder(service.build_serie_temporal(
+        co_municipio=co_municipio, ano_inicio=ano_inicio, ano_fim=ano_fim,
+        dependencia=dependencia.value, localizacao=localizacao.value,
+        etapa=etapa.value, serie=serie.value,
+    ))
 
 
 @router.get('/municipios/{co_municipio}', response_model=VisaoGeralTdiResponse, responses=ERROS,
