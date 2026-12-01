@@ -11,7 +11,6 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import asyncpg
-from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
 ORIGEM = "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/indicadores-educacionais/taxas-de-distorcao-idade-serie"
@@ -25,6 +24,8 @@ COLS = ["co_municipio", "ano", "localizacao", "dependencia", "indicador",
 
 
 def extrair(path, scope):
+    from openpyxl import load_workbook
+
     match = re.fullmatch(r"TDI_(\d{4})_MUNICIPIOS\.zip", path.name)
     if not match:
         raise ValueError(f"Nome de ZIP inesperado: {path.name}")
@@ -102,20 +103,25 @@ async def carregar(conn, paths, codigos=None, hashes=None):
                 raise ValueError(f"SHA-256 ausente ou divergente no catálogo: {year}")
     async with conn.transaction():
         await conn.execute("SELECT pg_advisory_xact_lock(73468010)")
-        await conn.execute((HERE / "modelo.sql").read_text(encoding="utf-8-sig"))
-        for source, records in batches:
-            await conn.execute("""INSERT INTO silver.tdi_fonte (ano,sha256,origem,arquivo,planilha)
-                VALUES ($1,$2,$3,$4,$5) ON CONFLICT (ano,sha256) DO NOTHING""", *source)
-            await conn.execute("""DELETE FROM silver.tdi_municipal
-                WHERE ano=$1 AND co_municipio=ANY($2::integer[])""", source[0], list(scope))
-            await conn.copy_records_to_table("tdi_municipal", schema_name="silver",
-                                             columns=COLS, records=records)
-            await conn.execute("""INSERT INTO silver.tdi_carga_municipal
-                (co_municipio, ano, carregado_em)
-                SELECT unnest($1::integer[]), $2, statement_timestamp()
-                ON CONFLICT (co_municipio, ano) DO UPDATE
-                SET carregado_em = EXCLUDED.carregado_em""", sorted(scope), source[0])
+        await publicar(conn, batches, scope)
     return {source[0]: len(rows) for source,rows in batches}
+
+
+async def publicar(conn, batches, scope):
+    """Publica lotes em uma transação já protegida pelo bloqueio DAD10."""
+    await conn.execute((HERE / "modelo.sql").read_text(encoding="utf-8-sig"))
+    for source, records in batches:
+        await conn.execute("""INSERT INTO silver.tdi_fonte (ano,sha256,origem,arquivo,planilha)
+            VALUES ($1,$2,$3,$4,$5) ON CONFLICT (ano,sha256) DO NOTHING""", *source)
+        await conn.execute("""DELETE FROM silver.tdi_municipal
+            WHERE ano=$1 AND co_municipio=ANY($2::integer[])""", source[0], list(scope))
+        await conn.copy_records_to_table("tdi_municipal", schema_name="silver",
+                                         columns=COLS, records=records)
+        await conn.execute("""INSERT INTO silver.tdi_carga_municipal
+            (co_municipio, ano, carregado_em)
+            SELECT unnest($1::integer[]), $2, statement_timestamp()
+            ON CONFLICT (co_municipio, ano) DO UPDATE
+            SET carregado_em = EXCLUDED.carregado_em""", sorted(scope), source[0])
 
 
 async def main():
