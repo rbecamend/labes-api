@@ -99,9 +99,54 @@ def independent_point(records, selected_id, year):
         situation = "sem_pares_validos"
     else:
         situation = "disponivel"
+
+    # Campos adicionados ao contrato após a primeira versão da DAD04.
+    # O oráculo os calcula diretamente dos registros sintéticos, sem chamar
+    # funções de domínio/serviço da aplicação.
+    composicao_escola = (
+        {key: school["indicadores"].get(key) for key in INDICATORS}
+        if school is not None
+        else {key: None for key in INDICATORS}
+    )
+    municipio_referencia = (
+        {
+            "co_municipio": school["co_municipio"],
+            "no_municipio": school["no_municipio"],
+        }
+        if school is not None and school["co_municipio"] is not None
+        else None
+    )
+    composicao_municipal = None
+    if municipio_referencia is not None:
+        composicao_municipal = {}
+        for key in INDICATORS:
+            values = [peer["indicadores"].get(key) for peer in peers]
+            presentes = values.count(1)
+            validos = values.count(1) + values.count(0)
+            sem_dados = values.count(None)
+            composicao_municipal[key] = {
+                "quantidade_presentes": presentes,
+                "quantidade_validos": validos,
+                "quantidade_sem_dados": sem_dados,
+                "quantidade_escolas_referencia": len(peers),
+                "percentual_presentes": (
+                    float(round(Fraction(100 * presentes, validos), 2))
+                    if validos else None
+                ),
+                "cobertura_percentual": (
+                    float(round(Fraction(100 * validos, len(peers)), 2))
+                    if peers else None
+                ),
+            }
+
+    cobertura_reduzida = (
+        (5 * valid < 3 * len(INDICATORS)) if school is not None else False
+    )
     return {
         "ano": year,
         "situacao": situation,
+        "municipio_referencia": municipio_referencia,
+        "registro_historico_disponivel": school is not None,
         "indice_escola_percentual": rounded_percent(school_index),
         "quantidade_indicadores_presentes": yes,
         "quantidade_indicadores_validos": valid,
@@ -109,6 +154,7 @@ def independent_point(records, selected_id, year):
         "cobertura_indicadores_percentual": rounded_percent(
             Fraction(valid, len(INDICATORS))
         ),
+        "cobertura_indicadores_reduzida": cobertura_reduzida,
         "media_municipal_percentual": rounded_percent(mean),
         "diferenca_pontos_percentuais": rounded_percent(school_index - mean)
         if school_index is not None and mean is not None
@@ -117,9 +163,9 @@ def independent_point(records, selected_id, year):
         "denominador_pares": len(peers),
         "cobertura_pares_percentual": rounded_percent(
             Fraction(len(eligible), len(peers))
-        )
-        if peers
-        else None,
+        ) if peers else None,
+        "composicao_escola": composicao_escola,
+        "composicao_municipal": composicao_municipal,
     }
 
 
@@ -135,6 +181,11 @@ class ControlledRepository:
         matches = [r for r in self.records if r["co_entidade"] == co_entidade]
         return max(matches, key=lambda r: r["nu_ano_censo"]) if matches else None
 
+    async def find_anos_disponiveis(self, *, ano_inicio, ano_fim):
+        # Simula a consulta global da base, independente de quais escolas
+        # aparecem no recorte sintético usado por cada cenário do teste.
+        return [ano for ano in YEARS if ano_inicio <= ano <= ano_fim]
+
     async def find_historico_escola(self, *, co_entidade, anos_comparaveis):
         return [
             InfraestruturaRegistroBruto(**r)
@@ -142,7 +193,9 @@ class ControlledRepository:
             if r["co_entidade"] == co_entidade and r["nu_ano_censo"] in anos_comparaveis
         ]
 
-    async def find_pares_municipais(self, *, co_entidade_excluida, co_municipio, ano):
+    async def find_pares_municipais(
+        self, *, co_entidade_excluida, co_municipio, ano, rede_ensino=None
+    ):
         self.peer_queries.append((co_entidade_excluida, co_municipio, ano))
         return [
             InfraestruturaRegistroBruto(**r)
@@ -150,6 +203,10 @@ class ControlledRepository:
             if r["co_entidade"] != co_entidade_excluida
             and r["co_municipio"] == co_municipio
             and r["nu_ano_censo"] == ano
+            and (
+                rede_ensino is None
+                or r.get("rede_ensino") in rede_ensino
+            )
         ]
 
 
