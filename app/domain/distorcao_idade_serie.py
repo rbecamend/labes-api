@@ -18,6 +18,11 @@ class LocalizacaoTdi(str, Enum):
     RURAL = 'Rural'
 
 
+class EtapaTdi(str, Enum):
+    FUNDAMENTAL = 'fundamental'
+    MEDIO = 'medio'
+
+
 @dataclass(frozen=True)
 class DefinicaoIndicadorTdi:
     chave: str
