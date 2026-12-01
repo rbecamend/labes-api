@@ -1,0 +1,250 @@
+{
+  "2022": {
+    "zip_sha256": "30ca963d8accdcd7a3715e996e00720e872731d1e08491253d48304c6f263f0b",
+    "medidas": 5185,
+    "registros": 305,
+    "codigos": [
+      1500107,
+      1500206,
+      1500602,
+      1500800,
+      1501204,
+      1501402,
+      1501709,
+      1501808,
+      1502103,
+      1502400,
+      1502905,
+      1503101,
+      1503309,
+      1503804,
+      1504000,
+      1504604,
+      1505205,
+      1505908,
+      1506203,
+      1507102,
+      1508001,
+      1508100
+    ],
+    "amostras": {
+      "positiva": {
+        "linha": 1938,
+        "coluna": "H",
+        "campo": "FUN_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Total",
+        "valor": 19.5
+      },
+      "marcador": {
+        "linha": 1940,
+        "coluna": "X",
+        "campo": "MED_04_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Rural",
+        "valor": "--"
+      },
+      "zero": {
+        "linha": 2030,
+        "coluna": "V",
+        "campo": "MED_02_CAT_0",
+        "codigo": 1500602,
+        "municipio": "Altamira",
+        "dependencia": "Total",
+        "localizacao": "Rural",
+        "valor": 0
+      }
+    },
+    "sha256_medidas": "c593c403f0f0caf27cb03dcd7a7d3c505ea014cbb0c39cb96ea565c91975b278"
+  },
+  "2023": {
+    "zip_sha256": "5e32e9d6dabac1a16f10c20e75c696f953c8da4a26d284930c254bc729f4aa73",
+    "medidas": 5406,
+    "registros": 318,
+    "codigos": [
+      1500107,
+      1500206,
+      1500602,
+      1500800,
+      1501204,
+      1501402,
+      1501709,
+      1501808,
+      1502103,
+      1502400,
+      1502905,
+      1503101,
+      1503309,
+      1503804,
+      1504000,
+      1504604,
+      1505205,
+      1505908,
+      1506203,
+      1507102,
+      1508001,
+      1508100
+    ],
+    "amostras": {
+      "positiva": {
+        "linha": 1937,
+        "coluna": "H",
+        "campo": "FUN_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Total",
+        "valor": 19.5
+      },
+      "marcador": {
+        "linha": 1939,
+        "coluna": "X",
+        "campo": "MED_04_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Rural",
+        "valor": "--"
+      },
+      "zero": {
+        "linha": 1948,
+        "coluna": "K",
+        "campo": "FUN_01_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Privada",
+        "localizacao": "Total",
+        "valor": 0
+      }
+    },
+    "sha256_medidas": "ef6b84c686ac0f9d03c4835f27dba170cdb56581b1456a57c56331d963c9067f"
+  },
+  "2024": {
+    "zip_sha256": "921bf32207949cdc29e40554fdb68b65e914daf019ce5358054deb60401d5bdf",
+    "medidas": 5389,
+    "registros": 317,
+    "codigos": [
+      1500107,
+      1500206,
+      1500602,
+      1500800,
+      1501204,
+      1501402,
+      1501709,
+      1501808,
+      1502103,
+      1502400,
+      1502905,
+      1503101,
+      1503309,
+      1503804,
+      1504000,
+      1504604,
+      1505205,
+      1505908,
+      1506203,
+      1507102,
+      1508001,
+      1508100
+    ],
+    "amostras": {
+      "positiva": {
+        "linha": 1941,
+        "coluna": "H",
+        "campo": "FUN_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Total",
+        "valor": 18.9
+      },
+      "marcador": {
+        "linha": 1941,
+        "coluna": "X",
+        "campo": "MED_04_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Total",
+        "valor": "--"
+      },
+      "zero": {
+        "linha": 2045,
+        "coluna": "K",
+        "campo": "FUN_01_CAT_0",
+        "codigo": 1500602,
+        "municipio": "Altamira",
+        "dependencia": "Privada",
+        "localizacao": "Total",
+        "valor": 0
+      }
+    },
+    "sha256_medidas": "5f263906349cc4bea5df916ea92c38ad7ce20be58ffb4f9c2f6ae11e9b259965"
+  },
+  "2025": {
+    "zip_sha256": "91f8f4c9f3609c7c3c9d4af9318371d6ab9c91c13e8dadeaef3e56e7a5c38a9b",
+    "medidas": 5406,
+    "registros": 318,
+    "codigos": [
+      1500107,
+      1500206,
+      1500602,
+      1500800,
+      1501204,
+      1501402,
+      1501709,
+      1501808,
+      1502103,
+      1502400,
+      1502905,
+      1503101,
+      1503309,
+      1503804,
+      1504000,
+      1504604,
+      1505205,
+      1505908,
+      1506203,
+      1507102,
+      1508001,
+      1508100
+    ],
+    "amostras": {
+      "positiva": {
+        "linha": 1937,
+        "coluna": "H",
+        "campo": "FUN_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Total",
+        "valor": 17
+      },
+      "marcador": {
+        "linha": 1937,
+        "coluna": "X",
+        "campo": "MED_04_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Total",
+        "localizacao": "Total",
+        "valor": "--"
+      },
+      "zero": {
+        "linha": 1948,
+        "coluna": "K",
+        "campo": "FUN_01_CAT_0",
+        "codigo": 1500107,
+        "municipio": "Abaetetuba",
+        "dependencia": "Privada",
+        "localizacao": "Total",
+        "valor": 0
+      }
+    },
+    "sha256_medidas": "5b749871eb397e35e65e134d8cf6bc49e994335a0f25a1bd762a83b701839d5b"
+  }
+}

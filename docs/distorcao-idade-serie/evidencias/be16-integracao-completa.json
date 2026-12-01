@@ -1,0 +1,52 @@
+{
+  "resultado": "aprovado",
+  "data_utc": "2026-11-30T16:39:46.303850+00:00",
+  "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "api_somente_leitura": "on",
+  "aplicacao": "main.app com dependência de repositório isolada",
+  "totais": {
+    "requisicoes_visao_geral": 1584,
+    "medidas_publicadas": 21386,
+    "sem_registro": 5542,
+    "zeros": 472,
+    "marcadores": 5819,
+    "catalogos_filtrados": 88
+  },
+  "exercicios": {
+    "2022": {
+      "medidas": 5185,
+      "sha256_medidas_http": "c593c403f0f0caf27cb03dcd7a7d3c505ea014cbb0c39cb96ea565c91975b278",
+      "sha256_medidas_dad09": "c593c403f0f0caf27cb03dcd7a7d3c505ea014cbb0c39cb96ea565c91975b278"
+    },
+    "2023": {
+      "medidas": 5406,
+      "sha256_medidas_http": "ef6b84c686ac0f9d03c4835f27dba170cdb56581b1456a57c56331d963c9067f",
+      "sha256_medidas_dad09": "ef6b84c686ac0f9d03c4835f27dba170cdb56581b1456a57c56331d963c9067f"
+    },
+    "2024": {
+      "medidas": 5389,
+      "sha256_medidas_http": "5f263906349cc4bea5df916ea92c38ad7ce20be58ffb4f9c2f6ae11e9b259965",
+      "sha256_medidas_dad09": "5f263906349cc4bea5df916ea92c38ad7ce20be58ffb4f9c2f6ae11e9b259965"
+    },
+    "2025": {
+      "medidas": 5406,
+      "sha256_medidas_http": "5b749871eb397e35e65e134d8cf6bc49e994335a0f25a1bd762a83b701839d5b",
+      "sha256_medidas_dad09": "5b749871eb397e35e65e134d8cf6bc49e994335a0f25a1bd762a83b701839d5b"
+    }
+  },
+  "sha256_gold_antes": "0ad89b3838b97c7232b60a70f58848aa0632875c8d6239a0b3c8211998df439d",
+  "sha256_gold_depois": "0ad89b3838b97c7232b60a70f58848aa0632875c8d6239a0b3c8211998df439d",
+  "sha256_csv_dad09": {
+    "normalizado_2022.csv": "2f9cf00de31aae84d24bdfbb2a9cbc417a4bb0333568ae7244abae73a902387e",
+    "normalizado_2023.csv": "3f714608b25c94c3d80c82546adc0313e06694aa2ac5eafcc90689b63caae46d",
+    "normalizado_2024.csv": "8650213719a6ea29a9f14eb40219118c5faa86abe07f5cc717cf8b967ef4636c",
+    "normalizado_2025.csv": "828160f812be9ef7bc38fc60734a1932b4f618d7d8c234df4b5171ba907eeca7"
+  },
+  "sha256_pipeline_dad10": {
+    "carregar.py": "bc009f2ef3b417845c78c9016911d7a66da4cfb299203b9b311de13a70355338",
+    "modelo.sql": "62209548487613bc1862cc0f23b11066422f83d0859537ffb8c802dfd95ebec0"
+  },
+  "tdi_disponivel_no_banco_sie": false,
+  "base_temporaria_removida": true,
+  "limite": "Integração local com propostas DAD09/DAD10. Carga no SIE, data de carga e aceite continuam pendentes."
+}

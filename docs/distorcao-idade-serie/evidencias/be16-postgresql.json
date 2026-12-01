@@ -1,0 +1,98 @@
+{
+  "data_utc": "2026-11-30T16:12:16.339667+00:00",
+  "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "api_somente_leitura": "on",
+  "amostras": [
+    {
+      "ano": 2022,
+      "tipo": "positiva",
+      "indicador": "FUN_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 19.5
+    },
+    {
+      "ano": 2022,
+      "tipo": "marcador",
+      "indicador": "MED_04_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": null
+    },
+    {
+      "ano": 2022,
+      "tipo": "zero",
+      "indicador": "MED_02_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 0.0
+    },
+    {
+      "ano": 2023,
+      "tipo": "positiva",
+      "indicador": "FUN_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 19.5
+    },
+    {
+      "ano": 2023,
+      "tipo": "marcador",
+      "indicador": "MED_04_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": null
+    },
+    {
+      "ano": 2023,
+      "tipo": "zero",
+      "indicador": "FUN_01_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 0.0
+    },
+    {
+      "ano": 2024,
+      "tipo": "positiva",
+      "indicador": "FUN_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 18.9
+    },
+    {
+      "ano": 2024,
+      "tipo": "marcador",
+      "indicador": "MED_04_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": null
+    },
+    {
+      "ano": 2024,
+      "tipo": "zero",
+      "indicador": "FUN_01_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 0.0
+    },
+    {
+      "ano": 2025,
+      "tipo": "positiva",
+      "indicador": "FUN_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 17.0
+    },
+    {
+      "ano": 2025,
+      "tipo": "marcador",
+      "indicador": "MED_04_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": null
+    },
+    {
+      "ano": 2025,
+      "tipo": "zero",
+      "indicador": "FUN_01_CAT_0",
+      "resultado": "aprovado",
+      "taxa_percentual": 0.0
+    }
+  ],
+  "filtros_aprovados": true,
+  "modelo_dad10_sha256": "62209548487613bc1862cc0f23b11066422f83d0859537ffb8c802dfd95ebec0",
+  "tdi_disponivel_no_banco_sie": false,
+  "linhas_antes": 12,
+  "linhas_depois": 12,
+  "base_temporaria_removida": true,
+  "limite": "Amostras oficiais em banco isolado. A carga integral da DAD10 no banco SIE e o aceite continuam pendentes."
+}

@@ -225,7 +225,9 @@ async def test_escolas_hover_traz_pibid_e_ideb(fake_repo_full):
     cd_escola_a = bar_traces[0]["customdata"][0]
     # índices: [rotulo, possui, ano, subprojeto, bolsistas, ideb_texto]
     assert cd_escola_a[3] == "Matemática / Física"
-    assert cd_escola_a[4] == 7
+    # O serviço formata a contagem para exibição no customdata do Plotly;
+    # a suíte de Infraestrutura usa a mesma convenção para o hover.
+    assert cd_escola_a[4] == "7"
     assert "Anos Iniciais: 4.9" in cd_escola_a[5]
 
 
