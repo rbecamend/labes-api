@@ -1,9 +1,10 @@
-"""Prepara os dados oficiais no build e inicializa a TDI do Render uma vez."""
+"""Gera a carga verificada da TDI e inicializa o banco do Render."""
 
 import argparse
 import asyncio
 import gzip
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -21,15 +22,16 @@ HERE = Path(__file__).resolve().parent
 BASE_INEP = "https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais"
 
 
-def preparar(destino: Path) -> None:
+def preparar(destino: Path, originais: Path | None = None) -> None:
     catalogo = json.loads((HERE / "referencia_dad09.json").read_text(encoding="utf-8-sig"))
     lotes = []
     with tempfile.TemporaryDirectory() as diretorio:
         for ano, referencia in sorted(catalogo.items()):
-            arquivo = Path(diretorio) / f"TDI_{ano}_MUNICIPIOS.zip"
-            with urlopen(f"{BASE_INEP}/{ano}/{arquivo.name}", timeout=90) as resposta:
-                with arquivo.open("wb") as saida:
-                    shutil.copyfileobj(resposta, saida)
+            arquivo = (originais or Path(diretorio)) / f"TDI_{ano}_MUNICIPIOS.zip"
+            if originais is None:
+                with urlopen(f"{BASE_INEP}/{ano}/{arquivo.name}", timeout=90) as resposta:
+                    with arquivo.open("wb") as saida:
+                        shutil.copyfileobj(resposta, saida)
             if hashlib.sha256(arquivo.read_bytes()).hexdigest() != referencia["zip_sha256"]:
                 raise ValueError(f"SHA-256 divergente para {arquivo.name}")
             codigos = set(referencia["codigos"])
@@ -39,8 +41,10 @@ def preparar(destino: Path) -> None:
             lotes.append((fonte, linhas))
             print(f"TDI {ano}: {len(linhas)} medidas verificadas", flush=True)
 
-    with gzip.open(destino, "wt", encoding="utf-8") as saida:
-        json.dump(lotes, saida, ensure_ascii=False, separators=(",", ":"), default=str)
+    with destino.open("wb") as arquivo:
+        with gzip.GzipFile(filename="", fileobj=arquivo, mode="wb", mtime=0) as compactado:
+            with io.TextIOWrapper(compactado, encoding="utf-8") as saida:
+                json.dump(lotes, saida, ensure_ascii=False, separators=(",", ":"), default=str)
 
 
 async def inicializar(entrada: Path) -> None:
@@ -88,8 +92,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("etapa", choices=("preparar", "inicializar"))
     parser.add_argument("arquivo", type=Path)
+    parser.add_argument("--originais", type=Path, help="Pasta local dos ZIPs oficiais")
     args = parser.parse_args()
     if args.etapa == "preparar":
-        preparar(args.arquivo)
+        preparar(args.arquivo, args.originais)
     else:
         asyncio.run(inicializar(args.arquivo))
