@@ -58,6 +58,18 @@ Para novos exercícios, fornecer os ZIPs pelo nome oficial. O catálogo opcional
 
 A leitura e a validação de todos os insumos precedem a publicação. A criação dos objetos, o registro de proveniência, a substituição das medidas e o registro do instante de carga compartilham uma transação. Após cada COPY, `statement_timestamp()` registra o instante real do banco para os municípios/exercícios selecionados, inclusive combinações sem linhas publicadas. Uma recarga parcial preserva os metadados dos demais recortes. O metadado fica em tabela separada para preservar o conteúdo e os hashes das medidas oficiais. Aplicar apenas o DDL não inventa datas para cargas antigas: executar uma carga efetiva pelo pipeline atualizado antes de disponibilizar a BE16. A API apresenta a data UTC desse instante no formato `AAAA-MM-DD`. Um bloqueio transacional serializa cargas DAD10 concorrentes. O PostgreSQL reforça a unicidade, as chaves estrangeiras e a consistência de taxa, estado e valor original. Um erro aborta o comando e o diagnóstico segue para stderr.
 
+## Carga inicial no Render
+
+O build usa `carga-verificada.json.gz`, o recorte municipal publicado a partir dos quatro ZIPs auditados na DAD09. O pacote preserva os hashes e as linhas de origem dos dados. No primeiro início, o serviço aplica a carga DAD10 caso a TDI ainda esteja vazia. Atualizações em uma base já carregada são feitas pelo pipeline de Dados.
+
+Para reproduzir o pacote com os ZIPs auditados, execute na raiz do repositório:
+
+~~~sh
+uv run --no-project --with-requirements dados/tdi/requirements.txt \
+  python dados/tdi/carga_render.py preparar dados/tdi/carga-verificada.json.gz \
+  --originais /caminho/para/os/zips
+~~~
+
 ## Reproduzir a validação isolada
 
 ~~~powershell

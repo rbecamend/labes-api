@@ -13,14 +13,6 @@ COPY pyproject.toml uv.lock ./
 
 RUN uv sync --frozen --no-install-project --no-dev
 
-ARG PREPARAR_TDI_RENDER=true
-COPY dados/tdi/ ./dados/tdi/
-RUN mkdir /app/tdi-release && \
-    if [ "$PREPARAR_TDI_RENDER" = "true" ]; then \
-        uv run --no-project --with-requirements dados/tdi/requirements.txt \
-            python dados/tdi/carga_render.py preparar /app/tdi-release/dados.json.gz; \
-    fi
-
 COPY . .
 
 RUN uv sync --frozen --no-dev
@@ -32,8 +24,8 @@ WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/main.py /app/main.py
 COPY --from=builder /app/app /app/app
-COPY --from=builder /app/dados/tdi /app/dados/tdi
-COPY --from=builder /app/tdi-release /app/tdi-release
+COPY --from=builder /app/dados/tdi/carregar.py /app/dados/tdi/carga_render.py /app/dados/tdi/modelo.sql /app/dados/tdi/
+COPY --from=builder /app/dados/tdi/carga-verificada.json.gz /app/tdi-release/dados.json.gz
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
