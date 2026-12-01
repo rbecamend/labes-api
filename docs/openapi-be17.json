@@ -1,0 +1,1086 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "labes-api",
+    "version": "0.7.0"
+  },
+  "paths": {
+    "/distorcao-idade-serie/filtros": {
+      "get": {
+        "tags": [
+          "distorcao-idade-serie"
+        ],
+        "summary": "Disponibilidade dos filtros da Distorção Idade-Série",
+        "description": "Lista opções existentes na Gold, incluindo células sem taxa publicada.\n\nO catálogo pode ser restringido por município e exercício. Ele inclui os\n17 indicadores disponíveis de etapa, subetapa e série, sem inventar combinações.",
+        "operationId": "get_filtros_tdi_distorcao_idade_serie_filtros_get",
+        "parameters": [
+          {
+            "name": "co_municipio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9999999,
+                  "minimum": 1000000
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Co Municipio"
+            }
+          },
+          {
+            "name": "ano",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2025,
+                  "minimum": 2022
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ano"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FiltrosTdiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Município inexistente ou fora do recorte do SIE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parâmetros inválidos: detail para validação FastAPI ou code/message para validação de disponibilidade.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ErroTdiResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErroValidacaoTdiResponse"
+                    }
+                  ],
+                  "title": "Response 422 Get Filtros Tdi Distorcao Idade Serie Filtros Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna inesperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Warehouse indisponível ou dados da fonte inconsistentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/distorcao-idade-serie/municipios/{co_municipio}": {
+      "get": {
+        "tags": [
+          "distorcao-idade-serie"
+        ],
+        "summary": "Visão geral municipal da Distorção Idade-Série",
+        "description": "Retorna a taxa oficial e sua proveniência para o recorte solicitado.\n\nTotal e Pública são consultados diretamente, sem médias entre redes. Zero\né válido. `--` vira `nao_informado` com NULL; ausência da combinação vira\n`sem_registro` com NULL, ambos com HTTP 200. A ordem segue o catálogo INEP.\nA fonte informa a última data UTC de carga persistida para o município/ano.",
+        "operationId": "get_visao_geral_tdi_distorcao_idade_serie_municipios__co_municipio__get",
+        "parameters": [
+          {
+            "name": "co_municipio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9999999,
+              "minimum": 1000000,
+              "description": "Código IBGE de sete dígitos.",
+              "title": "Co Municipio"
+            },
+            "description": "Código IBGE de sete dígitos."
+          },
+          {
+            "name": "ano",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2025,
+                  "minimum": 2022
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exercício; omitido usa o último disponível na base TDI.",
+              "title": "Ano"
+            },
+            "description": "Exercício; omitido usa o último disponível na base TDI."
+          },
+          {
+            "name": "dependencia",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DependenciaTdi",
+              "default": "Total"
+            }
+          },
+          {
+            "name": "localizacao",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LocalizacaoTdi",
+              "default": "Total"
+            }
+          },
+          {
+            "name": "indicadores",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IndicadorTdi"
+                  },
+                  "minItems": 1,
+                  "maxItems": 17
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Seleção repetível de etapas/subetapas/séries. Omitida retorna os 17 indicadores. Repetições são rejeitadas.",
+              "title": "Indicadores"
+            },
+            "description": "Seleção repetível de etapas/subetapas/séries. Omitida retorna os 17 indicadores. Repetições são rejeitadas."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisaoGeralTdiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Município inexistente ou fora do recorte do SIE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parâmetros inválidos: detail para validação FastAPI ou code/message para validação de disponibilidade.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ErroTdiResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErroValidacaoTdiResponse"
+                    }
+                  ],
+                  "title": "Response 422 Get Visao Geral Tdi Distorcao Idade Serie Municipios  Co Municipio  Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna inesperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Warehouse indisponível ou dados da fonte inconsistentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/distorcao-idade-serie/municipios/{co_municipio}/serie-temporal": {
+      "get": {
+        "tags": [
+          "distorcao-idade-serie"
+        ],
+        "summary": "Série temporal da Distorção Idade-Série por município",
+        "description": "Retorna a série oficial anual sem substituir ausências por zero.\n\nMantém rede, localização, etapa e série fixos ao longo do período.\nA variação em p.p. é taxa final menos taxa inicial e só existe quando\nas duas taxas extremas estão publicadas como valores numéricos.",
+        "operationId": "get_serie_temporal_tdi_distorcao_idade_serie_municipios__co_municipio__serie_temporal_get",
+        "parameters": [
+          {
+            "name": "co_municipio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9999999,
+              "minimum": 1000000,
+              "description": "Código IBGE de sete dígitos.",
+              "title": "Co Municipio"
+            },
+            "description": "Código IBGE de sete dígitos."
+          },
+          {
+            "name": "ano_inicio",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "description": "Primeiro exercício, de 2022 a 2025.",
+              "title": "Ano Inicio"
+            },
+            "description": "Primeiro exercício, de 2022 a 2025."
+          },
+          {
+            "name": "ano_fim",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "description": "Último exercício; o intervalo deve conter pelo menos dois anos inclusivos.",
+              "title": "Ano Fim"
+            },
+            "description": "Último exercício; o intervalo deve conter pelo menos dois anos inclusivos."
+          },
+          {
+            "name": "dependencia",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DependenciaTdi",
+              "default": "Total"
+            }
+          },
+          {
+            "name": "localizacao",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LocalizacaoTdi",
+              "default": "Total"
+            }
+          },
+          {
+            "name": "etapa",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/EtapaTdi",
+              "description": "Etapa de ensino: fundamental ou medio."
+            },
+            "description": "Etapa de ensino: fundamental ou medio."
+          },
+          {
+            "name": "serie",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/IndicadorTdi",
+              "description": "Chave do indicador no catálogo TDI, compatível com a etapa selecionada."
+            },
+            "description": "Chave do indicador no catálogo TDI, compatível com a etapa selecionada."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieTemporalTdiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Município inexistente ou fora do recorte do SIE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parâmetros inválidos: detail para validação FastAPI ou code/message para validação de disponibilidade.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ErroTdiResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErroValidacaoTdiResponse"
+                    }
+                  ],
+                  "title": "Response 422 Get Serie Temporal Tdi Distorcao Idade Serie Municipios  Co Municipio  Serie Temporal Get"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna inesperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Warehouse indisponível ou dados da fonte inconsistentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroTdiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DependenciaTdi": {
+        "type": "string",
+        "enum": [
+          "Total",
+          "Pública",
+          "Federal",
+          "Estadual",
+          "Municipal",
+          "Privada"
+        ],
+        "title": "DependenciaTdi"
+      },
+      "ErroTdiResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "not_found",
+              "validation_error",
+              "warehouse_unavailable",
+              "source_data_inconsistent",
+              "internal_error"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErroTdiResponse"
+      },
+      "ErroValidacaoTdiResponse": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErroValidacaoTdiResponse"
+      },
+      "FiltrosTdiData": {
+        "properties": {
+          "municipios": {
+            "items": {
+              "$ref": "#/components/schemas/MunicipioTdi"
+            },
+            "type": "array",
+            "title": "Municipios"
+          },
+          "anos": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Anos"
+          },
+          "dependencias": {
+            "items": {
+              "$ref": "#/components/schemas/DependenciaTdi"
+            },
+            "type": "array",
+            "title": "Dependencias"
+          },
+          "localizacoes": {
+            "items": {
+              "$ref": "#/components/schemas/LocalizacaoTdi"
+            },
+            "type": "array",
+            "title": "Localizacoes"
+          },
+          "indicadores": {
+            "items": {
+              "$ref": "#/components/schemas/IndicadorCatalogoTdi"
+            },
+            "type": "array",
+            "title": "Indicadores"
+          },
+          "fonte": {
+            "$ref": "#/components/schemas/FonteTdi"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "municipios",
+          "anos",
+          "dependencias",
+          "localizacoes",
+          "indicadores",
+          "fonte"
+        ],
+        "title": "FiltrosTdiData"
+      },
+      "FiltrosTdiResponse": {
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "const": "filtros_distorcao_idade_serie",
+            "title": "Descricao"
+          },
+          "data": {
+            "$ref": "#/components/schemas/FiltrosTdiData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "descricao",
+          "data"
+        ],
+        "title": "FiltrosTdiResponse"
+      },
+      "FiltrosVisaoGeralTdi": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano"
+          },
+          "dependencia": {
+            "$ref": "#/components/schemas/DependenciaTdi"
+          },
+          "localizacao": {
+            "$ref": "#/components/schemas/LocalizacaoTdi"
+          },
+          "indicadores": {
+            "items": {
+              "$ref": "#/components/schemas/IndicadorTdi"
+            },
+            "type": "array",
+            "title": "Indicadores"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano",
+          "dependencia",
+          "localizacao",
+          "indicadores"
+        ],
+        "title": "FiltrosVisaoGeralTdi"
+      },
+      "FonteTdi": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "anos_referencia": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Anos Referencia"
+          },
+          "data_carga": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Carga",
+            "description": "Última data UTC de carga do recorte. NULL apenas para cargas antigas sem metadado."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "url",
+          "anos_referencia"
+        ],
+        "title": "FonteTdi"
+      },
+      "IndicadorCatalogoTdi": {
+        "properties": {
+          "chave": {
+            "$ref": "#/components/schemas/IndicadorTdi"
+          },
+          "campo_inep": {
+            "type": "string",
+            "title": "Campo Inep"
+          },
+          "rotulo": {
+            "type": "string",
+            "title": "Rotulo"
+          },
+          "etapa": {
+            "type": "string",
+            "enum": [
+              "fundamental",
+              "medio"
+            ],
+            "title": "Etapa"
+          },
+          "nivel": {
+            "type": "string",
+            "enum": [
+              "etapa",
+              "subetapa",
+              "serie"
+            ],
+            "title": "Nivel"
+          },
+          "ordem": {
+            "type": "integer",
+            "title": "Ordem"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "chave",
+          "campo_inep",
+          "rotulo",
+          "etapa",
+          "nivel",
+          "ordem"
+        ],
+        "title": "IndicadorCatalogoTdi"
+      },
+      "IndicadorTdi": {
+        "type": "string",
+        "enum": [
+          "fundamental_total",
+          "fundamental_anos_iniciais",
+          "fundamental_anos_finais",
+          "fundamental_1_ano",
+          "fundamental_2_ano",
+          "fundamental_3_ano",
+          "fundamental_4_ano",
+          "fundamental_5_ano",
+          "fundamental_6_ano",
+          "fundamental_7_ano",
+          "fundamental_8_ano",
+          "fundamental_9_ano",
+          "medio_total",
+          "medio_1_serie",
+          "medio_2_serie",
+          "medio_3_serie",
+          "medio_4_serie"
+        ],
+        "title": "IndicadorTdi"
+      },
+      "LocalizacaoTdi": {
+        "type": "string",
+        "enum": [
+          "Total",
+          "Urbana",
+          "Rural"
+        ],
+        "title": "LocalizacaoTdi"
+      },
+      "MetodologiaTdi": {
+        "properties": {
+          "versao": {
+            "type": "string",
+            "const": "distorcao-idade-serie-v1-provisoria",
+            "title": "Versao"
+          },
+          "homologada": {
+            "type": "boolean",
+            "const": false,
+            "title": "Homologada"
+          },
+          "definicao": {
+            "type": "string",
+            "title": "Definicao"
+          },
+          "precisao_casas_decimais": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Precisao Casas Decimais"
+          },
+          "avisos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avisos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "versao",
+          "homologada",
+          "definicao",
+          "precisao_casas_decimais",
+          "avisos"
+        ],
+        "title": "MetodologiaTdi"
+      },
+      "MunicipioTdi": {
+        "properties": {
+          "co_municipio": {
+            "type": "integer",
+            "maximum": 9999999.0,
+            "minimum": 1000000.0,
+            "title": "Co Municipio"
+          },
+          "no_municipio": {
+            "type": "string",
+            "minLength": 1,
+            "title": "No Municipio"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "co_municipio",
+          "no_municipio"
+        ],
+        "title": "MunicipioTdi"
+      },
+      "ProvenienciaTdi": {
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256"
+          },
+          "origem": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Origem"
+          },
+          "arquivo": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Arquivo"
+          },
+          "planilha": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Planilha"
+          },
+          "linha": {
+            "type": "integer",
+            "minimum": 10.0,
+            "title": "Linha"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sha256",
+          "origem",
+          "arquivo",
+          "planilha",
+          "linha"
+        ],
+        "title": "ProvenienciaTdi"
+      },
+      "TaxaTdi": {
+        "properties": {
+          "indicador": {
+            "$ref": "#/components/schemas/IndicadorTdi"
+          },
+          "taxa_percentual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taxa Percentual",
+            "description": "Percentual oficial, sem recálculo ou arredondamento adicional."
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "disponivel",
+              "nao_informado",
+              "sem_registro"
+            ],
+            "title": "Estado"
+          },
+          "valor_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Original"
+          },
+          "proveniencia": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProvenienciaTdi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "indicador",
+          "taxa_percentual",
+          "estado",
+          "valor_original",
+          "proveniencia"
+        ],
+        "title": "TaxaTdi"
+      },
+      "VisaoGeralTdiData": {
+        "properties": {
+          "municipio": {
+            "$ref": "#/components/schemas/MunicipioTdi"
+          },
+          "filtros": {
+            "$ref": "#/components/schemas/FiltrosVisaoGeralTdi"
+          },
+          "taxas": {
+            "items": {
+              "$ref": "#/components/schemas/TaxaTdi"
+            },
+            "type": "array",
+            "title": "Taxas"
+          },
+          "fonte": {
+            "$ref": "#/components/schemas/FonteTdi"
+          },
+          "metodologia": {
+            "$ref": "#/components/schemas/MetodologiaTdi"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "municipio",
+          "filtros",
+          "taxas",
+          "fonte",
+          "metodologia"
+        ],
+        "title": "VisaoGeralTdiData"
+      },
+      "VisaoGeralTdiResponse": {
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "const": "visao_geral_distorcao_idade_serie_municipio",
+            "title": "Descricao"
+          },
+          "data": {
+            "$ref": "#/components/schemas/VisaoGeralTdiData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "descricao",
+          "data"
+        ],
+        "title": "VisaoGeralTdiResponse"
+      },
+      "SerieTemporalTdiResponse": {
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "const": "serie_temporal_distorcao_idade_serie_municipio",
+            "title": "Descricao"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SerieTemporalTdiData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "descricao",
+          "data"
+        ],
+        "title": "SerieTemporalTdiResponse"
+      },
+      "EtapaTdi": {
+        "type": "string",
+        "enum": [
+          "fundamental",
+          "medio"
+        ],
+        "title": "EtapaTdi"
+      },
+      "SerieTemporalTdiData": {
+        "properties": {
+          "municipio": {
+            "$ref": "#/components/schemas/MunicipioTdi"
+          },
+          "filtros": {
+            "$ref": "#/components/schemas/FiltrosSerieTemporalTdi"
+          },
+          "serie": {
+            "items": {
+              "$ref": "#/components/schemas/PontoTemporalTdi"
+            },
+            "type": "array",
+            "title": "Serie"
+          },
+          "variacao": {
+            "$ref": "#/components/schemas/VariacaoTemporalTdi"
+          },
+          "fonte": {
+            "$ref": "#/components/schemas/FonteTdi"
+          },
+          "metodologia": {
+            "$ref": "#/components/schemas/MetodologiaTdi"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "municipio",
+          "filtros",
+          "serie",
+          "variacao",
+          "fonte",
+          "metodologia"
+        ],
+        "title": "SerieTemporalTdiData"
+      },
+      "PontoTemporalTdi": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano"
+          },
+          "taxa": {
+            "$ref": "#/components/schemas/TaxaTdi"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano",
+          "taxa"
+        ],
+        "title": "PontoTemporalTdi"
+      },
+      "FiltrosSerieTemporalTdi": {
+        "properties": {
+          "ano_inicio": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Inicio"
+          },
+          "ano_fim": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Fim"
+          },
+          "dependencia": {
+            "$ref": "#/components/schemas/DependenciaTdi"
+          },
+          "localizacao": {
+            "$ref": "#/components/schemas/LocalizacaoTdi"
+          },
+          "etapa": {
+            "type": "string",
+            "enum": [
+              "fundamental",
+              "medio"
+            ],
+            "title": "Etapa"
+          },
+          "serie": {
+            "$ref": "#/components/schemas/IndicadorTdi"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano_inicio",
+          "ano_fim",
+          "dependencia",
+          "localizacao",
+          "etapa",
+          "serie"
+        ],
+        "title": "FiltrosSerieTemporalTdi"
+      },
+      "VariacaoTemporalTdi": {
+        "properties": {
+          "ano_inicio": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Inicio"
+          },
+          "ano_fim": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Fim"
+          },
+          "pontos_percentuais": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pontos Percentuais",
+            "description": "Taxa final menos taxa inicial, em pontos percentuais; NULL se algum extremo estiver indisponível."
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "disponivel",
+              "indisponivel"
+            ],
+            "title": "Estado"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano_inicio",
+          "ano_fim",
+          "estado"
+        ],
+        "title": "VariacaoTemporalTdi"
+      }
+    }
+  }
+}
