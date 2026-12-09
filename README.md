@@ -8,6 +8,7 @@ API do observatório de dados, construída com **FastAPI** seguindo a arquitetur
 - [Branches](docs/BRANCHING.md) — convenções de branches e fluxo de trabalho com Git
 - [Integração Escola × Município](docs/BE-08-INTEGRACAO-FRONTEND.md) — rota, exemplo JSON, erros e configuração do frontend
 - [Distorção Idade-Série — BE16](docs/distorcao-idade-serie/BE16_API_VISAO_GERAL.md) — contrato de visão geral, filtros, amostras e pendências de integração
+- [Gastos com Educação — #99](docs/gastos-educacao/BE99_CONTRATO_CONSULTA_ANUAL.md) — contrato preliminar da consulta anual e exemplo sintético
 - [Distorção Idade-Série — BE17](docs/distorcao-idade-serie/BE17_API_SERIE_TEMPORAL.md) — consulta temporal municipal, filtros, variação em pontos percentuais e estados de ausência
 - [Distorção Idade-Série — BE17](docs/distorcao-idade-serie/BE17_API_SERIE_TEMPORAL.md) — consulta temporal municipal, filtros, variação em pontos percentuais e estados de ausência
 
