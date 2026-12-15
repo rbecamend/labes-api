@@ -1,15 +1,18 @@
 """Conferência local da #50 em SQLite temporário. Rodar com as dependências do SIE."""
 from contextlib import closing
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 from sqlalchemy import create_engine, text
 
 from carregar import preparar, salvar
+from finbra import ler_exportacoes
 from siconfi import COLUNA, PASTA, extrair, ler_amostra
 
 
@@ -53,5 +56,52 @@ def conferir():
     print("OK: duas cargas idênticas, 16 referências conferidas e zero distinto de ausência.")
 
 
+def gravar_zip_finbra(caminho, valor):
+    csv = (
+        "Exercício: 2024\nEscopo: Municípios\nTabela: Despesas por Função (Anexo I-E)\n"
+        "Cod.IBGE;UF;Conta;Coluna;Identificador da Conta;Valor\n"
+        f"1501402;PA;12 - Educação;Despesas Liquidadas;siconfi-cor_TotalDespesas;{valor}\n"
+    )
+    with ZipFile(caminho, "w") as arquivo:
+        arquivo.writestr("finbra.csv", csv.encode("latin-1"))
+
+
+def conferir_versoes_finbra():
+    captura = datetime(2026, 12, 12, tzinfo=timezone.utc)
+    chave = ("1501402", "2024")
+    consulta = text("SELECT * FROM gasto_educacao_dca WHERE conta = '12'")
+    with tempfile.TemporaryDirectory() as pasta:
+        original = Path(pasta) / "original.zip"
+        copia = Path(pasta) / "copia.zip"
+        revisao = Path(pasta) / "revisao.zip"
+        gravar_zip_finbra(original, "1000,00")
+        copia.write_bytes(original.read_bytes())
+        gravar_zip_finbra(revisao, "900,00")
+        engine = create_engine("sqlite://")
+        try:
+            with engine.begin() as conn:
+                preparar(conn)
+                for arquivo, instante in [
+                    (original, captura),
+                    (copia, captura + timedelta(days=1)),
+                    (revisao, captura - timedelta(days=1)),
+                    (revisao, captura + timedelta(days=1)),
+                ]:
+                    linhas, sha = ler_exportacoes([arquivo], [chave])[chave]
+                    salvar(conn, *chave, extrair(*chave, linhas), instante, sha)
+                    registro = conn.execute(consulta).one()
+                    if arquivo == original:
+                        inicial = registro
+                    elif arquivo == revisao and instante > captura:
+                        assert registro.valor_centavos == 90000
+                        assert registro.sha256 != inicial.sha256
+                    else:
+                        assert registro == inicial
+        finally:
+            engine.dispose()
+
+
 if __name__ == "__main__":
     conferir()
+    conferir_versoes_finbra()
+    print("OK: cópia idêntica e captura antiga preservadas, retificação mais recente aplicada.")

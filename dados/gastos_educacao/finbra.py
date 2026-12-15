@@ -1,7 +1,6 @@
 """Importação dos ZIPs municipais de Despesas por Função exportados pelo FINBRA."""
 import csv
 import hashlib
-from datetime import datetime, timezone
 from decimal import Decimal
 from io import BytesIO, TextIOWrapper
 from zipfile import ZipFile
@@ -15,7 +14,6 @@ def ler_exportacoes(arquivos, pares):
     for arquivo in arquivos:
         blob = arquivo.read_bytes()
         sha = hashlib.sha256(blob).hexdigest()
-        data_arquivo = datetime.fromtimestamp(arquivo.stat().st_mtime, timezone.utc)
         with ZipFile(BytesIO(blob)) as zipado, zipado.open("finbra.csv") as raw:
             with TextIOWrapper(raw, encoding="latin-1", newline="") as f:
                 cab = [f.readline().strip() for _ in range(3)]
@@ -43,7 +41,7 @@ def ler_exportacoes(arquivos, pares):
                         cod_conta=r["Identificador da Conta"].removeprefix("siconfi-cor_"),
                         valor=Decimal(bruto.replace(",", ".")) if bruto else None))
                 for ibge, linhas in municipios.items():
-                    resultado[ibge, ano] = linhas, data_arquivo, sha
+                    resultado[ibge, ano] = linhas, sha
     if resultado.keys() != selecionados:
         raise ValueError("Faltam arquivos anuais para o recorte solicitado")
     return resultado

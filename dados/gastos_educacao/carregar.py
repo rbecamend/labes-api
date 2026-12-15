@@ -24,8 +24,19 @@ UPSERT = text("""
         valor_centavos = excluded.valor_centavos, estado_fonte = excluded.estado_fonte,
         url_dca = excluded.url_dca, sha256 = excluded.sha256,
         capturado_em = excluded.capturado_em, data_carga = excluded.data_carga
-    WHERE excluded.capturado_em > gasto_educacao_dca.capturado_em
+    WHERE excluded.sha256 <> gasto_educacao_dca.sha256
+      AND excluded.capturado_em > gasto_educacao_dca.capturado_em
 """)
+
+
+def ler_instante_captura(valor):
+    try:
+        instante = datetime.fromisoformat(valor)
+        if instante.utcoffset() is None:
+            raise ValueError("fuso horário ausente")
+    except ValueError as erro:
+        raise argparse.ArgumentTypeError("Informe a captura real em ISO 8601 com fuso horário") from erro
+    return instante.astimezone(timezone.utc)
 
 
 def selecionar(municipios, anos, amostra):
@@ -95,7 +106,11 @@ async def executar(args, pares):
         for ibge, ano in pares:
             try:
                 leitor = ler_amostra if args.amostra else ler_api
-                linhas, captura, sha = exportacoes[ibge, ano] if exportacoes else leitor(ibge, ano)
+                if exportacoes:
+                    linhas, sha = exportacoes[ibge, ano]
+                    captura = args.finbra_capturado_em
+                else:
+                    linhas, captura, sha = leitor(ibge, ano)
                 contas = extrair(ibge, ano, linhas)
                 await transacao(salvar, ibge, ano, contas, captura, sha)
                 print(f"{ibge}/{ano}: OK ({len(linhas)} linhas no anexo)")
@@ -118,11 +133,15 @@ if __name__ == "__main__":
     fonte = parser.add_mutually_exclusive_group()
     fonte.add_argument("--amostra", action="store_true", help="Usar as quatro capturas de Belém")
     fonte.add_argument("--finbra", nargs="+", type=Path, help="ZIPs oficiais dos exercícios selecionados")
+    parser.add_argument("--finbra-capturado-em", type=ler_instante_captura,
+                        help="Instante real de extração do lote FINBRA, em ISO 8601 com fuso horário")
     destino = parser.add_mutually_exclusive_group(required=True)
     destino.add_argument("--sqlite", type=Path, help="Arquivo de conferência local")
     destino.add_argument("--env-file", type=Path, help="Configuração DB_* do PostgreSQL do SIE")
     destino.add_argument("--postgres", action="store_true", help="Conectar via DATABASE_URL")
     args = parser.parse_args()
+    if bool(args.finbra) != bool(args.finbra_capturado_em):
+        parser.error("Use --finbra e --finbra-capturado-em juntos")
     if args.postgres and not os.environ.get("DATABASE_URL"):
         parser.error("Defina DATABASE_URL para o destino PostgreSQL")
     try:
