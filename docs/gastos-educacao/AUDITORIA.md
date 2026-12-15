@@ -2,7 +2,7 @@
 
 ## Resultado atualizado · FINBRA e PostgreSQL local
 
-A carga #50 processou os ZIPs municipais de 2022, 2023, 2024 e 2025, com o exercício identificado no cabeçalho de cada CSV. A conferência da tabela `silver.gasto_educacao_dca` confirmou 352 chaves, 221 valores numéricos, 123 contas sem linha em anexos com dados e 8 contas afetadas por dois anexos vazios. Nenhuma das contas selecionadas apresentou zero explícito. A repetição dos mesmos ZIPs preservou todas as linhas, inclusive valores, estados e datas. A matriz identifica cada arquivo por SHA-256. Na importação por ZIP, a data de referência técnica do arquivo é a modificação local. A data de carga é registrada separadamente. [Matriz conciliada](matriz_finbra_postgresql.csv) · [Conferência reproduzível](../../dados/gastos_educacao/conferir_finbra.py)
+A carga #50 processou os ZIPs municipais de 2022, 2023, 2024 e 2025, com o exercício identificado no cabeçalho de cada CSV. A conferência da tabela `silver.gasto_educacao_dca` confirmou 352 chaves, 221 valores numéricos, 123 contas sem linha em anexos com dados e 8 contas afetadas por dois anexos vazios. Nenhuma das contas selecionadas apresentou zero explícito. A repetição dos mesmos ZIPs preservou todas as linhas, inclusive valores, estados e datas. A matriz identifica cada arquivo por SHA-256. Na importação por ZIP, o operador informa o instante real de extração do lote. A data de carga é registrada separadamente. [Matriz conciliada](matriz_finbra_postgresql.csv) · [Conferência reproduzível](../../dados/gastos_educacao/conferir_finbra.py)
 
 | Exercício | Municípios com total | Com Fundamental | Com Médio | Com Superior |
 | --- | ---: | ---: | ---: | ---: |
@@ -24,11 +24,11 @@ Mocajuba (PA), IBGE 1504604, Anexo I-E, coluna Despesas Liquidadas, identificado
 
 ## Reprodução e uso na #97
 
-Na raiz do repositório, com as dependências do SIE e os quatro ZIPs municipais do FINBRA, execute a carga inicial e depois a conferência no mesmo PostgreSQL local. Substitua os quatro caminhos pelos arquivos de cada exercício. O segundo comando repete a carga, compara os registros antes e depois e grava uma nova matriz no caminho indicado.
+Na raiz do repositório, com as dependências do SIE e os quatro ZIPs municipais do FINBRA, execute a carga inicial no PostgreSQL local caso ainda não exista uma carga. Substitua os caminhos e informe o instante real de extração do lote em ISO 8601 com fuso horário. A conferência lê o PostgreSQL em uma transação somente leitura e grava uma nova matriz. Com `--verificar-recarga`, ela também repete a carga em um SQLite descartável e compara os registros e seus metadados.
 
 ```shell
-python dados/gastos_educacao/carregar.py --env-file .env --finbra ZIP_2022 ZIP_2023 ZIP_2024 ZIP_2025
-python dados/gastos_educacao/conferir_finbra.py --env-file .env --saida matriz_conferencia.csv ZIP_2022 ZIP_2023 ZIP_2024 ZIP_2025
+python dados/gastos_educacao/carregar.py --env-file .env --finbra-capturado-em CAPTURA_ISO8601 --finbra ZIP_2022 ZIP_2023 ZIP_2024 ZIP_2025
+python dados/gastos_educacao/conferir_finbra.py --env-file .env --saida matriz_conferencia.csv --verificar-recarga ZIP_2022 ZIP_2023 ZIP_2024 ZIP_2025
 ```
 
 A API deve preservar o estado de cada conta. A interface exibe “sem informação” para a conta ausente e “percentual indisponível” quando falta o total da função ou ele vale zero. Com total positivo, um zero declarado corresponde a R$ 0,00 e 0%. Falhas de consulta exigem mensagem de erro e limpeza dos valores da seleção anterior. Os percentuais das três subfunções podem somar menos de 100%, pois a função 12 também inclui outras subfunções. Retificações da DCA podem alterar a cobertura em cargas futuras.
