@@ -23,3 +23,11 @@ def calcular_participacao(
     if valor is None or total_oficial is None or total_oficial <= 0:
         return None
     return (valor * 100 / total_oficial).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+
+NOMES_CLASSIFICACOES = {
+    ContaEducacao.TOTAL: 'Educação',
+    ContaEducacao.ENSINO_FUNDAMENTAL: 'Ensino Fundamental',
+    ContaEducacao.ENSINO_MEDIO: 'Ensino Médio',
+    ContaEducacao.ENSINO_SUPERIOR: 'Ensino Superior',
+}

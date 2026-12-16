@@ -1,0 +1,491 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Gastos com Educação — BE104",
+    "version": "0.7.0",
+    "description": "Contrato OpenAPI gerado da rota BE104 e acrescido de exemplo conciliado com a auditoria DAD13."
+  },
+  "paths": {
+    "/gastos-educacao/municipios/{co_municipio}/serie-temporal": {
+      "get": {
+        "tags": [
+          "gastos-educacao"
+        ],
+        "summary": "Série temporal municipal de gastos com Educação por classificação",
+        "description": "Retorna uma classificação por vez, preservando os estados de cada exercício.",
+        "operationId": "get_serie_temporal_gastos_gastos_educacao_municipios__co_municipio__serie_temporal_get",
+        "parameters": [
+          {
+            "name": "co_municipio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9999999,
+              "minimum": 1000000,
+              "title": "Co Municipio"
+            }
+          },
+          {
+            "name": "ano_inicio",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "description": "Primeiro exercício do intervalo auditado.",
+              "title": "Ano Inicio"
+            },
+            "description": "Primeiro exercício do intervalo auditado."
+          },
+          {
+            "name": "ano_fim",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "description": "Último exercício do intervalo; deve ser maior que ano_inicio.",
+              "title": "Ano Fim"
+            },
+            "description": "Último exercício do intervalo; deve ser maior que ano_inicio."
+          },
+          {
+            "name": "conta",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ContaEducacao",
+              "description": "Classificação DCA: 12, 12.361, 12.362 ou 12.364."
+            },
+            "description": "Classificação DCA: 12, 12.361, 12.362 ou 12.364."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SerieTemporalGastosResponse"
+                },
+                "examples": {
+                  "mocajuba-ensino-fundamental-2023-2024": {
+                    "summary": "Série auditada de Mocajuba para Ensino Fundamental",
+                    "value": {
+                      "descricao": "serie_temporal_gastos_educacao",
+                      "data": {
+                        "municipio": {
+                          "co_municipio": 1504604,
+                          "no_municipio": "Mocajuba"
+                        },
+                        "filtros": {
+                          "ano_inicio": 2023,
+                          "ano_fim": 2024,
+                          "conta": "12.361"
+                        },
+                        "classificacao": {
+                          "conta": "12.361",
+                          "nome": "Ensino Fundamental"
+                        },
+                        "fonte": {
+                          "nome": "DCA/Siconfi",
+                          "anexo": "I-E",
+                          "estagio": "liquidada",
+                          "recorte_contabil": "exceto_intraorcamentarias",
+                          "unidade": "BRL"
+                        },
+                        "pontos": [
+                          {
+                            "ano": 2023,
+                            "valor": "70490549.16",
+                            "disponibilidade": "declarado",
+                            "participacao_percentual": 87.71,
+                            "data_carga": "2026-12-12",
+                            "url_dca": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2023&id_ente=1504604&no_anexo=DCA-Anexo+I-E"
+                          },
+                          {
+                            "ano": 2024,
+                            "valor": "68799916.83",
+                            "disponibilidade": "declarado",
+                            "participacao_percentual": 84.60,
+                            "data_carga": "2026-12-12",
+                            "url_dca": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&id_ente=1504604&no_anexo=DCA-Anexo+I-E"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Município inexistente ou fora do recorte do SIE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna inesperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Warehouse indisponível ou dados da fonte inconsistentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ClassificacaoSerieGastos": {
+        "properties": {
+          "conta": {
+            "$ref": "#/components/schemas/ContaEducacao"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Nome"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conta",
+          "nome"
+        ],
+        "title": "ClassificacaoSerieGastos"
+      },
+      "ContaEducacao": {
+        "type": "string",
+        "enum": [
+          "12",
+          "12.361",
+          "12.362",
+          "12.364"
+        ],
+        "title": "ContaEducacao"
+      },
+      "ErroGastosResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErroGastosResponse"
+      },
+      "FiltrosSerieTemporalGastos": {
+        "properties": {
+          "ano_inicio": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Inicio"
+          },
+          "ano_fim": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Fim"
+          },
+          "conta": {
+            "$ref": "#/components/schemas/ContaEducacao"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano_inicio",
+          "ano_fim",
+          "conta"
+        ],
+        "title": "FiltrosSerieTemporalGastos"
+      },
+      "FonteSerieTemporalGastos": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "const": "DCA/Siconfi",
+            "title": "Nome",
+            "default": "DCA/Siconfi"
+          },
+          "anexo": {
+            "type": "string",
+            "const": "I-E",
+            "title": "Anexo",
+            "default": "I-E"
+          },
+          "estagio": {
+            "type": "string",
+            "const": "liquidada",
+            "title": "Estagio",
+            "default": "liquidada"
+          },
+          "recorte_contabil": {
+            "type": "string",
+            "const": "exceto_intraorcamentarias",
+            "title": "Recorte Contabil",
+            "default": "exceto_intraorcamentarias"
+          },
+          "unidade": {
+            "type": "string",
+            "const": "BRL",
+            "title": "Unidade",
+            "default": "BRL"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "FonteSerieTemporalGastos"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MunicipioGastosEducacao": {
+        "properties": {
+          "co_municipio": {
+            "type": "integer",
+            "maximum": 9999999.0,
+            "minimum": 1000000.0,
+            "title": "Co Municipio"
+          },
+          "no_municipio": {
+            "type": "string",
+            "minLength": 1,
+            "title": "No Municipio"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "co_municipio",
+          "no_municipio"
+        ],
+        "title": "MunicipioGastosEducacao"
+      },
+      "PontoSerieTemporalGastos": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor",
+            "description": "Valor em reais nominais, preservado até os centavos; null quando ausente."
+          },
+          "disponibilidade": {
+            "type": "string",
+            "enum": [
+              "declarado",
+              "sem_linha",
+              "sem_valor",
+              "anexo_sem_linhas",
+              "lacuna"
+            ],
+            "title": "Disponibilidade",
+            "description": "Estado da classificação no exercício; zero declarado permanece com disponibilidade declarado."
+          },
+          "participacao_percentual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participacao Percentual",
+            "description": "Participação no total oficial da Função 12; null quando não aplicável ou indisponível."
+          },
+          "data_carga": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Carga",
+            "description": "Data UTC da carga do exercício."
+          },
+          "url_dca": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url Dca",
+            "description": "URL da consulta oficial DCA/Siconfi usada na carga."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano",
+          "valor",
+          "disponibilidade"
+        ],
+        "title": "PontoSerieTemporalGastos"
+      },
+      "SerieTemporalGastosData": {
+        "properties": {
+          "municipio": {
+            "$ref": "#/components/schemas/MunicipioGastosEducacao"
+          },
+          "filtros": {
+            "$ref": "#/components/schemas/FiltrosSerieTemporalGastos"
+          },
+          "classificacao": {
+            "$ref": "#/components/schemas/ClassificacaoSerieGastos"
+          },
+          "fonte": {
+            "$ref": "#/components/schemas/FonteSerieTemporalGastos"
+          },
+          "pontos": {
+            "items": {
+              "$ref": "#/components/schemas/PontoSerieTemporalGastos"
+            },
+            "type": "array",
+            "title": "Pontos",
+            "description": "Um ponto por exercício, em ordem crescente, incluindo estados sem valor."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "municipio",
+          "filtros",
+          "classificacao",
+          "pontos"
+        ],
+        "title": "SerieTemporalGastosData"
+      },
+      "SerieTemporalGastosResponse": {
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "const": "serie_temporal_gastos_educacao",
+            "title": "Descricao",
+            "default": "serie_temporal_gastos_educacao"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SerieTemporalGastosData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "SerieTemporalGastosResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

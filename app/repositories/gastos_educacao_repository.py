@@ -13,6 +13,8 @@ gasto_educacao_dca = Table(
     Column('conta', String),
     Column('valor_centavos', BigInteger),
     Column('data_carga', DateTime(timezone=True)),
+    Column('estado_fonte', String),
+    Column('url_dca', String),
 )
 
 
@@ -43,3 +45,30 @@ class GastosEducacaoRepository:
         )
         stmt = select(g.exercicio).select_from(origem).where(m.co_municipio == co_municipio)
         return await self._consultar(stmt.distinct().order_by(g.exercicio))
+
+    async def find_serie_temporal(self, co_municipio: int, ano_inicio: int, ano_fim: int):
+        """Retorna todas as contas auditadas no período, inclusive estados sem valor."""
+        m, g = dim_municipio.c, gasto_educacao_dca.c
+        origem = dim_municipio.join(
+            gasto_educacao_dca,
+            and_(
+                g.co_municipio == m.co_municipio,
+                g.exercicio >= ano_inicio,
+                g.exercicio <= ano_fim,
+            ),
+        )
+        stmt = (
+            select(
+                m.no_municipio,
+                g.exercicio,
+                g.conta,
+                g.valor_centavos,
+                g.estado_fonte,
+                g.data_carga,
+                g.url_dca,
+            )
+            .select_from(origem)
+            .where(m.co_municipio == co_municipio)
+            .order_by(g.exercicio, g.conta)
+        )
+        return await self._consultar(stmt)

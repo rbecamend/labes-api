@@ -1,12 +1,18 @@
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.dependencies import get_gastos_educacao_service
 from app.core.exceptions import AppError, WarehouseUnavailableError
-from app.schemas.gastos_educacao import ConsultaAnualGastosResponse, ErroGastosResponse, FiltrosGastosResponse
+from app.domain.gastos_educacao import ContaEducacao
+from app.schemas.gastos_educacao import (
+    ConsultaAnualGastosResponse,
+    ErroGastosResponse,
+    FiltrosGastosResponse,
+    SerieTemporalGastosResponse,
+)
 from app.services.gastos_educacao_service import GastosEducacaoService
 
 
@@ -15,7 +21,7 @@ router = APIRouter(prefix='/gastos-educacao', tags=['gastos-educacao'])
 ERROS = {
     404: {'model': ErroGastosResponse, 'description': 'Município inexistente ou fora do recorte do SIE.'},
     500: {'model': ErroGastosResponse, 'description': 'Falha interna inesperada.'},
-    503: {'model': ErroGastosResponse, 'description': 'Warehouse indisponível.'},
+    503: {'model': ErroGastosResponse, 'description': 'Warehouse indisponível ou dados da fonte inconsistentes.'},
 }
 
 
@@ -47,3 +53,30 @@ async def get_filtros_gastos(
     service: Annotated[GastosEducacaoService, Depends(get_gastos_educacao_service)],
 ) -> FiltrosGastosResponse:
     return await _responder(service.filtros(co_municipio))
+
+
+@router.get(
+    '/municipios/{co_municipio}/serie-temporal',
+    response_model=SerieTemporalGastosResponse,
+    responses=ERROS,
+    summary='Série temporal municipal de gastos com Educação por classificação',
+)
+async def get_serie_temporal_gastos(
+    co_municipio: Annotated[int, Path(ge=1_000_000, le=9_999_999)],
+    ano_inicio: Annotated[int, Query(ge=2022, le=2025, description='Primeiro exercício do intervalo auditado.')],
+    ano_fim: Annotated[int, Query(ge=2022, le=2025, description='Último exercício do intervalo; deve ser maior que ano_inicio.')],
+    conta: Annotated[ContaEducacao, Query(description='Classificação DCA: 12, 12.361, 12.362 ou 12.364.')],
+    service: Annotated[GastosEducacaoService, Depends(get_gastos_educacao_service)],
+) -> SerieTemporalGastosResponse:
+    """Retorna uma classificação por vez, preservando os estados de cada exercício."""
+    if ano_inicio >= ano_fim:
+        raise HTTPException(
+            status_code=422,
+            detail='O intervalo temporal deve conter pelo menos dois exercícios em ordem crescente.',
+        )
+    return await _responder(service.serie_temporal(
+        co_municipio=co_municipio,
+        ano_inicio=ano_inicio,
+        ano_fim=ano_fim,
+        conta=conta,
+    ))
