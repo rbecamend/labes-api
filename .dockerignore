@@ -13,3 +13,4 @@ __pycache__
 tests/visual/out
 *.dump
 *.backup
+**/escolas_elegiveis.csv

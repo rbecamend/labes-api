@@ -1,0 +1,30 @@
+{
+  "1501402_2022.json.gz": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2022&no_anexo=DCA-Anexo+I-E&id_ente=1501402",
+    "capturado_em": "2026-10-08T11:01:30Z",
+    "linhas": 234,
+    "recorte": "pipeline/eficiencia/seed/siconfi/dca_anexo_i_e/1501402_2022.json.gz",
+    "sha256": "71202433fdf35c198543b9b784677d11835c55d3a8146e602cd4f45da989d59f"
+  },
+  "1501402_2023.json.gz": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2023&no_anexo=DCA-Anexo+I-E&id_ente=1501402",
+    "capturado_em": "2026-10-08T11:03:13Z",
+    "linhas": 234,
+    "recorte": "pipeline/eficiencia/seed/siconfi/dca_anexo_i_e/1501402_2023.json.gz",
+    "sha256": "fdf0d6311ccec73436a1f8800aefd03703486882b3a1c9bf0f4d91cb80eb9230"
+  },
+  "1501402_2024.json.gz": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo+I-E&id_ente=1501402",
+    "capturado_em": "2026-10-08T11:04:55Z",
+    "linhas": 318,
+    "recorte": "pipeline/eficiencia/seed/siconfi/dca_anexo_i_e/1501402_2024.json.gz",
+    "sha256": "df7e8b66606454e6f1d1fde0192576cd022cc9669a91b015792405ff4dcce4f0"
+  },
+  "1501402_2025.json.gz": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo+I-E&id_ente=1501402",
+    "capturado_em": "2026-10-08T11:06:38Z",
+    "linhas": 319,
+    "recorte": "pipeline/eficiencia/seed/siconfi/dca_anexo_i_e/1501402_2025.json.gz",
+    "sha256": "de5392ddbf55158f076d582fda21e0eeb17c77f3f8c454b592c86f7d1c80a1bd"
+  }
+}

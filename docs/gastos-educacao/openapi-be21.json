@@ -1,0 +1,772 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "labes-api",
+    "version": "0.7.0"
+  },
+  "paths": {
+    "/gastos-educacao/municipios/{co_municipio}/escolas": {
+      "get": {
+        "tags": [
+          "gastos-educacao"
+        ],
+        "summary": "Escolas municipais com Ensino Fundamental em pelo menos um ano do período",
+        "description": "Mantém escolas com lacunas financeiras e informa os anos com vínculo escolar elegível.",
+        "operationId": "get_escolas_elegiveis_gastos_educacao_municipios__co_municipio__escolas_get",
+        "parameters": [
+          {
+            "name": "co_municipio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 9999999,
+              "minimum": 1000000,
+              "title": "Co Municipio"
+            }
+          },
+          {
+            "name": "ano_inicio",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "title": "Ano Inicio"
+            }
+          },
+          {
+            "name": "ano_fim",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "title": "Ano Fim"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EscolasElegiveisResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Município inexistente ou fora do recorte do SIE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna inesperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Warehouse indisponível ou dados da fonte inconsistentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gastos-educacao/escolas/{co_entidade}/comparacao": {
+      "get": {
+        "tags": [
+          "gastos-educacao"
+        ],
+        "summary": "Gastos municipais e regionais e indicadores por escola",
+        "description": "A despesa é municipal. A comparação com a escola é descritiva, sem rateio ou inferência causal.",
+        "operationId": "get_comparacao_escola_gastos_educacao_escolas__co_entidade__comparacao_get",
+        "parameters": [
+          {
+            "name": "co_entidade",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 99999999,
+              "minimum": 10000000,
+              "title": "Co Entidade"
+            }
+          },
+          {
+            "name": "ano_inicio",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "title": "Ano Inicio"
+            }
+          },
+          {
+            "name": "ano_fim",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2025,
+              "minimum": 2022,
+              "title": "Ano Fim"
+            }
+          },
+          {
+            "name": "conta",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "12",
+                "12.361"
+              ],
+              "type": "string",
+              "title": "Conta"
+            }
+          },
+          {
+            "name": "indicador",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "infraestrutura",
+                "acessibilidade",
+                "conectividade"
+              ],
+              "type": "string",
+              "title": "Indicador"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastosEscolaResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Escola sem vínculo elegível no período.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna inesperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Base indisponível ou inconsistente.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroGastosResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EscolasElegiveisResponse": {
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "const": "escolas_elegiveis",
+            "title": "Descricao",
+            "default": "escolas_elegiveis"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/EscolaElegivel"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "EscolasElegiveisResponse"
+      },
+      "EscolaElegivel": {
+        "properties": {
+          "co_entidade": {
+            "type": "integer",
+            "title": "Co Entidade"
+          },
+          "no_entidade": {
+            "type": "string",
+            "title": "No Entidade"
+          },
+          "anos_elegiveis": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Anos Elegiveis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "co_entidade",
+          "no_entidade",
+          "anos_elegiveis"
+        ],
+        "title": "EscolaElegivel"
+      },
+      "ErroGastosResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErroGastosResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "GastosEscolaResponse": {
+        "properties": {
+          "descricao": {
+            "type": "string",
+            "const": "gastos_educacao_escola",
+            "title": "Descricao",
+            "default": "gastos_educacao_escola"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ComparacaoGastosEscola"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "GastosEscolaResponse"
+      },
+      "ComparacaoGastosEscola": {
+        "properties": {
+          "filtros": {
+            "$ref": "#/components/schemas/ConsultaGastosEscola"
+          },
+          "no_entidade": {
+            "type": "string",
+            "minLength": 1,
+            "title": "No Entidade"
+          },
+          "municipio": {
+            "$ref": "#/components/schemas/MunicipioGastosEducacao"
+          },
+          "regiao_imediata": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Regiao Imediata"
+          },
+          "fonte_territorial": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Fonte Territorial"
+          },
+          "fonte_escolar": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Fonte Escolar"
+          },
+          "fonte_financeira": {
+            "$ref": "#/components/schemas/FonteSerieTemporalGastos"
+          },
+          "pontos": {
+            "items": {
+              "$ref": "#/components/schemas/ComparacaoAnualEscola"
+            },
+            "type": "array",
+            "title": "Pontos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "filtros",
+          "no_entidade",
+          "municipio",
+          "regiao_imediata",
+          "fonte_territorial",
+          "fonte_escolar",
+          "fonte_financeira",
+          "pontos"
+        ],
+        "title": "ComparacaoGastosEscola"
+      },
+      "ConsultaGastosEscola": {
+        "properties": {
+          "co_entidade": {
+            "type": "integer",
+            "maximum": 99999999.0,
+            "minimum": 10000000.0,
+            "title": "Co Entidade"
+          },
+          "ano_inicio": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Inicio"
+          },
+          "ano_fim": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano Fim"
+          },
+          "conta": {
+            "type": "string",
+            "enum": [
+              "12",
+              "12.361"
+            ],
+            "title": "Conta"
+          },
+          "indicador": {
+            "type": "string",
+            "enum": [
+              "infraestrutura",
+              "acessibilidade",
+              "conectividade"
+            ],
+            "title": "Indicador"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "co_entidade",
+          "ano_inicio",
+          "ano_fim",
+          "conta",
+          "indicador"
+        ],
+        "title": "ConsultaGastosEscola"
+      },
+      "MunicipioGastosEducacao": {
+        "properties": {
+          "co_municipio": {
+            "type": "integer",
+            "maximum": 9999999.0,
+            "minimum": 1000000.0,
+            "title": "Co Municipio"
+          },
+          "no_municipio": {
+            "type": "string",
+            "minLength": 1,
+            "title": "No Municipio"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "co_municipio",
+          "no_municipio"
+        ],
+        "title": "MunicipioGastosEducacao"
+      },
+      "FonteSerieTemporalGastos": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "const": "DCA/Siconfi",
+            "title": "Nome",
+            "default": "DCA/Siconfi"
+          },
+          "anexo": {
+            "type": "string",
+            "const": "I-E",
+            "title": "Anexo",
+            "default": "I-E"
+          },
+          "estagio": {
+            "type": "string",
+            "const": "liquidada",
+            "title": "Estagio",
+            "default": "liquidada"
+          },
+          "recorte_contabil": {
+            "type": "string",
+            "const": "exceto_intraorcamentarias",
+            "title": "Recorte Contabil",
+            "default": "exceto_intraorcamentarias"
+          },
+          "unidade": {
+            "type": "string",
+            "const": "BRL",
+            "title": "Unidade",
+            "default": "BRL"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "FonteSerieTemporalGastos"
+      },
+      "ComparacaoAnualEscola": {
+        "properties": {
+          "gasto_municipal": {
+            "$ref": "#/components/schemas/PontoSerieTemporalGastos"
+          },
+          "referencia_regional": {
+            "$ref": "#/components/schemas/ReferenciaPares"
+          },
+          "municipios_com_dados": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Municipios Com Dados"
+          },
+          "indicador_escola_percentual": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Indicador Escola Percentual"
+          },
+          "cobertura_indicador": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoberturaIndicador"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "situacao_escola": {
+            "type": "string",
+            "enum": [
+              "disponivel",
+              "sem_dados",
+              "sem_vinculo"
+            ],
+            "title": "Situacao Escola"
+          },
+          "referencia_escolas": {
+            "$ref": "#/components/schemas/ReferenciaPares"
+          },
+          "comparavel": {
+            "type": "boolean",
+            "title": "Comparavel",
+            "description": "Há indicador da escola e valor municipal no ano para a conta selecionada."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "gasto_municipal",
+          "referencia_regional",
+          "municipios_com_dados",
+          "indicador_escola_percentual",
+          "situacao_escola",
+          "referencia_escolas",
+          "comparavel"
+        ],
+        "title": "ComparacaoAnualEscola"
+      },
+      "PontoSerieTemporalGastos": {
+        "properties": {
+          "ano": {
+            "type": "integer",
+            "maximum": 2025.0,
+            "minimum": 2022.0,
+            "title": "Ano"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor",
+            "description": "Valor em reais nominais, preservado até os centavos; null quando ausente."
+          },
+          "disponibilidade": {
+            "type": "string",
+            "enum": [
+              "declarado",
+              "sem_linha",
+              "sem_valor",
+              "anexo_sem_linhas",
+              "lacuna"
+            ],
+            "title": "Disponibilidade",
+            "description": "Estado da classificação no exercício; zero declarado permanece com disponibilidade declarado."
+          },
+          "participacao_percentual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participacao Percentual",
+            "description": "Participação no total oficial da Função 12; null quando não aplicável ou indisponível."
+          },
+          "data_carga": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Carga",
+            "description": "Data UTC da carga do exercício."
+          },
+          "url_dca": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url Dca",
+            "description": "URL da consulta oficial DCA/Siconfi usada na carga."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ano",
+          "valor",
+          "disponibilidade"
+        ],
+        "title": "PontoSerieTemporalGastos"
+      },
+      "ReferenciaPares": {
+        "properties": {
+          "media": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media"
+          },
+          "unidade": {
+            "type": "string",
+            "enum": [
+              "BRL",
+              "%"
+            ],
+            "title": "Unidade"
+          },
+          "disponibilidade": {
+            "type": "string",
+            "enum": [
+              "disponivel",
+              "sem_pares",
+              "sem_pares_validos",
+              "lacuna"
+            ],
+            "title": "Disponibilidade"
+          },
+          "pares_validos": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pares Validos"
+          },
+          "pares_elegiveis": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pares Elegiveis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "media",
+          "unidade",
+          "disponibilidade",
+          "pares_validos",
+          "pares_elegiveis"
+        ],
+        "title": "ReferenciaPares"
+      },
+      "CoberturaIndicador": {
+        "properties": {
+          "positivos": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Positivos"
+          },
+          "validos": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Validos",
+            "description": "Respostas 0 ou 1 no denominador anual."
+          },
+          "total": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Total",
+            "description": "Número de itens previstos para o indicador."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "positivos",
+          "validos",
+          "total"
+        ],
+        "title": "CoberturaIndicador"
+      }
+    }
+  }
+}

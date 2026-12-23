@@ -15,6 +15,8 @@ from app.repositories.conectividade_repository import ConectividadeRepository
 from app.repositories.infraestrutura_repository import InfraestruturaRepository
 from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
 from app.repositories.gastos_educacao_repository import GastosEducacaoRepository
+from app.repositories.gastos_escola_repository import GastosEscolaRepository
+from app.services.gastos_escola_service import GastosEscolaService
 from app.services.acessibilidade_service import AcessibilidadeService
 from app.services.conectividade_service import ConectividadeService
 from app.services.filtros_service import FiltrosService
@@ -115,7 +117,15 @@ def get_gastos_educacao_service() -> GastosEducacaoService:
     return GastosEducacaoService(GastosEducacaoRepository(SessionLocal, warehouse_query_semaphore))
 
 
+def get_gastos_escola_service(
+    gastos: GastosEducacaoService = Depends(get_gastos_educacao_service),
+) -> GastosEscolaService:
+    fonte = GastosEscolaRepository(SessionLocal, warehouse_query_semaphore, settings.dad14_csv)
+    return GastosEscolaService(gastos, fonte)
+
+
 __all__ = [
+    "get_gastos_escola_service",
     "get_current_user",
     "get_warehouse_session",
     "get_acessibilidade_repository",

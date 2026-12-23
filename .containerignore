@@ -10,5 +10,10 @@ __pycache__
 .mypy_cache
 .pytest_cache
 tests/visual/out
-docs
+docs/*
+!docs/gastos-educacao/
+docs/gastos-educacao/*
+!docs/gastos-educacao/municipios_regioes_ibge.csv
+!docs/gastos-educacao/resumo_elegibilidade_municipal.csv
 *.md
+**/escolas_elegiveis.csv

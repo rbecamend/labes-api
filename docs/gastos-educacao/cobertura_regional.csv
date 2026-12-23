@@ -1,0 +1,177 @@
+﻿ano,conta,estagio,recorte_contabil,co_regiao_imediata,no_regiao_imediata,quantidade_municipios_regiao_ibge,cobertura_territorial,municipios_com_valor,municipios_com_participacao,cobertura_grupo_valor,cobertura_grupo_percentual,municipios,municipios_validos_valor,medias_valor,sem_media_valor,comparacoes_valor,par_unico_valor,municipios_validos_percentual,medias_percentual,sem_media_percentual,comparacoes_percentual,par_unico_percentual
+2022,12,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1500800|1501402|1507102|1508001,,100.00,,5,5,5,0,5,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,,100.00,,4,4,4,0,4,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,,100.00,,2,2,2,0,2,2,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,,100.00,,2,2,2,0,2,2,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,,100.00,,1,1,0,1,0,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,,100.00,,1,1,0,1,0,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,,100.00,,1,1,0,1,0,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,,100.00,,2,2,2,0,2,2,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,,100.00,,1,1,0,1,0,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,,100.00,,1,1,0,1,0,0,,,,,
+2022,12,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,,100.00,,2,2,2,0,2,2,,,,,
+2022,12.361,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1500800|1501402|1507102|1508001,1500206|1500800|1501402|1507102|1508001,100.00,100.00,5,5,5,0,5,0,5,5,0,5,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,1502103|1504000|1504604|1505205,100.00,100.00,4,4,4,0,4,0,4,4,0,4,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,1500107|1503309,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2022,12.361,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,1502400|1502905,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2022,12.361,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,1501709,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,1501204|1508100,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2022,12.361,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,1500602,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,1505908,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.361,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,1501808|1503101,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2022,12.362,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1501402|1508001,1500206|1501402|1508001,60.00,60.00,5,3,5,0,3,0,3,5,0,3,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,1502103|1504000|1504604|1505205,100.00,100.00,4,4,4,0,4,0,4,4,0,4,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400,1502400,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2022,12.362,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.362,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1503101,1503101,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2022,12.364,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,,,0.00,0.00,5,0,0,5,0,0,0,0,5,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,,,0.00,0.00,4,0,0,4,0,0,0,0,4,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2022,12.364,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2023,12,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1500800|1501402|1507102|1508001,,100.00,,5,5,5,0,5,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,,100.00,,4,4,4,0,4,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,,100.00,,2,2,2,0,2,2,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,,100.00,,2,2,2,0,2,2,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,,100.00,,1,1,0,1,0,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,,100.00,,1,1,0,1,0,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,,100.00,,1,1,0,1,0,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,,100.00,,2,2,2,0,2,2,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,,100.00,,1,1,0,1,0,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,,100.00,,1,1,0,1,0,0,,,,,
+2023,12,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,,100.00,,2,2,2,0,2,2,,,,,
+2023,12.361,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1500800|1501402|1507102|1508001,1500206|1500800|1501402|1507102|1508001,100.00,100.00,5,5,5,0,5,0,5,5,0,5,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,1502103|1504000|1504604|1505205,100.00,100.00,4,4,4,0,4,0,4,4,0,4,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,1500107|1503309,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2023,12.361,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,1502400|1502905,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2023,12.361,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,1501709,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,1501204|1508100,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2023,12.361,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,1500602,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,1505908,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.361,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,1501808|1503101,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2023,12.362,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1501402|1508001,1501402|1508001,40.00,40.00,5,2,5,0,2,2,2,5,0,2,2
+2023,12.362,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,1502103|1504000|1504604|1505205,100.00,100.00,4,4,4,0,4,0,4,4,0,4,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400,1502400,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2023,12.362,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204,1501204,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2023,12.362,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.362,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1503101,1503101,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2023,12.364,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,,,0.00,0.00,5,0,0,5,0,0,0,0,5,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1504604,1504604,25.00,25.00,4,1,3,1,0,3,1,3,1,0,3
+2023,12.364,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2023,12.364,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2024,12,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1500800|1501402|1507102|1508001,,100.00,,5,5,5,0,5,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,,100.00,,4,4,4,0,4,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,,100.00,,2,2,2,0,2,2,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,,100.00,,2,2,2,0,2,2,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,,100.00,,1,1,0,1,0,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,,100.00,,1,1,0,1,0,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,,100.00,,1,1,0,1,0,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,,100.00,,2,2,2,0,2,2,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,,100.00,,1,1,0,1,0,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,,100.00,,1,1,0,1,0,0,,,,,
+2024,12,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,,100.00,,2,2,2,0,2,2,,,,,
+2024,12.361,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500206|1500800|1501402|1507102|1508001,1500206|1500800|1501402|1507102|1508001,100.00,100.00,5,5,5,0,5,0,5,5,0,5,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,1502103|1504000|1504604|1505205,100.00,100.00,4,4,4,0,4,0,4,4,0,4,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,1500107|1503309,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2024,12.361,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,1502400|1502905,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2024,12.361,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,1501709,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,1501204|1508100,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2024,12.361,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,1500602,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,1505908,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.361,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,1501808|1503101,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2024,12.362,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1501402|1508001,1501402|1508001,40.00,40.00,5,2,5,0,2,2,2,5,0,2,2
+2024,12.362,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1504604|1505205,1502103|1504000|1504604|1505205,100.00,100.00,4,4,4,0,4,0,4,4,0,4,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400,1502400,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2024,12.362,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204,1501204,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2024,12.362,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.362,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1503101,1503101,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2024,12.364,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,,,0.00,0.00,5,0,0,5,0,0,0,0,5,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1504604,1504604,25.00,25.00,4,1,3,1,0,3,1,3,1,0,3
+2024,12.364,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2024,12.364,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2025,12,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500800|1501402|1507102|1508001,,80.00,,5,4,5,0,4,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1505205,,75.00,,4,3,4,0,3,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,,100.00,,2,2,2,0,2,2,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,,100.00,,2,2,2,0,2,2,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,,100.00,,1,1,0,1,0,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,,100.00,,1,1,0,1,0,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,,100.00,,1,1,0,1,0,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,,100.00,,2,2,2,0,2,2,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,,100.00,,1,1,0,1,0,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,,100.00,,1,1,0,1,0,0,,,,,
+2025,12,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,,100.00,,2,2,2,0,2,2,,,,,
+2025,12.361,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1500800|1501402|1507102|1508001,1500800|1501402|1507102|1508001,80.00,80.00,5,4,5,0,4,0,4,5,0,4,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1505205,1502103|1504000|1505205,75.00,75.00,4,3,4,0,3,0,3,4,0,3,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,1500107|1503309,1500107|1503309,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2025,12.361,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400|1502905,1502400|1502905,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2025,12.361,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,1501709,1501709,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204|1508100,1501204|1508100,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2025,12.361,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,1500602,1500602,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,1505908,1505908,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.361,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1501808|1503101,1501808|1503101,100.00,100.00,2,2,2,0,2,2,2,2,0,2,2
+2025,12.362,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,1501402|1508001,1501402|1508001,40.00,40.00,5,2,5,0,2,2,2,5,0,2,2
+2025,12.362,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,1502103|1504000|1505205,1502103|1504000|1505205,75.00,75.00,4,3,4,0,3,0,3,4,0,3,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,1502400,1502400,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2025,12.362,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,1501204,1501204,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2025,12.362,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.362,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,1503101,1503101,50.00,50.00,2,1,1,1,0,1,1,1,1,0,1
+2025,12.364,liquidada,exceto_intraorcamentarias,150001,Belém,15,33.33,,,0.00,0.00,5,0,0,5,0,0,0,0,5,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150002,Cametá,4,100.00,,,0.00,0.00,4,0,0,4,0,0,0,0,4,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150003,Abaetetuba,4,50.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150004,Castanhal,14,14.29,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150005,Bragança,6,16.67,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150006,Capanema,9,11.11,1506203,1506203,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150009,Marabá,13,7.69,1503804,1503804,100.00,100.00,1,1,0,1,0,0,1,0,1,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150011,Tucuruí,6,33.33,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150018,Altamira,7,14.29,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150019,Almeirim - Porto de Moz,2,50.00,,,0.00,0.00,1,0,0,1,0,0,0,0,1,0,0
+2025,12.364,liquidada,exceto_intraorcamentarias,150020,Breves,10,20.00,,,0.00,0.00,2,0,0,2,0,0,0,0,2,0,0

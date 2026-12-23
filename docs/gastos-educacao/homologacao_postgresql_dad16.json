@@ -1,0 +1,533 @@
+{
+  "data": "2026-12-23",
+  "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "select_visao": true,
+  "sha256_matriz": "f389fd36f521fef971d03c79135bd90552c66bdd05c1a2018c546f5cbad9ecaf",
+  "sql": "dados/gastos_educacao/sql/conferir_dad16.sql",
+  "instantaneos": {
+    "antes": [
+      {
+        "estrutura": "original",
+        "registros": 352,
+        "chaves": 352,
+        "sha256": "de93dd2f3df2b50e57328bd9a6704d25e2ad2835ad536b566f9d1d20933f3053"
+      }
+    ],
+    "apos_carga_1": [
+      {
+        "estrutura": "complemento",
+        "registros": 1496,
+        "chaves": 1496,
+        "sha256": "ceda83028b5f39f776f22383f259c8f27601f1c609fc135cca9c25fbcad3805d"
+      },
+      {
+        "estrutura": "original",
+        "registros": 352,
+        "chaves": 352,
+        "sha256": "de93dd2f3df2b50e57328bd9a6704d25e2ad2835ad536b566f9d1d20933f3053"
+      },
+      {
+        "estrutura": "visao",
+        "registros": 1848,
+        "chaves": 1848,
+        "sha256": "c888ce4c3a84ebdc7bd9dde6cd0bafe73c2c30396a9140229f1a3efb3bf70fdd"
+      }
+    ],
+    "apos_carga_2": [
+      {
+        "estrutura": "complemento",
+        "registros": 1496,
+        "chaves": 1496,
+        "sha256": "ceda83028b5f39f776f22383f259c8f27601f1c609fc135cca9c25fbcad3805d"
+      },
+      {
+        "estrutura": "original",
+        "registros": 352,
+        "chaves": 352,
+        "sha256": "de93dd2f3df2b50e57328bd9a6704d25e2ad2835ad536b566f9d1d20933f3053"
+      },
+      {
+        "estrutura": "visao",
+        "registros": 1848,
+        "chaves": 1848,
+        "sha256": "c888ce4c3a84ebdc7bd9dde6cd0bafe73c2c30396a9140229f1a3efb3bf70fdd"
+      }
+    ]
+  },
+  "resultados": {
+    "por_conta": [
+      {
+        "estagio": "empenhada",
+        "conta": "12",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "empenhada",
+        "conta": "12.361",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "empenhada",
+        "conta": "12.362",
+        "posicoes": 88,
+        "declarados": 39,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 47,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "empenhada",
+        "conta": "12.364",
+        "posicoes": 88,
+        "declarados": 10,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 76,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "empenhada",
+        "conta": "12.365",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "empenhada",
+        "conta": "12.366",
+        "posicoes": 88,
+        "declarados": 60,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 26,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "empenhada",
+        "conta": "12.367",
+        "posicoes": 88,
+        "declarados": 30,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 56,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12.361",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12.362",
+        "posicoes": 88,
+        "declarados": 39,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 47,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12.364",
+        "posicoes": 88,
+        "declarados": 10,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 76,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12.365",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12.366",
+        "posicoes": 88,
+        "declarados": 60,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 26,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "liquidada",
+        "conta": "12.367",
+        "posicoes": 88,
+        "declarados": 30,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 56,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12.361",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12.362",
+        "posicoes": 88,
+        "declarados": 38,
+        "zeros": 0,
+        "sem_estagio": 1,
+        "sem_linha": 47,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12.364",
+        "posicoes": 88,
+        "declarados": 9,
+        "zeros": 0,
+        "sem_estagio": 1,
+        "sem_linha": 76,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12.365",
+        "posicoes": 88,
+        "declarados": 86,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 0,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12.366",
+        "posicoes": 88,
+        "declarados": 60,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 26,
+        "anexo_vazio": 2
+      },
+      {
+        "estagio": "paga",
+        "conta": "12.367",
+        "posicoes": 88,
+        "declarados": 30,
+        "zeros": 0,
+        "sem_estagio": 0,
+        "sem_linha": 56,
+        "anexo_vazio": 2
+      }
+    ],
+    "duplicatas_ou_lote_divergente": [],
+    "amostras": [
+      {
+        "co_municipio": 1500107,
+        "conta": "12.367",
+        "estagio": "empenhada",
+        "valor_centavos": 90083178,
+        "estado_fonte": "declarado",
+        "participacao_pct": "0.33976694599524862752"
+      },
+      {
+        "co_municipio": 1500107,
+        "conta": "12.367",
+        "estagio": "liquidada",
+        "valor_centavos": 90083178,
+        "estado_fonte": "declarado",
+        "participacao_pct": "0.33976694599524862752"
+      },
+      {
+        "co_municipio": 1500107,
+        "conta": "12.367",
+        "estagio": "paga",
+        "valor_centavos": 90009730,
+        "estado_fonte": "declarado",
+        "participacao_pct": "0.34365714997187024351"
+      },
+      {
+        "co_municipio": 1501402,
+        "conta": "12.365",
+        "estagio": "empenhada",
+        "valor_centavos": 18627148305,
+        "estado_fonte": "declarado",
+        "participacao_pct": "20.5887592297826232"
+      },
+      {
+        "co_municipio": 1501402,
+        "conta": "12.365",
+        "estagio": "liquidada",
+        "valor_centavos": 17344403147,
+        "estado_fonte": "declarado",
+        "participacao_pct": "20.1013447405337890"
+      },
+      {
+        "co_municipio": 1501402,
+        "conta": "12.365",
+        "estagio": "paga",
+        "valor_centavos": 17301962645,
+        "estado_fonte": "declarado",
+        "participacao_pct": "20.1112503324713632"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12",
+        "estagio": "empenhada",
+        "valor_centavos": 8132092306,
+        "estado_fonte": "declarado",
+        "participacao_pct": null
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12",
+        "estagio": "liquidada",
+        "valor_centavos": 8132092306,
+        "estado_fonte": "declarado",
+        "participacao_pct": null
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12",
+        "estagio": "paga",
+        "valor_centavos": 8128831172,
+        "estado_fonte": "declarado",
+        "participacao_pct": null
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.361",
+        "estagio": "empenhada",
+        "valor_centavos": 6879991683,
+        "estado_fonte": "declarado",
+        "participacao_pct": "84.6029708482750712"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.361",
+        "estagio": "liquidada",
+        "valor_centavos": 6879991683,
+        "estado_fonte": "declarado",
+        "participacao_pct": "84.6029708482750712"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.361",
+        "estagio": "paga",
+        "valor_centavos": 6879991683,
+        "estado_fonte": "declarado",
+        "participacao_pct": "84.6369119671021752"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.365",
+        "estagio": "empenhada",
+        "valor_centavos": 508875769,
+        "estado_fonte": "declarado",
+        "participacao_pct": "6.2576241126105093"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.365",
+        "estagio": "liquidada",
+        "valor_centavos": 508875769,
+        "estado_fonte": "declarado",
+        "participacao_pct": "6.2576241126105093"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.365",
+        "estagio": "paga",
+        "valor_centavos": 508875769,
+        "estado_fonte": "declarado",
+        "participacao_pct": "6.2601345535731837"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.366",
+        "estagio": "empenhada",
+        "valor_centavos": 43510850,
+        "estado_fonte": "declarado",
+        "participacao_pct": "0.53505110816188022743"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.366",
+        "estagio": "liquidada",
+        "valor_centavos": 43510850,
+        "estado_fonte": "declarado",
+        "participacao_pct": "0.53505110816188022743"
+      },
+      {
+        "co_municipio": 1504604,
+        "conta": "12.366",
+        "estagio": "paga",
+        "valor_centavos": 43510850,
+        "estado_fonte": "declarado",
+        "participacao_pct": "0.53526576059144164496"
+      }
+    ],
+    "estagios": [
+      {
+        "estagio": "empenhada",
+        "posicoes": 616,
+        "declarados": 397,
+        "zeros": 0,
+        "sem_linha": 205,
+        "sem_estagio": 0,
+        "anexo_vazio": 14,
+        "sem_valor": 0,
+        "lote_divergente": 0
+      },
+      {
+        "estagio": "liquidada",
+        "posicoes": 616,
+        "declarados": 397,
+        "zeros": 0,
+        "sem_linha": 205,
+        "sem_estagio": 0,
+        "anexo_vazio": 14,
+        "sem_valor": 0,
+        "lote_divergente": 0
+      },
+      {
+        "estagio": "paga",
+        "posicoes": 616,
+        "declarados": 395,
+        "zeros": 0,
+        "sem_linha": 205,
+        "sem_estagio": 2,
+        "anexo_vazio": 14,
+        "sem_valor": 0,
+        "lote_divergente": 0
+      }
+    ],
+    "lacunas": [
+      {
+        "co_municipio": 1500206,
+        "exercicio": 2025,
+        "estado_fonte": "anexo_sem_linhas",
+        "posicoes": 21,
+        "conta": null,
+        "estagio": null
+      },
+      {
+        "co_municipio": 1502103,
+        "exercicio": 2022,
+        "estado_fonte": "estagio_indisponivel",
+        "posicoes": 1,
+        "conta": "12.362",
+        "estagio": "paga"
+      },
+      {
+        "co_municipio": 1504604,
+        "exercicio": 2025,
+        "estado_fonte": "anexo_sem_linhas",
+        "posicoes": 21,
+        "conta": null,
+        "estagio": null
+      },
+      {
+        "co_municipio": 1506203,
+        "exercicio": 2024,
+        "estado_fonte": "estagio_indisponivel",
+        "posicoes": 1,
+        "conta": "12.364",
+        "estagio": "paga"
+      }
+    ],
+    "conciliacao": [
+      {
+        "originais": 352,
+        "divergencias_legado": 0,
+        "sobreposicoes": 0,
+        "divergencias_disponibilidade": 0,
+        "divergencias_participacao": 0
+      }
+    ],
+    "integridade": [
+      {
+        "estrutura": "complemento",
+        "registros": 1496,
+        "chaves": 1496,
+        "sha256": "ceda83028b5f39f776f22383f259c8f27601f1c609fc135cca9c25fbcad3805d"
+      },
+      {
+        "estrutura": "original",
+        "registros": 352,
+        "chaves": 352,
+        "sha256": "de93dd2f3df2b50e57328bd9a6704d25e2ad2835ad536b566f9d1d20933f3053"
+      },
+      {
+        "estrutura": "visao",
+        "registros": 1848,
+        "chaves": 1848,
+        "sha256": "c888ce4c3a84ebdc7bd9dde6cd0bafe73c2c30396a9140229f1a3efb3bf70fdd"
+      }
+    ]
+  },
+  "be104": {
+    "commit": "c22984b",
+    "linhas_anuais": 352,
+    "linhas_serie": 352,
+    "municipios_anos_com_valor": 86
+  },
+  "dad15": {
+    "commit": "b3bae15",
+    "linhas_iguais": 352,
+    "municipal_pct": "84.60",
+    "regional_pct": "75.99",
+    "diferenca_pp": "8.61"
+  },
+  "simulacao_temporaria_dad12": {
+    "divergentes_apos_retificacao": 17,
+    "divergentes_apos_sincronizacao": 0
+  }
+}

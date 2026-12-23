@@ -1,0 +1,31 @@
+{
+  "url_ibge": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/15/municipios",
+  "versao_territorial": "Divisão Regional do Brasil 2017 (IBGE)",
+  "origem": "API de Localidades do IBGE",
+  "url_obtencao": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/15/municipios",
+  "arquivo_recebido": "municipios_pa_ibge.json",
+  "obtido_em": "2026-12-22",
+  "extraido_api_em": null,
+  "sha256": "734d69f1c4e123d6fa37df6074c361cc5379c57e6f570627b0804ecf63314b9d",
+  "bytes": 59973,
+  "municipios": 144,
+  "regioes_imediatas": 21,
+  "validacao_anterior": {
+    "url_ibge": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/15/municipios",
+    "versao_territorial": "Divisão Regional do Brasil 2017 (IBGE)",
+    "origem": "cache público da API de Localidades",
+    "url_obtencao": "https://github.com/SecexSaudeTCU/CoviDATA/blob/3229dbf536505d3549048bc921777a0c6ed859d9/covidata/municipios/15.json",
+    "obtido_em": "2026-12-22",
+    "extraido_api_em": null,
+    "sha256": "419bd57ff49a440d4ff32015114818f00b93a8c8d153ece416b0fe75c309b331",
+    "municipios": 144
+  },
+  "comparacao_com_referencia_anterior": {
+    "data": "2026-12-22",
+    "conteudo_json_igual": true,
+    "municipios_pa": 144,
+    "municipios_sie": 22,
+    "regioes_imediatas_sie": 11,
+    "divergencias": 0
+  }
+}

@@ -7,6 +7,8 @@ class Settings(BaseSettings):
 
     app_name: str = "labes-api"
 
+    dad14_csv: str | None = Field(None, validation_alias="DAD14_CSV")
+
     db_user: str = Field(..., validation_alias="DB_USER")
     db_pass: str = Field(..., validation_alias="DB_PASS")
     db_host: str = Field(..., validation_alias="DB_HOST")
