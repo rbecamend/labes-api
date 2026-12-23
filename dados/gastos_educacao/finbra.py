@@ -5,7 +5,10 @@ from decimal import Decimal
 from io import BytesIO, TextIOWrapper
 from zipfile import ZipFile
 
-from siconfi import ANEXO, ROTULO
+if __package__:
+    from .siconfi import ANEXO, ROTULO
+else:
+    from siconfi import ANEXO, ROTULO
 
 
 def ler_exportacoes(arquivos, pares):
