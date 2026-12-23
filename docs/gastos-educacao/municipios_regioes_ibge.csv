@@ -1,0 +1,23 @@
+﻿co_municipio,no_municipio,co_regiao_imediata,no_regiao_imediata,co_regiao_intermediaria,no_regiao_intermediaria,co_uf,sg_uf,quantidade_municipios_regiao_ibge,quantidade_municipios_regiao_sie,cobertura_territorial,pares_possiveis,quantidade_pares_possiveis
+1500206,Acará,150001,Belém,1501,Belém,15,PA,15,5,33.33,1500800|1501402|1507102|1508001,4
+1500800,Ananindeua,150001,Belém,1501,Belém,15,PA,15,5,33.33,1500206|1501402|1507102|1508001,4
+1501402,Belém,150001,Belém,1501,Belém,15,PA,15,5,33.33,1500206|1500800|1507102|1508001,4
+1507102,São Caetano de Odivelas,150001,Belém,1501,Belém,15,PA,15,5,33.33,1500206|1500800|1501402|1508001,4
+1508001,Tomé-Açu,150001,Belém,1501,Belém,15,PA,15,5,33.33,1500206|1500800|1501402|1507102,4
+1502103,Cametá,150002,Cametá,1501,Belém,15,PA,4,4,100.00,1504000|1504604|1505205,3
+1504000,Limoeiro do Ajuru,150002,Cametá,1501,Belém,15,PA,4,4,100.00,1502103|1504604|1505205,3
+1504604,Mocajuba,150002,Cametá,1501,Belém,15,PA,4,4,100.00,1502103|1504000|1505205,3
+1505205,Oeiras do Pará,150002,Cametá,1501,Belém,15,PA,4,4,100.00,1502103|1504000|1504604,3
+1500107,Abaetetuba,150003,Abaetetuba,1501,Belém,15,PA,4,2,50.00,1503309,1
+1503309,Igarapé-Miri,150003,Abaetetuba,1501,Belém,15,PA,4,2,50.00,1500107,1
+1502400,Castanhal,150004,Castanhal,1502,Castanhal,15,PA,14,2,14.29,1502905,1
+1502905,Curuçá,150004,Castanhal,1502,Castanhal,15,PA,14,2,14.29,1502400,1
+1501709,Bragança,150005,Bragança,1502,Castanhal,15,PA,6,1,16.67,,0
+1506203,Salinópolis,150006,Capanema,1502,Castanhal,15,PA,9,1,11.11,,0
+1503804,Jacundá,150009,Marabá,1503,Marabá,15,PA,13,1,7.69,,0
+1501204,Baião,150011,Tucuruí,1503,Marabá,15,PA,6,2,33.33,1508100,1
+1508100,Tucuruí,150011,Tucuruí,1503,Marabá,15,PA,6,2,33.33,1501204,1
+1500602,Altamira,150018,Altamira,1506,Altamira,15,PA,7,1,14.29,,0
+1505908,Porto de Moz,150019,Almeirim - Porto de Moz,1506,Altamira,15,PA,2,1,50.00,,0
+1501808,Breves,150020,Breves,1507,Breves,15,PA,10,2,20.00,1503101,1
+1503101,Gurupá,150020,Breves,1507,Breves,15,PA,10,2,20.00,1501808,1
