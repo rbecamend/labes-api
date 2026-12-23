@@ -1,15 +1,18 @@
 """BE21. Composição das séries sem ratear a despesa municipal por escola."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Literal, Protocol
 
 from app.core.exceptions import NotFoundError, SourceDataInconsistentError
 from app.domain.gastos_educacao import ContaEducacao
 from app.schemas.gastos_escola import (
+    CoberturaIndicador,
     ComparacaoAnualEscola,
     ComparacaoGastosEscola,
     ConsultaGastosEscola,
+    EscolaElegivel,
+    EscolasElegiveisResponse,
     GastosEscolaResponse,
     ReferenciaPares,
 )
@@ -33,9 +36,13 @@ class ContextoEscola:
     escolas: Mapping[int, Amostra]
     # DAD15: valores em reais da mesma conta na Região Geográfica Imediata.
     municipios: Mapping[int, Amostra]
+    cobertura: Mapping[int, CoberturaIndicador] = field(default_factory=dict)
 
 
 class FonteComparacao(Protocol):
+    async def listar_escolas(self, municipio: int, inicio: int, fim: int) -> list[EscolaElegivel]:
+        ...
+
     async def contexto(self, filtros: ConsultaGastosEscola) -> ContextoEscola | None:
         """Retorna None para escola inexistente ou inelegível no período."""
         ...
@@ -70,6 +77,10 @@ class GastosEscolaService:
     def __init__(self, gastos: GastosEducacaoService, fonte: FonteComparacao):
         self._gastos = gastos
         self._fonte = fonte
+
+    async def listar_escolas(self, municipio: int, inicio: int, fim: int) -> EscolasElegiveisResponse:
+        escolas = await self._fonte.listar_escolas(municipio, inicio, fim)
+        return EscolasElegiveisResponse(data=escolas)
 
     async def consultar(self, filtros: ConsultaGastosEscola) -> GastosEscolaResponse:
         contexto = await self._fonte.contexto(filtros)
@@ -114,6 +125,7 @@ class GastosEscolaService:
                 referencia_regional=regional,
                 municipios_com_dados=municipios,
                 indicador_escola_percentual=valor,
+                cobertura_indicador=contexto.cobertura.get(gasto.ano),
                 situacao_escola=situacao if vinculo else 'sem_vinculo',
                 referencia_escolas=rede,
                 comparavel=valor is not None and gasto.valor is not None,

@@ -15,6 +15,23 @@ ContaEscola = Literal['12', '12.361']
 IndicadorEscola = Literal['infraestrutura', 'acessibilidade', 'conectividade']
 
 
+class EscolaElegivel(ContratoGastosEducacao):
+    co_entidade: int
+    no_entidade: str
+    anos_elegiveis: list[int]
+
+
+class EscolasElegiveisResponse(ContratoGastosEducacao):
+    descricao: Literal['escolas_elegiveis'] = 'escolas_elegiveis'
+    data: list[EscolaElegivel]
+
+
+class CoberturaIndicador(ContratoGastosEducacao):
+    positivos: int = Field(ge=0)
+    validos: int = Field(ge=0, description='Respostas 0 ou 1 no denominador anual.')
+    total: int = Field(gt=0, description='Número de itens previstos para o indicador.')
+
+
 class ConsultaGastosEscola(ContratoGastosEducacao):
     co_entidade: int = Field(ge=10_000_000, le=99_999_999)
     ano_inicio: int = Field(ge=2022, le=2025)
@@ -46,6 +63,7 @@ class ComparacaoAnualEscola(ContratoGastosEducacao):
     referencia_regional: ReferenciaPares
     municipios_com_dados: list[int]
     indicador_escola_percentual: Decimal | None = Field(ge=0, le=100)
+    cobertura_indicador: CoberturaIndicador | None = None
     situacao_escola: Literal['disponivel', 'sem_dados', 'sem_vinculo']
     referencia_escolas: ReferenciaPares
     comparavel: bool = Field(description='Há indicador da escola e valor municipal no ano para a conta selecionada.')

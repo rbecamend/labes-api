@@ -2,6 +2,7 @@
 import base64
 import csv
 import hashlib
+import json
 import lzma
 from contextlib import asynccontextmanager
 from datetime import datetime
@@ -215,3 +216,82 @@ async def test_troca_de_rede_e_lacuna_escolar_nao_repetem_indicador(api):
     assert ultimo['situacao_escola'] == 'sem_vinculo'
     assert ultimo['indicador_escola_percentual'] is None
     assert ultimo['referencia_escolas']['disponibilidade'] == 'lacuna'
+    lista = await client.get('/gastos-educacao/municipios/1504604/escolas',
+                             params={'ano_inicio': 2024, 'ano_fim': 2025})
+    assert lista.json()['data'][0]['anos_elegiveis'] == [2024]
+
+
+async def test_seletor_fe24_filtra_periodo_municipio_e_preserva_lacuna_dca(api):
+    client, *_ = api
+    url = '/gastos-educacao/municipios/1504604/escolas'
+    params = {'ano_inicio': 2024, 'ano_fim': 2025}
+    resposta = await client.get(url, params=params, headers={'Origin': 'http://localhost:4200'})
+    assert resposta.status_code == 200
+    assert resposta.headers['access-control-allow-origin'] == 'http://localhost:4200'
+    assert resposta.json()['data'] == [
+        {'co_entidade': codigo, 'no_entidade': 'Escola teste', 'anos_elegiveis': [2024, 2025]}
+        for codigo in (15000001, 15000002, 15000003)
+    ]
+    assert (await client.get(url, params=params | {'ano_fim': 2024})).status_code == 422
+    assert (await client.get(url.replace('1504604', '1599999'), params=params)).status_code == 404
+    assert (await client.get(url, params={'ano_inicio': 2022, 'ano_fim': 2023})).json()['data'] == []
+
+
+@pytest.mark.parametrize('area,tabela,extras,total', [
+    ('acessibilidade', fato_acessibilidade, {
+        'in_acessibilidade_elevador': 0, 'in_acessibilidade_inexistente': 1,
+        'qt_salas_utilizadas_acessiveis': 3, 'tp_aee': 2,
+    }, 10),
+    ('conectividade', fato_conectividade, {
+        'in_computador': 0, 'in_redes_sociais': 9, 'qt_tablet_aluno': 6, 'tp_rede_local': 9,
+    }, 13),
+])
+async def test_presenca_binaria_tem_cobertura_e_ignora_codigos_e_contagens(api, area, tabela, extras, total):
+    client, db, *_ = api
+    db.execute(tabela.update().where(tabela.c.co_entidade == 15000001).values(**extras))
+    resp = await client.get(ROTA, params=PARAMS | {'indicador': area})
+    assert resp.status_code == 200
+    data = resp.json()['data']
+    assert area in data['fonte_escolar']
+    a, b = data['pontos']
+    assert a['cobertura_indicador'] == {'positivos': 1, 'validos': 2, 'total': total}
+    assert Decimal(a['indicador_escola_percentual']) == 50
+    assert b['indicador_escola_percentual'] is None and b['cobertura_indicador'] is None
+
+
+def test_respostas_invalidas_nao_sao_zeros():
+    valor, cobertura = repo._medir([None, 9, 2, -1])
+    assert valor is None and cobertura.validos == 0
+    valor, cobertura = repo._medir([0, None, 9])
+    assert valor == 0 and cobertura.validos == 1
+
+
+def contrato_be21():
+    """Recorte autocontido para gerar o cliente da FE24, sem rotas de outros painéis."""
+    spec = app.openapi()
+    caminhos = {k: v for k, v in spec['paths'].items()
+                if k.startswith('/gastos-educacao/') and '/escolas' in k}
+    modelos = {}
+
+    def coletar(objeto):
+        if isinstance(objeto, list):
+            for item in objeto:
+                coletar(item)
+        elif isinstance(objeto, dict):
+            if '$ref' in objeto:
+                nome = objeto['$ref'].split('/')[-1]
+                if nome not in modelos:
+                    modelos[nome] = spec['components']['schemas'][nome]
+                    coletar(modelos[nome])
+            for item in objeto.values():
+                coletar(item)
+
+    coletar(caminhos)
+    return {'openapi': spec['openapi'], 'info': spec['info'], 'paths': caminhos,
+            'components': {'schemas': modelos}}
+
+
+def test_contrato_publicado_da_fe24_acompanha_as_rotas():
+    contrato = json.loads((repo.DOCS / 'openapi-be21.json').read_text(encoding='utf-8'))
+    assert len(contrato['paths']) == 2
+    assert contrato == contrato_be21()

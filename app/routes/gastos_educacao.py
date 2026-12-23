@@ -14,7 +14,7 @@ from app.schemas.gastos_educacao import (
     SerieTemporalGastosResponse,
 )
 from app.schemas.gastos_escola import (
-    ConsultaGastosEscola, ContaEscola, GastosEscolaResponse, IndicadorEscola,
+    ConsultaGastosEscola, ContaEscola, EscolasElegiveisResponse, GastosEscolaResponse, IndicadorEscola,
 )
 from app.services.gastos_escola_service import GastosEscolaService
 from app.services.gastos_educacao_service import GastosEducacaoService
@@ -49,6 +49,23 @@ async def get_consulta_anual(
     service: Annotated[GastosEducacaoService, Depends(get_gastos_educacao_service)],
 ) -> ConsultaAnualGastosResponse:
     return await _responder(service.consulta_anual(co_municipio, ano))
+
+
+@router.get(
+    '/municipios/{co_municipio}/escolas',
+    response_model=EscolasElegiveisResponse, responses=ERROS,
+    summary='Escolas municipais com Ensino Fundamental em pelo menos um ano do período',
+)
+async def get_escolas_elegiveis(
+    co_municipio: Annotated[int, Path(ge=1_000_000, le=9_999_999)],
+    ano_inicio: Annotated[int, Query(ge=2022, le=2025)],
+    ano_fim: Annotated[int, Query(ge=2022, le=2025)],
+    service: Annotated[GastosEscolaService, Depends(get_gastos_escola_service)],
+) -> EscolasElegiveisResponse:
+    """Mantém escolas com lacunas financeiras e informa os anos com vínculo escolar elegível."""
+    if ano_fim <= ano_inicio:
+        raise HTTPException(422, detail='Selecione pelo menos dois exercícios em ordem crescente.')
+    return await _responder(service.listar_escolas(co_municipio, ano_inicio, ano_fim))
 
 
 @router.get('/filtros', response_model=FiltrosGastosResponse, responses=ERROS)

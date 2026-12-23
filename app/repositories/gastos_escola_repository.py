@@ -14,7 +14,7 @@ from pathlib import Path
 
 from sqlalchemy import select
 
-from app.core.exceptions import SourceDataInconsistentError, WarehouseUnavailableError
+from app.core.exceptions import NotFoundError, SourceDataInconsistentError, WarehouseUnavailableError
 from app.models.acessibilidade import fato_acessibilidade
 from app.models.conectividade import fato_conectividade
 from app.models.infraestrutura import infraestrutura_comum
@@ -22,7 +22,7 @@ from app.repositories.acessibilidade_repository import METRIC_TO_FATO_COLUMN as 
 from app.repositories.conectividade_repository import METRIC_TO_FATO_COLUMN as CONEXAO
 from app.repositories.gastos_educacao_repository import gasto_educacao_dca
 from app.repositories.infraestrutura_repository import METRIC_TO_COLUMN as INFRA
-from app.schemas.gastos_escola import ConsultaGastosEscola
+from app.schemas.gastos_escola import CoberturaIndicador, ConsultaGastosEscola, EscolaElegivel
 from app.services.gastos_escola_service import ContextoEscola
 
 DOCS = Path(__file__).resolve().parents[2] / 'docs' / 'gastos-educacao'
@@ -30,6 +30,24 @@ FONTES = {
     'infraestrutura': (infraestrutura_comum.c.NU_ANO_CENSO, infraestrutura_comum.c.CO_ENTIDADE, INFRA),
     'acessibilidade': (fato_acessibilidade.c.nu_ano_censo, fato_acessibilidade.c.co_entidade, ACESSO),
     'conectividade': (fato_conectividade.c.nu_ano_censo, fato_conectividade.c.co_entidade, CONEXAO),
+}
+
+# O índice temporal tem composição fixa. Novas métricas do painel não devem
+# entrar automaticamente no denominador. O item de sentido inverso fica fora.
+ITENS = {
+    'infraestrutura': tuple(INFRA),
+    'acessibilidade': (
+        'in_acessibilidade_rampas', 'in_acessibilidade_corrimao', 'in_acessibilidade_elevador',
+        'in_acessibilidade_pisos_tateis', 'in_acessibilidade_vao_livre',
+        'in_acessibilidade_sinal_tatil', 'in_acessibilidade_sinal_sonoro',
+        'in_acessibilidade_sinal_visual', 'in_sala_atendimento_especial', 'in_reserva_pcd',
+    ),
+    'conectividade': (
+        'in_internet', 'in_internet_alunos', 'in_internet_administrativo',
+        'in_internet_aprendizagem', 'in_internet_comunidade', 'in_banda_larga',
+        'in_acesso_internet_computador', 'in_aces_internet_disp_pessoais', 'in_computador',
+        'in_desktop_aluno', 'in_comp_portatil_aluno', 'in_tablet_aluno', 'in_redes_sociais',
+    ),
 }
 
 
@@ -129,12 +147,12 @@ def _catalogo(arquivo: str | None) -> Catalogo:
         raise SourceDataInconsistentError('Dados da DAD14 ou DAD15 inconsistentes.') from exc
 
 
-def _indice(respostas):
-    # Indicadores binários de presença. Não converter ausência de resposta em zero.
-    validos = [v for v in respostas if v in (0, 1)]
-    if not validos:
-        return None
-    return Decimal(100 * sum(validos)) / len(validos)
+def _medir(respostas: list[int | None]) -> tuple[Decimal | None, CoberturaIndicador]:
+    positivos = respostas.count(1)
+    validos = positivos + respostas.count(0)
+    cobertura = CoberturaIndicador(positivos=positivos, validos=validos, total=len(respostas))
+    valor = Decimal(100 * positivos) / validos if validos else None
+    return valor, cobertura
 
 
 class GastosEscolaRepository:
@@ -142,6 +160,20 @@ class GastosEscolaRepository:
         self._sessionmaker = sessionmaker
         self._semaphore = semaphore
         self._arquivo = arquivo
+
+    async def listar_escolas(self, municipio: int, inicio: int, fim: int) -> list[EscolaElegivel]:
+        catalogo = await asyncio.to_thread(_catalogo, self._arquivo)
+        if municipio not in catalogo.regioes:
+            raise NotFoundError('Município fora do recorte do SIE.')
+        nomes, anos = {}, defaultdict(list)
+        for ano in range(inicio, fim + 1):
+            for codigo, escola in catalogo.escolas_por_grupo.get((ano, municipio), {}).items():
+                nomes[codigo] = escola.nome
+                anos[codigo].append(ano)
+        return [
+            EscolaElegivel(co_entidade=c, no_entidade=nomes[c], anos_elegiveis=anos[c])
+            for c in sorted(nomes, key=lambda c: (nomes[c].casefold(), c))
+        ]
 
     async def contexto(self, filtros: ConsultaGastosEscola) -> ContextoEscola | None:
         catalogo = await asyncio.to_thread(_catalogo, self._arquivo)
@@ -159,8 +191,7 @@ class GastosEscolaRepository:
         municipios = {a: dict.fromkeys(pares) for a in anos}
 
         ano, inep, mapa = FONTES[filtros.indicador]
-        campos = {k: c for k, c in mapa.items()
-                  if k.startswith('in_') and k != 'in_acessibilidade_inexistente'}
+        campos = {k: mapa[k] for k in ITENS[filtros.indicador]}
         ids = {e for grupo in escolas.values() for e in grupo}
         stmt = select(ano.label('ano'), inep.label('inep'),
                       *(col.label(k) for k, col in campos.items())).where(
@@ -175,7 +206,7 @@ class GastosEscolaRepository:
             fatos = (await session.execute(stmt)).mappings().all()
             gastos = (await session.execute(financeiro)).mappings().all() if pares else []
 
-        vistos = set()
+        vistos, cobertura = set(), {}
         for r in fatos:
             a, e = r['ano'], r['inep']
             vinculo = grupos[a, municipio].get(e)
@@ -184,7 +215,9 @@ class GastosEscolaRepository:
             if (a, e) in vistos:
                 raise SourceDataInconsistentError('Indicador escolar duplicado no exercício.')
             vistos.add((a, e))
-            escolas[a][e] = _indice(r[k] for k in campos)
+            escolas[a][e], contagem = _medir([r[k] for k in campos])
+            if e == alvo:
+                cobertura[a] = contagem
 
         vistos.clear()
         for r in gastos:
@@ -201,6 +234,9 @@ class GastosEscolaRepository:
             no_entidade=grupos[ultimo, municipio][alvo].nome,
             regiao_imediata=regiao,
             fonte_territorial='IBGE, Divisão Regional do Brasil 2017, recorte do SIE',
-            fonte_escolar='Censo Escolar/INEP, perfis anuais e indicadores binários de presença',
-            escolas=escolas, municipios=municipios,
+            fonte_escolar=(
+                f'Censo Escolar/INEP, {filtros.indicador}. Percentual de respostas positivas '
+                f'entre respostas 0 ou 1, com pesos iguais ({len(campos)} itens).'
+            ),
+            escolas=escolas, municipios=municipios, cobertura=cobertura,
         )
