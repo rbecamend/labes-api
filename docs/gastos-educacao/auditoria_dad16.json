@@ -1,0 +1,624 @@
+{
+  "fonte": "FINBRA municipal / DCA-Anexo I-E / finbra.csv",
+  "sha256_zip": {
+    "2022": "3f60e6bd1824c269a330392a3cf62ccc17b146e9fac6c58cf1e781da6dd6c53c",
+    "2023": "a7a0f71afcb93aebb8422d19cb1b04943ab18bfcdc2cf38068181d666b476a76",
+    "2024": "94d02d9ec4699729e334ea498a637581ca5cd76c99fb634c4099edd442d120a9",
+    "2025": "7efdb305fb7eaaeb06d31f56c2a681d3668a05cc8caadad024880413ec633584"
+  },
+  "recorte": "exceto_intraorcamentarias",
+  "pares": 88,
+  "anexos_vazios": [
+    "1500206/2025",
+    "1504604/2025"
+  ],
+  "falhas_extracao": 0,
+  "blocos_conciliados": 258,
+  "duplicidades": 0,
+  "dad13": {
+    "combinacoes": 352,
+    "divergencias": 0,
+    "estados": {
+      "declarado": 221,
+      "sem_linha": 123,
+      "anexo_sem_linhas": 8
+    }
+  },
+  "total": {
+    "combinacoes": 1848,
+    "declarados": 1189,
+    "zeros": 0,
+    "sem_linha": 615,
+    "sem_valor": 0,
+    "estagio_indisponivel": 2,
+    "anexo_sem_linhas": 42,
+    "cobertura_pct": "64.34"
+  },
+  "por_estagio_conta": {
+    "empenhada/12": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "empenhada/12.361": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "empenhada/12.362": {
+      "combinacoes": 88,
+      "declarados": 39,
+      "zeros": 0,
+      "sem_linha": 47,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "44.32"
+    },
+    "empenhada/12.364": {
+      "combinacoes": 88,
+      "declarados": 10,
+      "zeros": 0,
+      "sem_linha": 76,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "11.36"
+    },
+    "empenhada/12.365": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "empenhada/12.366": {
+      "combinacoes": 88,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 26,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "68.18"
+    },
+    "empenhada/12.367": {
+      "combinacoes": 88,
+      "declarados": 30,
+      "zeros": 0,
+      "sem_linha": 56,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "34.09"
+    },
+    "liquidada/12": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "liquidada/12.361": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "liquidada/12.362": {
+      "combinacoes": 88,
+      "declarados": 39,
+      "zeros": 0,
+      "sem_linha": 47,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "44.32"
+    },
+    "liquidada/12.364": {
+      "combinacoes": 88,
+      "declarados": 10,
+      "zeros": 0,
+      "sem_linha": 76,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "11.36"
+    },
+    "liquidada/12.365": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "liquidada/12.366": {
+      "combinacoes": 88,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 26,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "68.18"
+    },
+    "liquidada/12.367": {
+      "combinacoes": 88,
+      "declarados": 30,
+      "zeros": 0,
+      "sem_linha": 56,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "34.09"
+    },
+    "paga/12": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "paga/12.361": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "paga/12.362": {
+      "combinacoes": 88,
+      "declarados": 38,
+      "zeros": 0,
+      "sem_linha": 47,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "43.18"
+    },
+    "paga/12.364": {
+      "combinacoes": 88,
+      "declarados": 9,
+      "zeros": 0,
+      "sem_linha": 76,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "10.23"
+    },
+    "paga/12.365": {
+      "combinacoes": 88,
+      "declarados": 86,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "97.73"
+    },
+    "paga/12.366": {
+      "combinacoes": 88,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 26,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "68.18"
+    },
+    "paga/12.367": {
+      "combinacoes": 88,
+      "declarados": 30,
+      "zeros": 0,
+      "sem_linha": 56,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 2,
+      "cobertura_pct": "34.09"
+    }
+  },
+  "por_exercicio": {
+    "2022": {
+      "combinacoes": 462,
+      "declarados": 302,
+      "zeros": 0,
+      "sem_linha": 159,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "65.37"
+    },
+    "2023": {
+      "combinacoes": 462,
+      "declarados": 303,
+      "zeros": 0,
+      "sem_linha": 159,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "65.58"
+    },
+    "2024": {
+      "combinacoes": 462,
+      "declarados": 308,
+      "zeros": 0,
+      "sem_linha": 153,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "66.67"
+    },
+    "2025": {
+      "combinacoes": 462,
+      "declarados": 276,
+      "zeros": 0,
+      "sem_linha": 144,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 42,
+      "cobertura_pct": "59.74"
+    }
+  },
+  "por_ibge": {
+    "1500107": {
+      "combinacoes": 84,
+      "declarados": 39,
+      "zeros": 0,
+      "sem_linha": 45,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "46.43"
+    },
+    "1500206": {
+      "combinacoes": 84,
+      "declarados": 48,
+      "zeros": 0,
+      "sem_linha": 15,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 21,
+      "cobertura_pct": "57.14"
+    },
+    "1500602": {
+      "combinacoes": 84,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 24,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "71.43"
+    },
+    "1500800": {
+      "combinacoes": 84,
+      "declarados": 45,
+      "zeros": 0,
+      "sem_linha": 39,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "53.57"
+    },
+    "1501204": {
+      "combinacoes": 84,
+      "declarados": 57,
+      "zeros": 0,
+      "sem_linha": 27,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "67.86"
+    },
+    "1501402": {
+      "combinacoes": 84,
+      "declarados": 51,
+      "zeros": 0,
+      "sem_linha": 33,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "60.71"
+    },
+    "1501709": {
+      "combinacoes": 84,
+      "declarados": 48,
+      "zeros": 0,
+      "sem_linha": 36,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "57.14"
+    },
+    "1501808": {
+      "combinacoes": 84,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 24,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "71.43"
+    },
+    "1502103": {
+      "combinacoes": 84,
+      "declarados": 71,
+      "zeros": 0,
+      "sem_linha": 12,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "84.52"
+    },
+    "1502400": {
+      "combinacoes": 84,
+      "declarados": 48,
+      "zeros": 0,
+      "sem_linha": 36,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "57.14"
+    },
+    "1502905": {
+      "combinacoes": 84,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 24,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "71.43"
+    },
+    "1503101": {
+      "combinacoes": 84,
+      "declarados": 54,
+      "zeros": 0,
+      "sem_linha": 30,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "64.29"
+    },
+    "1503309": {
+      "combinacoes": 84,
+      "declarados": 36,
+      "zeros": 0,
+      "sem_linha": 48,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "42.86"
+    },
+    "1503804": {
+      "combinacoes": 84,
+      "declarados": 57,
+      "zeros": 0,
+      "sem_linha": 27,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "67.86"
+    },
+    "1504000": {
+      "combinacoes": 84,
+      "declarados": 72,
+      "zeros": 0,
+      "sem_linha": 12,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "85.71"
+    },
+    "1504604": {
+      "combinacoes": 84,
+      "declarados": 54,
+      "zeros": 0,
+      "sem_linha": 9,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 21,
+      "cobertura_pct": "64.29"
+    },
+    "1505205": {
+      "combinacoes": 84,
+      "declarados": 60,
+      "zeros": 0,
+      "sem_linha": 24,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "71.43"
+    },
+    "1505908": {
+      "combinacoes": 84,
+      "declarados": 48,
+      "zeros": 0,
+      "sem_linha": 36,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "57.14"
+    },
+    "1506203": {
+      "combinacoes": 84,
+      "declarados": 68,
+      "zeros": 0,
+      "sem_linha": 15,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "80.95"
+    },
+    "1507102": {
+      "combinacoes": 84,
+      "declarados": 39,
+      "zeros": 0,
+      "sem_linha": 45,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "46.43"
+    },
+    "1508001": {
+      "combinacoes": 84,
+      "declarados": 66,
+      "zeros": 0,
+      "sem_linha": 18,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "78.57"
+    },
+    "1508100": {
+      "combinacoes": 84,
+      "declarados": 48,
+      "zeros": 0,
+      "sem_linha": 36,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 0,
+      "cobertura_pct": "57.14"
+    }
+  },
+  "por_estagio": {
+    "empenhada": {
+      "combinacoes": 616,
+      "declarados": 397,
+      "zeros": 0,
+      "sem_linha": 205,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 14,
+      "cobertura_pct": "64.45"
+    },
+    "liquidada": {
+      "combinacoes": 616,
+      "declarados": 397,
+      "zeros": 0,
+      "sem_linha": 205,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 14,
+      "cobertura_pct": "64.45"
+    },
+    "paga": {
+      "combinacoes": 616,
+      "declarados": 395,
+      "zeros": 0,
+      "sem_linha": 205,
+      "sem_valor": 0,
+      "estagio_indisponivel": 2,
+      "anexo_sem_linhas": 14,
+      "cobertura_pct": "64.12"
+    }
+  },
+  "por_conta": {
+    "12": {
+      "combinacoes": 264,
+      "declarados": 258,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "97.73"
+    },
+    "12.361": {
+      "combinacoes": 264,
+      "declarados": 258,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "97.73"
+    },
+    "12.362": {
+      "combinacoes": 264,
+      "declarados": 116,
+      "zeros": 0,
+      "sem_linha": 141,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "43.94"
+    },
+    "12.364": {
+      "combinacoes": 264,
+      "declarados": 29,
+      "zeros": 0,
+      "sem_linha": 228,
+      "sem_valor": 0,
+      "estagio_indisponivel": 1,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "10.98"
+    },
+    "12.365": {
+      "combinacoes": 264,
+      "declarados": 258,
+      "zeros": 0,
+      "sem_linha": 0,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "97.73"
+    },
+    "12.366": {
+      "combinacoes": 264,
+      "declarados": 180,
+      "zeros": 0,
+      "sem_linha": 78,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "68.18"
+    },
+    "12.367": {
+      "combinacoes": 264,
+      "declarados": 90,
+      "zeros": 0,
+      "sem_linha": 168,
+      "sem_valor": 0,
+      "estagio_indisponivel": 0,
+      "anexo_sem_linhas": 6,
+      "cobertura_pct": "34.09"
+    }
+  },
+  "sqlite": {
+    "legado": 352,
+    "complemento": 1496,
+    "visao": 1848,
+    "recarga_identica": true
+  },
+  "sha256_csv": "f389fd36f521fef971d03c79135bd90552c66bdd05c1a2018c546f5cbad9ecaf"
+}

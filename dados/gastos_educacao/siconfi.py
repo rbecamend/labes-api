@@ -63,21 +63,21 @@ def ler_amostra(ibge, ano):
     return linhas, datetime.fromisoformat(meta["capturado_em"]), digest
 
 
-def extrair(ibge, ano, linhas):
+def extrair(ibge, ano, linhas, *, contas=CONTAS, coluna=COLUNA, permitir_estagio_ausente=False):
     ausente = "sem_linha" if linhas else "anexo_sem_linhas"
-    resultado = {c: (ausente, None) for c in CONTAS}
+    resultado = {c: (ausente, None) for c in contas}
     layout_encontrado = False
     vistas = set()
     for r in linhas:
         if (str(r["cod_ibge"]), str(r["exercicio"]), r["anexo"]) != (ibge, ano, ANEXO):
             raise ValueError("Linha de outro município, exercício ou anexo")
-        if (r["rotulo"], r["coluna"], r["cod_conta"]) != (ROTULO, COLUNA, "TotalDespesas"):
+        if (r["rotulo"], r["coluna"], r["cod_conta"]) != (ROTULO, coluna, "TotalDespesas"):
             continue
         layout_encontrado = True
         codigo, _, nome = r["conta"].partition(" - ")
-        if codigo not in CONTAS:
+        if codigo not in contas:
             continue
-        if codigo in vistas or nome != CONTAS[codigo]:
+        if codigo in vistas or nome != contas[codigo]:
             raise ValueError(f"Conta duplicada ou com nome inesperado: {codigo}")
         vistas.add(codigo)
         valor = r["valor"]
@@ -92,5 +92,7 @@ def extrair(ibge, ano, linhas):
             raise ValueError(f"Valor monetário inválido na conta {codigo}")
         resultado[codigo] = ("declarado", int(centavos))
     if linhas and not layout_encontrado:
+        if permitir_estagio_ausente:
+            return {c: ('estagio_indisponivel', None) for c in contas}
         raise ValueError("Anexo presente sem o estágio e layout esperados")
     return resultado
