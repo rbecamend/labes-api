@@ -1,5 +1,8 @@
 """HTTP + SQL com DAD13/DAD15 reais e uma população escolar sintética isolada."""
+import base64
 import csv
+import hashlib
+import lzma
 from contextlib import asynccontextmanager
 from datetime import datetime
 from decimal import Decimal
@@ -143,6 +146,40 @@ async def test_rejeita_amostra_e_falha_de_configuracao(api, monkeypatch):
     monkeypatch.setattr(repo, 'DOCS', docs)
     with pytest.raises(SourceDataInconsistentError):
         repo._catalogo(str(docs / 'amostra_escolas_elegiveis.csv'))
+
+
+async def test_catalogo_no_ambiente_equivale_ao_arquivo(api, monkeypatch):
+    client, _, arquivo, _ = api
+    esperado = await client.get(ROTA, params=PARAMS)
+    assert esperado.status_code == 200
+    dados = arquivo.read_bytes()
+    pacote = base64.b64encode(lzma.compress(dados)).decode('ascii')
+    fonte = 'env:xz:2:' + hashlib.sha256(dados).hexdigest()
+    monkeypatch.setenv('DAD14_XZ_01', pacote[:50])
+    monkeypatch.setenv('DAD14_XZ_02', pacote[50:])
+    monkeypatch.setattr(dependencies.settings, 'dad14_csv', fonte)
+    arquivo.unlink()
+    resposta = await client.get(ROTA, params=PARAMS)
+    assert resposta.status_code == 200
+    assert resposta.json() == esperado.json()
+
+
+async def test_pacote_dad14_invalido_retorna_503(api, monkeypatch):
+    client, _, arquivo, _ = api
+    dados = arquivo.read_bytes()
+    pacote = base64.b64encode(lzma.compress(dados)).decode('ascii')
+    fonte = 'env:xz:2:' + hashlib.sha256(dados).hexdigest()
+    monkeypatch.setenv('DAD14_XZ_01', pacote[:50])
+    monkeypatch.delenv('DAD14_XZ_02', raising=False)
+    for origem, parte in [(fonte, None), (fonte, '!!'), (fonte, pacote[50:-4]),
+                          ('env:xz:2:' + '0' * 64, pacote[50:])]:
+        if parte is not None:
+            monkeypatch.setenv('DAD14_XZ_02', parte)
+        monkeypatch.setattr(dependencies.settings, 'dad14_csv', origem)
+        resposta = await client.get(ROTA, params=PARAMS)
+        assert resposta.status_code == 503
+        assert resposta.json()['code'] == 'source_data_inconsistent'
+        assert pacote[:50] not in resposta.text
 
 
 async def test_filtros_e_escola_inexistente(api):

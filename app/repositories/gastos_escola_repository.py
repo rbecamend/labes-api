@@ -1,6 +1,11 @@
 """BE21: vínculos anuais da DAD14, regiões da DAD15 e medidas do warehouse."""
 import asyncio
+import base64
 import csv
+import hashlib
+import io
+import lzma
+import os
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
@@ -45,6 +50,24 @@ def _linhas(arquivo):
         yield from csv.DictReader(origem)
 
 
+def _linhas_ambiente(fonte: str):
+    """Reconstitui a DAD14 privada na memória, sem gravá-la na imagem ou no disco."""
+    _, _, quantidade, digest = fonte.split(':')
+    n = int(quantidade)
+    if not 1 <= n <= 16:
+        raise ValueError('Quantidade de partes DAD14 inválida')
+    partes = [os.environ[f'DAD14_XZ_{i:02d}'] for i in range(1, n + 1)]
+    if not all(partes):
+        raise ValueError('Parte DAD14 vazia')
+    pacote = base64.b64decode(''.join(partes), validate=True)
+    leitor = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=64 * 1024**2)
+    dados = leitor.decompress(pacote, max_length=8 * 1024**2)
+    if not leitor.eof or leitor.unused_data or hashlib.sha256(dados).hexdigest() != digest:
+        raise ValueError('Pacote DAD14 inválido')
+    with io.StringIO(dados.decode('utf-8-sig'), newline='') as origem:
+        yield from csv.DictReader(origem)
+
+
 def _flag(valor):
     if valor not in ('True', 'False'):
         raise ValueError('Flag DAD14 inválida')
@@ -52,8 +75,8 @@ def _flag(valor):
 
 
 @lru_cache(maxsize=1)
-def _ler_catalogo(caminho: Path, versao: int, pasta: Path) -> Catalogo:
-    """A versão é o mtime em ns. Conferir todos os grupos antes de aceitar uma nova carga."""
+def _ler_catalogo(caminho: Path | str, versao: int, pasta: Path) -> Catalogo:
+    """Cache por mtime do arquivo local ou identificador com SHA-256 no ambiente."""
     regioes = {}
     for r in _linhas(pasta / 'municipios_regioes_ibge.csv'):
         codigo = int(r['co_municipio'])
@@ -72,7 +95,8 @@ def _ler_catalogo(caminho: Path, versao: int, pasta: Path) -> Catalogo:
         for r in _linhas(pasta / 'resumo_elegibilidade_municipal.csv')
     }
     vistos, totais, escolas_por_grupo = set(), Counter(), defaultdict(dict)
-    for r in _linhas(caminho):
+    linhas = _linhas(caminho) if isinstance(caminho, Path) else _linhas_ambiente(caminho)
+    for r in linhas:
         ano, municipio, escola = int(r['ano']), int(r['co_municipio']), int(r['co_entidade'])
         grupo = ano, municipio
         if (ano, escola) in vistos or grupo not in resumo or municipio not in regioes:
@@ -95,11 +119,13 @@ def _catalogo(arquivo: str | None) -> Catalogo:
     if not arquivo:
         raise WarehouseUnavailableError('A relação anual de escolas da DAD14 não foi configurada.')
     try:
+        if arquivo.startswith('env:xz:'):
+            return _ler_catalogo(arquivo, 0, DOCS)
         caminho = Path(arquivo)
         return _ler_catalogo(caminho, caminho.stat().st_mtime_ns, DOCS)
     except OSError as exc:
         raise WarehouseUnavailableError('Base escolar ou territorial indisponível.') from exc
-    except (ValueError, KeyError, TypeError, csv.Error, AttributeError) as exc:
+    except (ValueError, KeyError, TypeError, csv.Error, AttributeError, lzma.LZMAError) as exc:
         raise SourceDataInconsistentError('Dados da DAD14 ou DAD15 inconsistentes.') from exc
 
 

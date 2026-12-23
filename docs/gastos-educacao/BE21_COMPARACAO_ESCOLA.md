@@ -4,7 +4,7 @@
 
 ## Estado da implementação
 
-O serviço usa os vínculos anuais da DAD14, o mapa regional da DAD15 e a série da BE20. A rota está registrada nesta branch. A validação da base escolar integral e a homologação com a FE24 permanecem pendentes.
+O serviço usa os vínculos anuais da DAD14, o mapa regional da DAD15 e a série da BE20. A rota está registrada nesta branch. A validação local da base integral cobriu 13.764 registros em 88 grupos de município e ano. Faltam a verificação no serviço publicado e a homologação com a FE24.
 
 ## Consulta
 
@@ -39,6 +39,17 @@ Em uma amostra sintética, três municípios vizinhos têm R$ 100,01, R$ 0,00 e 
 2. A API compara os totais e as quantidades elegíveis por grupo com `resumo_elegibilidade_municipal.csv`. Recarrega o catálogo quando muda a data de modificação do arquivo. Os dois CSVs públicos de referência ficam em `docs/gastos-educacao` na imagem. A [DAD15](DAD15_MEDIA_REGIONAL.md) define os pares da região. A média em BRL usa os valores liquidados da mesma conta e ano em `silver.gasto_educacao_dca`. Não misturar médias monetárias com participações percentuais.
 3. O perfil anual define rede, oferta e município. Cada grupo de comparação escolar usa as demais escolas municipais elegíveis com Ensino Fundamental no ano. A consulta preserva o índice escolar quando falta a DCA e sinaliza `comparavel=false` quando o par escola e gasto não estiver completo. As referências podem estar ausentes mesmo se o par estiver completo.
 4. Para esta versão, o índice escolar é a porcentagem de respostas positivas entre campos binários de presença válidos (0 ou 1) do painel selecionado. Contagens, categorias, valores ausentes e o campo de sentido inverso `in_acessibilidade_inexistente` ficam fora do denominador. As fontes são `silver.infraestrutura_comum`, `gold.fato_acessibilidade` e `gold.fato_conectividade`. Validar a metodologia com a equipe de indicadores antes de publicar.
+
+### Base privada no Render
+
+O serviço aceita o caminho de arquivo descrito acima ou uma carga XZ em variáveis de ambiente. O segundo modo preserva o CSV inteiro e evita gravar a base nominal no repositório, na imagem ou no disco do serviço. A compactação não protege o conteúdo. Mantenha os valores na configuração privada do serviço, fora do Blueprint, de logs e de exemplos públicos.
+
+Para atualizar a carga, compacte os bytes originais com Python `lzma.compress` no formato XZ padrão. Converta o resultado para Base64 sem quebras de linha e divida a sequência em partes de até 60.000 caracteres. Salve todas as variáveis juntas antes do deploy.
+
+- `DAD14_CSV` recebe `env:xz:<quantidade>:<sha256>`, com a quantidade decimal de partes e o SHA-256 hexadecimal minúsculo dos bytes originais do CSV.
+- `DAD14_XZ_01`, `DAD14_XZ_02` e seguintes recebem as partes em ordem a partir de 01.
+
+Na primeira consulta, a API recompõe a base em memória e verifica a integridade e os totais municipais antes de armazenar o catálogo em cache. O leitor aceita até 16 partes e 8 MiB descompactados. Uma carga incompleta ou divergente retorna HTTP 503 na comparação escolar. A mudança das variáveis requer um novo deploy com a versão que inclui a BE21.
 
 ## Estados e validação
 
