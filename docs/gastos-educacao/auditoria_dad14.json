@@ -1,0 +1,325 @@
+{
+  "financeiro": "PostgreSQL",
+  "contas": {
+    "declarado": 221,
+    "sem_linha": 123,
+    "anexo_sem_linhas": 8
+  },
+  "matriculas": "Censo Escolar INEP",
+  "arquivos_escolares": [],
+  "divergencias_infra_perfil": {
+    "2022": {
+      "no_entidade": 0,
+      "tp_dependencia": 0,
+      "tp_localizacao": 0,
+      "tp_situacao_funcionamento": 0
+    },
+    "2023": {
+      "no_entidade": 105,
+      "tp_dependencia": 0,
+      "tp_localizacao": 2,
+      "tp_situacao_funcionamento": 72
+    },
+    "2024": {
+      "no_entidade": 666,
+      "tp_dependencia": 2,
+      "tp_localizacao": 2,
+      "tp_situacao_funcionamento": 87
+    },
+    "2025": {
+      "no_entidade": 0,
+      "tp_dependencia": 0,
+      "tp_localizacao": 0,
+      "tp_situacao_funcionamento": 0
+    }
+  },
+  "censo": {
+    "2022": {
+      "pacote": "microdados_censo_escolar_2022.zip",
+      "dicionario_sha256": "87e00e20cb50183d7f6d3966e8582f632019cc3c8ac70994edab17517b7d5fd1",
+      "md5_conferidos": {
+        "microdados_ed_basica_2022.csv": "6433a4ff718a361c20d1996792409f07"
+      },
+      "cadastros_conferidos": 3583,
+      "linhas_matricula": 3583,
+      "sem_linha_matricula": 0,
+      "divergencias_cadastro": 0,
+      "divergencias_in_fund": 0
+    },
+    "2023": {
+      "pacote": "microdados_censo_escolar_2023.zip",
+      "dicionario_sha256": "64a86f4d99478e5c4efbb78f1dabbde51ebb91d279997b86f77ad21ee4523888",
+      "md5_conferidos": {
+        "microdados_ed_basica_2023.csv": "fb9dadd607cfb568f360d0dd88d32e85"
+      },
+      "cadastros_conferidos": 3396,
+      "linhas_matricula": 3396,
+      "sem_linha_matricula": 0,
+      "divergencias_cadastro": 0,
+      "divergencias_in_fund": 0
+    },
+    "2024": {
+      "pacote": "microdados_censo_escolar_2024.zip",
+      "dicionario_sha256": "7b864d016abb815663a8fbaf513212be6de77c494213887bfc88d73b33e59cb8",
+      "md5_conferidos": {
+        "microdados_ed_basica_2024.csv": "04d691fe6d8d744de65f21ed65068ad6"
+      },
+      "cadastros_conferidos": 3393,
+      "linhas_matricula": 3393,
+      "sem_linha_matricula": 0,
+      "divergencias_cadastro": 0,
+      "divergencias_in_fund": 0
+    },
+    "2025": {
+      "pacote": "microdados_censo_escolar_2025_.zip",
+      "dicionario_sha256": "140e0f3d0df0241330f1c26fd45e516e63bd2ad60fb7ae3c9ae5cb47c6290166",
+      "md5_conferidos": {
+        "Tabela_Escola_2025_V2.csv": "7b0d5882b39619f138fc01ed7abea9b0",
+        "Tabela_Matricula_2025_V2.csv": "e2d61b36f4838284cc4516f6f9793804"
+      },
+      "cadastros_conferidos": 3392,
+      "linhas_matricula": 3096,
+      "sem_linha_matricula": 296,
+      "divergencias_cadastro": 0,
+      "divergencias_in_fund": null
+    }
+  },
+  "fontes": {
+    "escolas": {
+      "linhas": 13764,
+      "excedentes_duplicados": 0,
+      "chaves_sem_escola": 0
+    },
+    "matriculas": {
+      "linhas": 13468,
+      "excedentes_duplicados": 0,
+      "chaves_sem_escola": 0
+    },
+    "acessibilidade": {
+      "linhas": 13764,
+      "excedentes_duplicados": 0,
+      "chaves_sem_escola": 0
+    },
+    "conectividade": {
+      "linhas": 13764,
+      "excedentes_duplicados": 0,
+      "chaves_sem_escola": 0
+    }
+  },
+  "financeiro_por_ano": {
+    "2022": {
+      "declarado": 22
+    },
+    "2023": {
+      "declarado": 22
+    },
+    "2024": {
+      "declarado": 22
+    },
+    "2025": {
+      "declarado": 20,
+      "anexo_sem_linhas": 2
+    }
+  },
+  "sem_financeiro": [
+    [
+      2025,
+      "1500206",
+      "Acará",
+      "anexo_sem_linhas"
+    ],
+    [
+      2025,
+      "1504604",
+      "Mocajuba",
+      "anexo_sem_linhas"
+    ]
+  ],
+  "escolar": {
+    "periodo": {
+      "registros": 13764,
+      "municipais": 9409,
+      "municipais_ativas": 8518,
+      "municipais_ativas_zero_fund": 921,
+      "municipais_ativas_fund_desconhecido": 10,
+      "municipais_etapa_indeterminada": 901,
+      "municipais_fundamental": 7587,
+      "elegiveis_escolares": 7587,
+      "com_financeiro": 13511,
+      "elegiveis_com_financeiro": 7405,
+      "elegiveis_alguma_comparacao": 7405,
+      "com_infraestrutura": 7587,
+      "cobertura_pct_infraestrutura": 100.0,
+      "comparacao_infraestrutura": 7405,
+      "cobertura_comparacao_pct_infraestrutura": 97.6,
+      "com_acessibilidade": 7587,
+      "cobertura_pct_acessibilidade": 100.0,
+      "comparacao_acessibilidade": 7405,
+      "cobertura_comparacao_pct_acessibilidade": 97.6,
+      "com_conectividade": 7587,
+      "cobertura_pct_conectividade": 100.0,
+      "comparacao_conectividade": 7405,
+      "cobertura_comparacao_pct_conectividade": 97.6
+    },
+    "por_ano": {
+      "2022": {
+        "registros": 3583,
+        "municipais": 2370,
+        "municipais_ativas": 2141,
+        "municipais_ativas_zero_fund": 218,
+        "municipais_ativas_fund_desconhecido": 3,
+        "municipais_etapa_indeterminada": 232,
+        "municipais_fundamental": 1920,
+        "elegiveis_escolares": 1920,
+        "com_financeiro": 3583,
+        "elegiveis_com_financeiro": 1920,
+        "elegiveis_alguma_comparacao": 1920,
+        "com_infraestrutura": 1920,
+        "cobertura_pct_infraestrutura": 100.0,
+        "comparacao_infraestrutura": 1920,
+        "cobertura_comparacao_pct_infraestrutura": 100.0,
+        "com_acessibilidade": 1920,
+        "cobertura_pct_acessibilidade": 100.0,
+        "comparacao_acessibilidade": 1920,
+        "cobertura_comparacao_pct_acessibilidade": 100.0,
+        "com_conectividade": 1920,
+        "cobertura_pct_conectividade": 100.0,
+        "comparacao_conectividade": 1920,
+        "cobertura_comparacao_pct_conectividade": 100.0
+      },
+      "2023": {
+        "registros": 3396,
+        "municipais": 2339,
+        "municipais_ativas": 2124,
+        "municipais_ativas_zero_fund": 221,
+        "municipais_ativas_fund_desconhecido": 3,
+        "municipais_etapa_indeterminada": 218,
+        "municipais_fundamental": 1900,
+        "elegiveis_escolares": 1900,
+        "com_financeiro": 3396,
+        "elegiveis_com_financeiro": 1900,
+        "elegiveis_alguma_comparacao": 1900,
+        "com_infraestrutura": 1900,
+        "cobertura_pct_infraestrutura": 100.0,
+        "comparacao_infraestrutura": 1900,
+        "cobertura_comparacao_pct_infraestrutura": 100.0,
+        "com_acessibilidade": 1900,
+        "cobertura_pct_acessibilidade": 100.0,
+        "comparacao_acessibilidade": 1900,
+        "cobertura_comparacao_pct_acessibilidade": 100.0,
+        "com_conectividade": 1900,
+        "cobertura_pct_conectividade": 100.0,
+        "comparacao_conectividade": 1900,
+        "cobertura_comparacao_pct_conectividade": 100.0
+      },
+      "2024": {
+        "registros": 3393,
+        "municipais": 2331,
+        "municipais_ativas": 2119,
+        "municipais_ativas_zero_fund": 234,
+        "municipais_ativas_fund_desconhecido": 2,
+        "municipais_etapa_indeterminada": 214,
+        "municipais_fundamental": 1883,
+        "elegiveis_escolares": 1883,
+        "com_financeiro": 3393,
+        "elegiveis_com_financeiro": 1883,
+        "elegiveis_alguma_comparacao": 1883,
+        "com_infraestrutura": 1883,
+        "cobertura_pct_infraestrutura": 100.0,
+        "comparacao_infraestrutura": 1883,
+        "cobertura_comparacao_pct_infraestrutura": 100.0,
+        "com_acessibilidade": 1883,
+        "cobertura_pct_acessibilidade": 100.0,
+        "comparacao_acessibilidade": 1883,
+        "cobertura_comparacao_pct_acessibilidade": 100.0,
+        "com_conectividade": 1883,
+        "cobertura_pct_conectividade": 100.0,
+        "comparacao_conectividade": 1883,
+        "cobertura_comparacao_pct_conectividade": 100.0
+      },
+      "2025": {
+        "registros": 3392,
+        "municipais": 2369,
+        "municipais_ativas": 2134,
+        "municipais_ativas_zero_fund": 248,
+        "municipais_ativas_fund_desconhecido": 2,
+        "municipais_etapa_indeterminada": 237,
+        "municipais_fundamental": 1884,
+        "elegiveis_escolares": 1884,
+        "com_financeiro": 3139,
+        "elegiveis_com_financeiro": 1702,
+        "elegiveis_alguma_comparacao": 1702,
+        "com_infraestrutura": 1884,
+        "cobertura_pct_infraestrutura": 100.0,
+        "comparacao_infraestrutura": 1702,
+        "cobertura_comparacao_pct_infraestrutura": 90.34,
+        "com_acessibilidade": 1884,
+        "cobertura_pct_acessibilidade": 100.0,
+        "comparacao_acessibilidade": 1702,
+        "cobertura_comparacao_pct_acessibilidade": 90.34,
+        "com_conectividade": 1884,
+        "cobertura_pct_conectividade": 100.0,
+        "comparacao_conectividade": 1702,
+        "cobertura_comparacao_pct_conectividade": 90.34
+      }
+    },
+    "inep_distintos": 3771,
+    "inep_municipais": 2445,
+    "inep_municipais_ativas": 2222,
+    "inep_elegiveis": 1978,
+    "inep_comparacao": {
+      "infraestrutura": 1975,
+      "acessibilidade": 1975,
+      "conectividade": 1975
+    },
+    "motivos_escolares_combinados": {
+      "estadual|sem_matricula_fundamental": 463,
+      "inativa|sem_etapa": 656,
+      "sem_matricula_fundamental": 921,
+      "estadual": 1306,
+      "privada": 1720,
+      "estadual|inativa|sem_etapa": 90,
+      "privada|sem_etapa": 161,
+      "privada|inativa|sem_etapa": 90,
+      "federal": 12,
+      "estadual|sem_etapa": 19,
+      "federal|sem_matricula_fundamental": 46,
+      "sem_etapa": 8,
+      "privada|sem_matricula_fundamental": 388,
+      "federal|inativa|sem_etapa": 1,
+      "inativa|sem_linha_matricula": 235,
+      "estadual|inativa|sem_linha_matricula": 34,
+      "privada|sem_linha_matricula": 11,
+      "estadual|sem_linha_matricula": 5,
+      "privada|inativa|sem_linha_matricula": 9,
+      "sem_linha_matricula": 2
+    },
+    "sem_observacao_por_ano": {
+      "2022": 188,
+      "2023": 375,
+      "2024": 378,
+      "2025": 379
+    },
+    "inep_mudanca_rede": [
+      "15149048",
+      "15155919",
+      "15176487"
+    ],
+    "municipais_fund_com_outra_etapa": 5697,
+    "motivos_na_base": {
+      "estadual": 1917,
+      "sem_matricula_fundamental": 1818,
+      "inativa": 1115,
+      "sem_etapa": 1025,
+      "sem_dados_infraestrutura": 1249,
+      "sem_dados_acessibilidade": 1249,
+      "sem_dados_conectividade": 1249,
+      "privada": 2379,
+      "federal": 59,
+      "sem_linha_matricula": 296,
+      "financeiro_anexo_sem_linhas": 253
+    },
+    "vinculos_invalidos": 0,
+    "registros_fora_universo": 0
+  }
+}
