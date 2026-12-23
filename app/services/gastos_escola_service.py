@@ -78,12 +78,15 @@ class GastosEscolaService:
         if contexto is None or not any(escola in contexto.escolas.get(a, {}) for a in anos):
             raise NotFoundError('Escola sem vínculo elegível no período.')
 
-        resposta = await self._gastos.serie_temporal(
-            co_municipio=contexto.co_municipio,
-            ano_inicio=filtros.ano_inicio,
-            ano_fim=filtros.ano_fim,
-            conta=ContaEducacao(filtros.conta),
-        )
+        try:
+            resposta = await self._gastos.serie_temporal(
+                co_municipio=contexto.co_municipio,
+                ano_inicio=filtros.ano_inicio,
+                ano_fim=filtros.ano_fim,
+                conta=ContaEducacao(filtros.conta),
+            )
+        except NotFoundError as exc:
+            raise SourceDataInconsistentError('Município da DAD14 ausente no cadastro financeiro.') from exc
         serie = resposta.data
         if (
             serie.municipio.co_municipio != contexto.co_municipio
@@ -103,6 +106,8 @@ class GastosEscolaService:
             )
             rede, _ = _referencia(escolas if vinculo else None, escola, '%')
             valor = escolas.get(escola)
+            if valor is not None and valor.as_tuple().exponent < -2:
+                valor = valor.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
             situacao = 'disponivel' if valor is not None else 'sem_dados'
             pontos.append(ComparacaoAnualEscola(
                 gasto_municipal=gasto,
@@ -111,6 +116,7 @@ class GastosEscolaService:
                 indicador_escola_percentual=valor,
                 situacao_escola=situacao if vinculo else 'sem_vinculo',
                 referencia_escolas=rede,
+                comparavel=valor is not None and gasto.valor is not None,
             ))
 
         return GastosEscolaResponse(data=ComparacaoGastosEscola(

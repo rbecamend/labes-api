@@ -11,12 +11,16 @@ from app.schemas.gastos_educacao import (
 )
 
 
+ContaEscola = Literal['12', '12.361']
+IndicadorEscola = Literal['infraestrutura', 'acessibilidade', 'conectividade']
+
+
 class ConsultaGastosEscola(ContratoGastosEducacao):
     co_entidade: int = Field(ge=10_000_000, le=99_999_999)
     ano_inicio: int = Field(ge=2022, le=2025)
     ano_fim: int = Field(ge=2022, le=2025)
-    conta: Literal['12', '12.361']
-    indicador: Literal['infraestrutura', 'acessibilidade', 'conectividade']
+    conta: ContaEscola
+    indicador: IndicadorEscola
 
     @model_validator(mode='after')
     def validar_periodo(self) -> Self:
@@ -44,6 +48,7 @@ class ComparacaoAnualEscola(ContratoGastosEducacao):
     indicador_escola_percentual: Decimal | None = Field(ge=0, le=100)
     situacao_escola: Literal['disponivel', 'sem_dados', 'sem_vinculo']
     referencia_escolas: ReferenciaPares
+    comparavel: bool = Field(description='Há indicador da escola e valor municipal no ano para a conta selecionada.')
 
 
 class ComparacaoGastosEscola(ContratoGastosEducacao):

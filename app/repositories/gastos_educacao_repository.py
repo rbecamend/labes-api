@@ -49,7 +49,7 @@ class GastosEducacaoRepository:
     async def find_serie_temporal(self, co_municipio: int, ano_inicio: int, ano_fim: int):
         """Retorna todas as contas auditadas no período, inclusive estados sem valor."""
         m, g = dim_municipio.c, gasto_educacao_dca.c
-        origem = dim_municipio.join(
+        origem = dim_municipio.outerjoin(
             gasto_educacao_dca,
             and_(
                 g.co_municipio == m.co_municipio,

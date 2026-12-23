@@ -24,6 +24,7 @@ WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/main.py /app/main.py
 COPY --from=builder /app/app /app/app
+COPY --from=builder /app/docs/gastos-educacao/municipios_regioes_ibge.csv /app/docs/gastos-educacao/resumo_elegibilidade_municipal.csv /app/docs/gastos-educacao/
 COPY --from=builder /app/dados/gastos_educacao/consultas_estagios.py /app/dados/gastos_educacao/
 COPY --from=builder /app/dados/gastos_educacao/sql/consulta_dad16.sql /app/dados/gastos_educacao/sql/filtros_dad16.sql /app/dados/gastos_educacao/sql/
 COPY --from=builder /app/dados/tdi/carregar.py /app/dados/tdi/carga_render.py /app/dados/tdi/modelo.sql /app/dados/tdi/
