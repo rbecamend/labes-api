@@ -1,3 +1,5 @@
+import asyncio
+
 from sqlalchemy import create_engine, insert
 
 from app.models.acessibilidade import dim_entidade, fato_acessibilidade
@@ -98,7 +100,7 @@ def test_historico_de_acessibilidade_usa_municipio_da_infraestrutura_no_ano():
 
     try:
         repo = _RepoLocal(engine)
-        historico = __import__("asyncio").run(
+        historico = asyncio.run(
             repo.find_historico_escola(
                 co_entidade=10000001, anos=[2022, 2024]
             )
