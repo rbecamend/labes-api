@@ -95,6 +95,7 @@ class PontoConectividadeMunicipio(_ContratoConectividadeTemporal):
     quantidade_escolas_elegiveis: int = Field(..., ge=0)
     quantidade_escolas_com_informacao: int = Field(..., ge=0)
     quantidade_escolas_sem_dados: int = Field(..., ge=0)
+    cobertura_informacao_percentual: float | None = Field(..., ge=0, le=100)
     situacao: SituacaoSerieMunicipal
     indicadores: dict[str, IndicadorConectividadeMunicipio]
 
@@ -109,6 +110,16 @@ class PontoConectividadeMunicipio(_ContratoConectividadeTemporal):
         )
         if self.situacao != esperado:
             raise ValueError("Situação não corresponde ao denominador municipal.")
+        cobertura_esperada = (
+            round(
+                100 * self.quantidade_escolas_com_informacao
+                / self.quantidade_escolas_elegiveis,
+                2,
+            )
+            if self.quantidade_escolas_elegiveis else None
+        )
+        if self.cobertura_informacao_percentual != cobertura_esperada:
+            raise ValueError("Cobertura geral não corresponde às contagens escolares.")
         if any(
             indicador.quantidade_escolas_elegiveis != self.quantidade_escolas_elegiveis
             for indicador in self.indicadores.values()
