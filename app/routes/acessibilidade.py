@@ -1,8 +1,11 @@
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.dependencies import get_acessibilidade_service
+from app.core.dependencies import get_acessibilidade_service, get_acessibilidade_comparacao_service
+from app.core.exceptions import AppError, WarehouseUnavailableError
+from app.schemas.acessibilidade_comparacao import ComparacaoAcessibilidadeResponse
 from app.schemas.acessibilidade import (
     AnaliseTemporalResponse,
     MapaResponse,
@@ -10,6 +13,7 @@ from app.schemas.acessibilidade import (
     PainelResponse,
 )
 from app.services.acessibilidade_service import AcessibilidadeService
+from app.services.acessibilidade_comparacao_service import AcessibilidadeComparacaoService
 
 router = APIRouter(prefix="/acessibilidade", tags=["acessibilidade"])
 
@@ -231,3 +235,67 @@ async def get_analise_temporal_acessibilidade(
     do frontend."""
     envelope = await service.build_analise_temporal(metrica=metrica, pibid=pibid)
     return AnaliseTemporalResponse(**envelope)
+
+
+
+@router.get(
+    "/analise-temporal/escolas/{co_entidade}/comparacao-municipio",
+    response_model=ComparacaoAcessibilidadeResponse,
+    responses={
+        404: {"description": "Escola não encontrada na base de Acessibilidade."},
+        422: {"description": "Parâmetros inválidos."},
+        503: {"description": "Warehouse indisponível ou dados de origem inconsistentes."},
+    },
+    summary="Compara a acessibilidade da escola com as demais do município",
+    description=(
+        "Compara a escola com as escolas do mesmo município histórico em cada "
+        "ano do Censo. O filtro de rede restringe somente as escolas de referência."
+    ),
+)
+async def get_comparacao_acessibilidade_municipio(
+    co_entidade: int = Path(
+        ...,
+        ge=10_000_000,
+        le=99_999_999,
+        description="Código INEP da escola, com oito dígitos.",
+    ),
+    rede_ensino: list[RedeEnsino] | None = Query(
+        None,
+        description=(
+            "Rede(s) das escolas de referência: Federal, Estadual, Municipal "
+            "ou Privada. A escola consultada permanece como alvo."
+        ),
+    ),
+    ano_inicio: int = Query(
+        2022, ge=2000, le=2100,
+        description="Primeiro ano do recorte; ano_fim deve estar pelo menos dois anos à frente.",
+    ),
+    ano_fim: int = Query(
+        2025, ge=2000, le=2100,
+        description="Último ano do recorte; intervalo mínimo de três anos inclusivos.",
+    ),
+    service: AcessibilidadeComparacaoService = Depends(
+        get_acessibilidade_comparacao_service
+    ),
+) -> ComparacaoAcessibilidadeResponse:
+    if ano_fim - ano_inicio < 2:
+        raise HTTPException(
+            status_code=422,
+            detail="O intervalo solicitado deve abranger pelo menos dois anos completos.",
+        )
+    try:
+        envelope = await service.build_comparacao_municipio(
+            co_entidade=co_entidade,
+            rede_ensino=rede_ensino,
+            ano_inicio=ano_inicio,
+            ano_fim=ano_fim,
+        )
+        return ComparacaoAcessibilidadeResponse.model_validate(envelope)
+    except AppError:
+        raise
+    except SQLAlchemyError as exc:
+        raise WarehouseUnavailableError(
+            "Não foi possível consultar os dados de Acessibilidade."
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
