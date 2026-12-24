@@ -15,6 +15,7 @@ from app.repositories.conectividade_repository import ConectividadeRepository
 from app.repositories.infraestrutura_repository import InfraestruturaRepository
 from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
 from app.repositories.gastos_educacao_repository import GastosEducacaoRepository
+from app.repositories.gastos_comparacao_repository import GastosComparacaoRepository
 from app.repositories.gastos_escola_repository import GastosEscolaRepository
 from app.services.gastos_escola_service import GastosEscolaService
 from app.services.acessibilidade_service import AcessibilidadeService
@@ -23,6 +24,7 @@ from app.services.filtros_service import FiltrosService
 from app.services.infraestrutura_service import InfraestruturaService
 from app.services.distorcao_idade_serie_service import DistorcaoIdadeSerieService
 from app.services.gastos_educacao_service import GastosEducacaoService
+from app.services.gastos_comparacao_service import GastosComparacaoService
 
 
 async_engine = create_async_engine(
@@ -117,6 +119,12 @@ def get_gastos_educacao_service() -> GastosEducacaoService:
     return GastosEducacaoService(GastosEducacaoRepository(SessionLocal, warehouse_query_semaphore))
 
 
+def get_gastos_comparacao_service() -> GastosComparacaoService:
+    return GastosComparacaoService(
+        GastosComparacaoRepository(SessionLocal, warehouse_query_semaphore)
+    )
+
+
 def get_gastos_escola_service(
     gastos: GastosEducacaoService = Depends(get_gastos_educacao_service),
 ) -> GastosEscolaService:
@@ -126,6 +134,7 @@ def get_gastos_escola_service(
 
 __all__ = [
     "get_gastos_escola_service",
+    "get_gastos_comparacao_service",
     "get_current_user",
     "get_warehouse_session",
     "get_acessibilidade_repository",

@@ -4,19 +4,26 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.dependencies import get_gastos_educacao_service, get_gastos_escola_service
+from app.core.dependencies import (
+    get_gastos_comparacao_service,
+    get_gastos_educacao_service,
+    get_gastos_escola_service,
+)
 from app.core.exceptions import AppError, WarehouseUnavailableError
 from app.domain.gastos_educacao import ContaEducacao
+from app.domain.gastos_comparacao import EstagioDespesa
 from app.schemas.gastos_educacao import (
     ConsultaAnualGastosResponse,
     ErroGastosResponse,
     FiltrosGastosResponse,
     SerieTemporalGastosResponse,
 )
+from app.schemas.gastos_comparacao import ComparacaoMunicipalGastosResponse
 from app.schemas.gastos_escola import (
     ConsultaGastosEscola, ContaEscola, EscolasElegiveisResponse, GastosEscolaResponse, IndicadorEscola,
 )
 from app.services.gastos_escola_service import GastosEscolaService
+from app.services.gastos_comparacao_service import GastosComparacaoService
 from app.services.gastos_educacao_service import GastosEducacaoService
 
 
@@ -129,3 +136,30 @@ async def get_comparacao_escola(
         conta=conta, indicador=indicador,
     )
     return await _responder(service.consultar(filtros))
+
+
+@router.get(
+    "/comparacao-municipios",
+    response_model=ComparacaoMunicipalGastosResponse,
+    responses=ERROS,
+    summary="Compara dois municípios com as médias regional e do conjunto SIE",
+)
+async def get_comparacao_municipios(
+    co_municipio_a: Annotated[int, Query(ge=1_000_000, le=9_999_999)],
+    co_municipio_b: Annotated[int, Query(ge=1_000_000, le=9_999_999)],
+    exercicio: Annotated[int, Query(ge=2022, le=2025)],
+    estagio: Annotated[EstagioDespesa, Query(description="Medida da despesa: empenhada, liquidada ou paga.")],
+    service: Annotated[GastosComparacaoService, Depends(get_gastos_comparacao_service)],
+) -> ComparacaoMunicipalGastosResponse:
+    """Compara dois municípios, suas referências regionais e a média dos 22 municípios do SIE."""
+    if co_municipio_a == co_municipio_b:
+        raise HTTPException(422, detail="Informe dois municípios diferentes.")
+    return await _responder(
+        service.comparar(
+            co_municipio_a=co_municipio_a,
+            co_municipio_b=co_municipio_b,
+            exercicio=exercicio,
+            estagio=estagio.value,
+        )
+    )
+
