@@ -189,10 +189,9 @@ def agregar_metrica(
 
 
 def detalhar_escola(indicadores: dict[str, Any], metricas: list[str]) -> dict[str, dict[str, Any]]:
-    normalizados = normalizar_indicadores(indicadores)
     resultado = {}
     for key in metricas:
-        valor = normalizados[key]
+        valor = normalizar_valor(key, indicadores.get(key))
         item = {
             "tipo": METRIC_TYPES[key],
             "unidade": METRIC_UNITS[key],
