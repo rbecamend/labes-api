@@ -60,6 +60,26 @@ METRIC_UNITS = {
     "tp_rede_local": "codigo_categoria",
     **{key: "equipamentos" for key in QUANTITY_KEYS},
 }
+METRIC_FORMULAS = {
+    **{
+        key: (
+            "Percentual = 100 x escolas com resposta 1 / escolas com resposta válida "
+            "(0 ou 1); NULL e código 9 não informado ficam fora do denominador."
+        )
+        for key in PRESENCE_KEYS
+    },
+    "tp_rede_local": (
+        "Distribuição por código de categoria; percentual = 100 x escolas na "
+        "categoria / respostas válidas (códigos 0 a 3); código 9 e NULL ficam fora."
+    ),
+    **{
+        key: (
+            "Total = soma das quantidades diferentes de 88888; média = total / "
+            "escolas com quantidade utilizável. O marcador 88888 é contado à parte."
+        )
+        for key in QUANTITY_KEYS
+    },
+}
 
 
 def normalizar_valor(metrica: str, valor: Any) -> int | None:
@@ -120,6 +140,7 @@ def agregar_metrica(
     base: dict[str, Any] = {
         "tipo": tipo,
         "unidade": METRIC_UNITS[metrica],
+        "regra_calculo": METRIC_FORMULAS[metrica],
         "quantidade_escolas_elegiveis": quantidade_escolas_elegiveis,
         "quantidade_escolas_validas": len(validos),
         "quantidade_escolas_sem_dados": sem_dados,
@@ -175,6 +196,7 @@ def detalhar_escola(indicadores: dict[str, Any], metricas: list[str]) -> dict[st
         item = {
             "tipo": METRIC_TYPES[key],
             "unidade": METRIC_UNITS[key],
+            "regra_calculo": METRIC_FORMULAS[key],
             "valor": valor,
             "informacao_disponivel": valor_informado(key, valor),
             "descricao_valor": (
