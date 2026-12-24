@@ -69,8 +69,12 @@ class IndicadorConectividadeMunicipio(_ContratoConectividadeTemporal):
         if self.quantidade_escolas_validas + self.quantidade_escolas_sem_dados != self.quantidade_escolas_elegiveis:
             raise ValueError("Válidos e sem dados devem totalizar as escolas elegíveis.")
         if self.tipo == "presenca":
-            if self.quantidade_presentes is None or self.percentual_presentes is None:
-                raise ValueError("Métrica de presença exige contagens e percentual.")
+            if self.quantidade_presentes is None:
+                raise ValueError("Métrica de presença exige contagem de presentes.")
+            if self.quantidade_escolas_validas > 0 and self.percentual_presentes is None:
+                raise ValueError("Métrica de presença exige percentual quando há valores válidos.")
+            if self.quantidade_escolas_validas == 0 and self.percentual_presentes is not None:
+                raise ValueError("Percentual de presença deve ser nulo sem valores válidos.")
             if self.categorias is not None or self.quantidade_total is not None:
                 raise ValueError("Métrica de presença não pode conter agregados de outra natureza.")
         elif self.tipo == "categoria":
