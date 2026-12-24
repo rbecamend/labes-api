@@ -18,7 +18,7 @@ Exemplo:
 GET /conectividade/analise-temporal/municipios/1501402?ano_inicio=2022&ano_fim=2025&rede_ensino=Municipal&indicadores=in_internet&indicadores=qt_tablet_aluno
 ```
 
-A resposta contém todos os anos do intervalo, inclusive anos sem escolas elegíveis. Em cada ano informa o denominador de escolas elegíveis, escolas com/sem informação e cobertura geral. Cada indicador também contém seu próprio denominador válido e cobertura.
+A resposta contém todos os anos do intervalo, inclusive anos sem escolas elegíveis. Em cada ano informa o denominador de escolas elegíveis, escolas com/sem informação e cobertura geral. Cada indicador também contém seu próprio denominador válido, cobertura, unidade e regra de cálculo.
 
 ### Comparação escolar por código INEP
 
