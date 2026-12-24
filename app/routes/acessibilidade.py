@@ -3,7 +3,10 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.dependencies import get_acessibilidade_service, get_acessibilidade_comparacao_service
+from app.core.dependencies import (
+    get_acessibilidade_service,
+    get_acessibilidade_comparacao_service,
+)
 from app.core.exceptions import AppError, WarehouseUnavailableError
 from app.schemas.acessibilidade_comparacao import ComparacaoAcessibilidadeResponse
 from app.schemas.acessibilidade import (
@@ -13,7 +16,9 @@ from app.schemas.acessibilidade import (
     PainelResponse,
 )
 from app.services.acessibilidade_service import AcessibilidadeService
-from app.services.acessibilidade_comparacao_service import AcessibilidadeComparacaoService
+from app.services.acessibilidade_comparacao_service import (
+    AcessibilidadeComparacaoService,
+)
 
 router = APIRouter(prefix="/acessibilidade", tags=["acessibilidade"])
 
@@ -235,7 +240,6 @@ async def get_analise_temporal_acessibilidade(
     do frontend."""
     envelope = await service.build_analise_temporal(metrica=metrica, pibid=pibid)
     return AnaliseTemporalResponse(**envelope)
-
 
 
 @router.get(
