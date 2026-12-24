@@ -134,7 +134,7 @@ class AcessibilidadeComparacaoService:
                 },
                 "registro_historico_disponivel": True,
                 "municipio_historico_disponivel": True,
-                "composicao_escola": registro.indicadores,
+                "composicao_escola": normalizar_indicadores(registro.indicadores),
                 "composicao_municipal": agregar_composicao_municipal(pares),
             })
 
