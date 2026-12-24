@@ -40,6 +40,16 @@ CATEGORY_LABELS = {
     3: 'Rede local a cabo e wireless',
     CATEGORY_NOT_INFORMED: 'Não informado',
 }
+MISSING_CODES = {
+    "in_acesso_internet_computador": {9},
+    "in_aces_internet_disp_pessoais": {9},
+    "tp_rede_local": {CATEGORY_NOT_INFORMED},
+}
+MISSING_CODE_LABELS = {
+    "in_acesso_internet_computador": {9: "Não informado"},
+    "in_aces_internet_disp_pessoais": {9: "Não informado"},
+    "tp_rede_local": {CATEGORY_NOT_INFORMED: "Não informado"},
+}
 METRIC_TYPES = {
     **{key: "presenca" for key in PRESENCE_KEYS},
     **{key: "categoria" for key in CATEGORY_KEYS},
@@ -66,8 +76,8 @@ def normalizar_valor(metrica: str, valor: Any) -> int | None:
         raise ValueError(f"Valor de {metrica} deve ser inteiro ou nulo.")
     inteiro = int(numero)
     tipo = METRIC_TYPES[metrica]
-    if tipo == "presenca" and inteiro not in (0, 1):
-        raise ValueError(f"{metrica} deve conter somente 0, 1 ou NULL.")
+    if tipo == "presenca" and inteiro not in ({0, 1} | MISSING_CODES.get(metrica, set())):
+        raise ValueError(f"{metrica} contém código de presença inválido: {inteiro}.")
     if tipo == "categoria" and inteiro not in CATEGORY_LABELS:
         raise ValueError(f"Código de categoria inválido para {metrica}: {inteiro}.")
     if tipo == "quantidade" and inteiro < 0:
@@ -80,14 +90,15 @@ def normalizar_indicadores(indicadores: dict[str, Any]) -> dict[str, int | None]
     return {key: normalizar_valor(key, indicadores.get(key)) for key in METRIC_KEYS}
 
 
+def valor_informado(metrica: str, valor: int | None) -> bool:
+    return valor is not None and valor not in MISSING_CODES.get(metrica, set())
+
+
 def informacao_disponivel(indicadores: dict[str, Any], metricas: list[str]) -> bool:
-    for key in metricas:
-        valor = normalizar_valor(key, indicadores.get(key))
-        if valor is not None and not (
-            key in CATEGORY_KEYS and valor == CATEGORY_NOT_INFORMED
-        ):
-            return True
-    return False
+    return any(
+        valor_informado(key, normalizar_valor(key, indicadores.get(key)))
+        for key in metricas
+    )
 
 
 def agregar_metrica(
@@ -103,11 +114,7 @@ def agregar_metrica(
     if len(normalizados) != quantidade_escolas_elegiveis:
         raise ValueError("Valores da métrica devem corresponder ao denominador elegível.")
 
-    validos = [
-        value for value in normalizados
-        if value is not None
-        and not (metrica in CATEGORY_KEYS and value == CATEGORY_NOT_INFORMED)
-    ]
+    validos = [value for value in normalizados if valor_informado(metrica, value)]
     sem_dados = quantidade_escolas_elegiveis - len(validos)
     tipo = METRIC_TYPES[metrica]
     base: dict[str, Any] = {
@@ -169,6 +176,11 @@ def detalhar_escola(indicadores: dict[str, Any], metricas: list[str]) -> dict[st
             "tipo": METRIC_TYPES[key],
             "unidade": METRIC_UNITS[key],
             "valor": valor,
+            "informacao_disponivel": valor_informado(key, valor),
+            "descricao_valor": (
+                MISSING_CODE_LABELS.get(key, {}).get(valor)
+                if valor is not None else None
+            ),
         }
         if METRIC_TYPES[key] == "categoria":
             item["descricao_categoria"] = CATEGORY_LABELS.get(valor) if valor is not None else None
@@ -196,12 +208,15 @@ def comparar_metrica(
         "valor_escola": normalizar_valor(metrica, valor_escola),
     }
     if METRIC_TYPES[metrica] == "presenca":
+        escola_valida = valor_informado(metrica, normalizar_valor(metrica, valor_escola))
         escola_percentual = (
-            float(valor_escola * 100) if valor_escola is not None else None
+            float(valor_escola * 100)
+            if escola_valida and valor_escola in (0, 1) else None
         )
         media = agregado["percentual_presentes"]
         resultado.update({
             "escola_percentual": escola_percentual,
+            "escola_informacao_disponivel": escola_valida,
             "diferenca_pontos_percentuais": (
                 round(escola_percentual - media, 2)
                 if escola_percentual is not None and media is not None else None
