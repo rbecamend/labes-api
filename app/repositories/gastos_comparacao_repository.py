@@ -3,7 +3,7 @@ import asyncio
 import csv
 from dataclasses import dataclass
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 
@@ -194,23 +194,33 @@ class GastosComparacaoRepository:
                     f"Estado de disponibilidade desconhecido para {codigo}/{conta}: {estado}."
                 )
 
-            valor = de_centavos(linha["valor_centavos"])
+            try:
+                valor = de_centavos(linha["valor_centavos"])
+            except (ValueError, TypeError, ArithmeticError) as exc:
+                raise SourceDataInconsistentError(
+                    f"Valor em centavos inválido para {codigo}/{conta}."
+                ) from exc
             if (estado == "declarado") != (valor is not None):
                 raise SourceDataInconsistentError(
                     f"Estado e valor incompatíveis para {codigo}/{conta}."
                 )
             disponivel = linha["disponivel"]
-            if disponivel is not None and bool(disponivel) != (estado == "declarado"):
+            if not isinstance(disponivel, bool) or disponivel != (estado == "declarado"):
                 raise SourceDataInconsistentError(
                     f"Flag de disponibilidade incompatível para {codigo}/{conta}."
                 )
 
             participacao_bruta = linha["participacao_pct"]
-            participacao = (
-                Decimal(str(participacao_bruta))
-                if participacao_bruta is not None
-                else None
-            )
+            try:
+                participacao = (
+                    Decimal(str(participacao_bruta))
+                    if participacao_bruta is not None
+                    else None
+                )
+            except (InvalidOperation, ValueError, TypeError) as exc:
+                raise SourceDataInconsistentError(
+                    f"Participação percentual inválida para {codigo}/{conta}."
+                ) from exc
             if conta == "12" and participacao is not None:
                 raise SourceDataInconsistentError("A função 12 não pode possuir participação percentual.")
             if estado != "declarado" and participacao is not None:
