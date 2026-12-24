@@ -32,6 +32,14 @@ PRESENCE_KEYS = tuple(key for key in METRIC_KEYS if key.startswith("in_"))
 CATEGORY_KEYS = ("tp_rede_local",)
 QUANTITY_KEYS = ("qt_desktop_aluno", "qt_comp_portatil_aluno", "qt_tablet_aluno")
 VALUE_EXTREME_SENTINEL = 88888
+CATEGORY_NOT_INFORMED = 9
+CATEGORY_LABELS = {
+    0: 'Sem rede local',
+    1: 'Rede local a cabo',
+    2: 'Rede local wireless',
+    3: 'Rede local a cabo e wireless',
+    CATEGORY_NOT_INFORMED: 'Não informado',
+}
 METRIC_TYPES = {
     **{key: "presenca" for key in PRESENCE_KEYS},
     **{key: "categoria" for key in CATEGORY_KEYS},
@@ -71,7 +79,13 @@ def normalizar_indicadores(indicadores: dict[str, Any]) -> dict[str, int | None]
 
 
 def informacao_disponivel(indicadores: dict[str, Any], metricas: list[str]) -> bool:
-    return any(normalizar_valor(key, indicadores.get(key)) is not None for key in metricas)
+    for key in metricas:
+        valor = normalizar_valor(key, indicadores.get(key))
+        if valor is not None and not (
+            key in CATEGORY_KEYS and valor == CATEGORY_NOT_INFORMED
+        ):
+            return True
+    return False
 
 
 def agregar_metrica(
@@ -87,7 +101,11 @@ def agregar_metrica(
     if len(normalizados) != quantidade_escolas_elegiveis:
         raise ValueError("Valores da métrica devem corresponder ao denominador elegível.")
 
-    validos = [value for value in normalizados if value is not None]
+    validos = [
+        value for value in normalizados
+        if value is not None
+        and not (metrica in CATEGORY_KEYS and value == CATEGORY_NOT_INFORMED)
+    ]
     sem_dados = quantidade_escolas_elegiveis - len(validos)
     tipo = METRIC_TYPES[metrica]
     base: dict[str, Any] = {
@@ -116,6 +134,7 @@ def agregar_metrica(
             "categorias": [
                 {
                     "codigo": codigo,
+                    "descricao": CATEGORY_LABELS.get(codigo, f"Categoria {codigo}"),
                     "quantidade_escolas": quantidade,
                     "percentual_validos": round(100 * quantidade / len(validos), 2),
                 }
@@ -149,6 +168,11 @@ def detalhar_escola(indicadores: dict[str, Any], metricas: list[str]) -> dict[st
             "unidade": METRIC_UNITS[key],
             "valor": valor,
         }
+        if METRIC_TYPES[key] == "categoria":
+            item["descricao_categoria"] = CATEGORY_LABELS.get(valor) if valor is not None else None
+            item["informacao_disponivel"] = (
+                valor is not None and valor != CATEGORY_NOT_INFORMED
+            )
         if METRIC_TYPES[key] == "quantidade":
             item["valor_extremo"] = valor == VALUE_EXTREME_SENTINEL
         resultado[key] = item
@@ -183,6 +207,12 @@ def comparar_metrica(
         })
     elif METRIC_TYPES[metrica] == "categoria":
         resultado["escola_codigo_categoria"] = valor_escola
+        resultado["descricao_categoria_escola"] = (
+            CATEGORY_LABELS.get(valor_escola) if valor_escola is not None else None
+        )
+        resultado["escola_informacao_disponivel"] = (
+            valor_escola is not None and valor_escola != CATEGORY_NOT_INFORMED
+        )
     else:
         media = agregado["media_por_escola"]
         resultado["diferenca_para_media"] = (
