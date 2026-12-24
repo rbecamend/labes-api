@@ -7,7 +7,7 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
-from sqlalchemy import BigInteger, Column, DateTime, Integer, MetaData, Numeric, String, Table, select
+from sqlalchemy import BigInteger, Boolean, Column, DateTime, Integer, MetaData, Numeric, String, Table, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.exceptions import SourceDataInconsistentError, WarehouseUnavailableError
@@ -34,7 +34,7 @@ gastos_educacao_estagios = Table(
     Column("sha256", String),
     Column("url_dca", String),
     Column("data_carga", DateTime(timezone=True)),
-    Column("disponivel", Integer),
+    Column("disponivel", Boolean),
     Column("participacao_pct", Numeric),
 )
 
