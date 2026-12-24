@@ -234,21 +234,20 @@ class GastosComparacaoRepository:
                 url_dca=linha["url_dca"],
             )
 
-        # Uma chave ausente na grade é apresentada como sem_registro, nunca como zero.
-        for codigo in codigos:
-            for conta in CONTAS_EDUCACAO:
-                chave = (codigo, conta)
-                registros.setdefault(
-                    chave,
-                    RegistroFinanceiro(
-                        co_municipio=codigo,
-                        conta=conta,
-                        valor_brl=None,
-                        estado_fonte="sem_registro",
-                        participacao_percentual=None,
-                        data_carga=None,
-                        url_dca=None,
-                    ),
-                )
+        # DAD16 publica uma grade completa de 22 municípios × 7 contas
+        # para cada exercício e estágio. Uma linha ausente aqui sinaliza
+        # publicação incompleta da visão, não uma ausência financeira válida.
+        esperadas = len(codigos) * len(CONTAS_EDUCACAO)
+        if len(registros) != esperadas:
+            faltantes = [
+                (codigo, conta)
+                for codigo in codigos
+                for conta in CONTAS_EDUCACAO
+                if (codigo, conta) not in registros
+            ]
+            raise SourceDataInconsistentError(
+                "Grade DAD16 incompleta para o exercício/estágio solicitado; "
+                f"{len(faltantes)} de {esperadas} chaves ausentes."
+            )
 
         return DadosComparacao(municipios=municipios, registros=registros)
