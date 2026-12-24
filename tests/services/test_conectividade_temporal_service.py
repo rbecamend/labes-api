@@ -69,13 +69,13 @@ async def test_serie_municipal_preserva_ano_sem_escolas_e_zero():
     resposta = ConectividadeMunicipioTemporalResponse.model_validate(resultado)
 
     serie = resposta.data.serie
-    assert [ponto["ano"] for ponto in serie] == [2022, 2023, 2024]
-    assert serie[0]["indicadores"]["in_internet"]["percentual_presentes"] == 0.0
-    assert serie[0]["cobertura_informacao_percentual"] == 100.0
-    assert serie[1]["situacao"] == "denominador_zero"
-    assert serie[1]["cobertura_informacao_percentual"] is None
-    assert serie[1]["indicadores"]["in_internet"]["percentual_presentes"] is None
-    assert serie[2]["indicadores"]["in_internet"]["percentual_presentes"] == 100.0
+    assert [ponto.ano for ponto in serie] == [2022, 2023, 2024]
+    assert serie[0].indicadores["in_internet"].percentual_presentes == 0.0
+    assert serie[0].cobertura_informacao_percentual == 100.0
+    assert serie[1].situacao == "denominador_zero"
+    assert serie[1].cobertura_informacao_percentual is None
+    assert serie[1].indicadores["in_internet"].percentual_presentes is None
+    assert serie[2].indicadores["in_internet"].percentual_presentes == 100.0
 
 
 @pytest.mark.asyncio
@@ -93,12 +93,12 @@ async def test_comparacao_escola_exclui_alvo_e_distingue_ano_sem_dados_e_sem_par
     resposta = ConectividadeComparacaoResponse.model_validate(resultado)
 
     serie = resposta.data.serie
-    assert serie[0]["quantidade_pares_elegiveis"] == 1
-    assert serie[0]["comparacao_municipal"]["in_internet"]["percentual_presentes"] == 100.0
-    assert serie[0]["comparacao_municipal"]["in_internet"]["diferenca_pontos_percentuais"] == -100.0
-    assert serie[1]["situacao"] == "escola_sem_dados"
-    assert serie[2]["situacao"] == "sem_pares_municipio"
-    assert serie[2]["comparacao_municipal"]["in_internet"]["percentual_presentes"] is None
+    assert serie[0].quantidade_pares_elegiveis == 1
+    assert serie[0].comparacao_municipal["in_internet"].percentual_presentes == 100.0
+    assert serie[0].comparacao_municipal["in_internet"].diferenca_pontos_percentuais == -100.0
+    assert serie[1].situacao == "escola_sem_dados"
+    assert serie[2].situacao == "sem_pares_municipio"
+    assert serie[2].comparacao_municipal["in_internet"].percentual_presentes is None
     assert resposta.data.filtros.pibid is True
 
 
