@@ -219,3 +219,89 @@ async def test_municipio_fora_do_universo_e_rejeitado(base):
         await GastosComparacaoService(repo).comparar(
             1599999, 1502103, 2024, "liquidada"
         )
+
+@pytest.mark.parametrize(
+    "estagio,total,pct_fundamental",
+    [
+        ("empenhada", "81320923.06", "84.60"),
+        ("liquidada", "81320923.06", "84.60"),
+        ("paga", "81288311.72", "84.64"),
+    ],
+)
+async def test_amostra_dad16_mocajuba_2024_sete_contas_por_estagio(
+    base, estagio, total, pct_fundamental
+):
+    codigo = 1504604
+    amostra = {
+        "12": (total, None, "declarado"),
+        "12.361": ("68799916.83", pct_fundamental, "declarado"),
+        "12.362": ("1311732.56", "1.61", "declarado"),
+        "12.364": ("82715.35", "0.10", "declarado"),
+        "12.365": ("5088757.69", "6.26", "declarado"),
+        "12.366": ("435108.50", "0.54", "declarado"),
+        "12.367": (None, None, "sem_linha"),
+    }
+    for conta, (valor, percentual, estado) in amostra.items():
+        base.registros[codigo, conta] = RegistroFinanceiro(
+            co_municipio=codigo,
+            conta=conta,
+            valor_brl=Decimal(valor) if valor is not None else None,
+            estado_fonte=estado,
+            participacao_percentual=(
+                Decimal(percentual) if percentual is not None else None
+            ),
+            data_carga=date(2026, 12, 23) if estado == "declarado" else None,
+            url_dca=None,
+        )
+
+    repo = AsyncMock()
+    repo.carregar.return_value = base
+    resposta = await GastosComparacaoService(repo).comparar(
+        codigo, 1502103, 2024, estagio
+    )
+    contas = {
+        item.conta: item for item in resposta.data.municipios[0].contas
+    }
+
+    assert len(contas) == 7
+    for conta in ("12", "12.361", "12.362", "12.364", "12.365", "12.366"):
+        valor, percentual, estado = amostra[conta]
+        item = contas[conta]
+        assert item.valor_municipal_brl == Decimal(valor)
+        assert item.estado_fonte == estado
+        if conta == "12":
+            assert item.participacao_municipal_percentual is None
+            assert item.estado_participacao == "nao_aplicavel"
+        else:
+            assert item.participacao_municipal_percentual == Decimal(percentual)
+            assert item.estado_participacao == "disponivel"
+
+    especial = contas["12.367"]
+    assert especial.valor_municipal_brl is None
+    assert especial.estado_fonte == "sem_linha"
+    assert especial.participacao_municipal_percentual is None
+    assert especial.estado_participacao == "sem_linha"
+
+
+async def test_participacao_de_400_sobre_total_oficial_de_1000_e_40_porcento(base):
+    codigo = 1504604
+    base.registros[codigo, "12"] = RegistroFinanceiro(
+        codigo, "12", Decimal("1000.00"), "declarado", None, None, None
+    )
+    base.registros[codigo, "12.361"] = RegistroFinanceiro(
+        codigo, "12.361", Decimal("400.00"), "declarado",
+        Decimal("40.00"), None, None
+    )
+    repo = AsyncMock()
+    repo.carregar.return_value = base
+    resposta = await GastosComparacaoService(repo).comparar(
+        codigo, 1502103, 2024, "liquidada"
+    )
+    fundamental = next(
+        item for item in resposta.data.municipios[0].contas
+        if item.conta == "12.361"
+    )
+    assert fundamental.valor_municipal_brl == Decimal("400.00")
+    assert fundamental.participacao_municipal_percentual == Decimal("40.00")
+    assert fundamental.estado_participacao == "disponivel"
+
