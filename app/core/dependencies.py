@@ -13,6 +13,7 @@ from app.core.config import settings
 from app.repositories.acessibilidade_repository import AcessibilidadeRepository
 from app.repositories.acessibilidade_comparacao_repository import AcessibilidadeComparacaoRepository
 from app.repositories.conectividade_repository import ConectividadeRepository
+from app.repositories.conectividade_temporal_repository import ConectividadeTemporalRepository
 from app.repositories.infraestrutura_repository import InfraestruturaRepository
 from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
 from app.repositories.gastos_educacao_repository import GastosEducacaoRepository
@@ -22,6 +23,7 @@ from app.services.gastos_escola_service import GastosEscolaService
 from app.services.acessibilidade_service import AcessibilidadeService
 from app.services.acessibilidade_comparacao_service import AcessibilidadeComparacaoService
 from app.services.conectividade_service import ConectividadeService
+from app.services.conectividade_temporal_service import ConectividadeTemporalService
 from app.services.filtros_service import FiltrosService
 from app.services.infraestrutura_service import InfraestruturaService
 from app.services.distorcao_idade_serie_service import DistorcaoIdadeSerieService
@@ -95,6 +97,20 @@ def get_conectividade_service(
     return ConectividadeService(repository)
 
 
+def get_conectividade_temporal_repository() -> ConectividadeTemporalRepository:
+    return ConectividadeTemporalRepository(
+        SessionLocal, semaphore=warehouse_query_semaphore
+    )
+
+
+def get_conectividade_temporal_service(
+    repository: ConectividadeTemporalRepository = Depends(
+        get_conectividade_temporal_repository
+    ),
+) -> ConectividadeTemporalService:
+    return ConectividadeTemporalService(repository)
+
+
 def get_infraestrutura_repository() -> InfraestruturaRepository:
     return InfraestruturaRepository(
         SessionLocal, semaphore=warehouse_query_semaphore
@@ -151,6 +167,8 @@ __all__ = [
     "get_acessibilidade_comparacao_service",
     "get_conectividade_repository",
     "get_conectividade_service",
+    "get_conectividade_temporal_repository",
+    "get_conectividade_temporal_service",
     "get_infraestrutura_repository",
     "get_infraestrutura_service",
     "get_filtros_service",
