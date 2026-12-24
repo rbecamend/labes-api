@@ -166,6 +166,7 @@ class IndicadorComparacaoConectividade(_ContratoConectividadeTemporal):
     escola_codigo_categoria: int | None = None
     descricao_categoria_escola: str | None = None
     escola_informacao_disponivel: bool | None = None
+    descricao_valor_escola: str | None = None
     quantidade_total: int | None = Field(None, ge=0)
     quantidade_escolas_com_quantidade: int | None = Field(None, ge=0)
     quantidade_escolas_com_valor_extremo: int | None = Field(None, ge=0)
