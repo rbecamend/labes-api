@@ -51,6 +51,7 @@ class EscolaConectividadeTemporal(_ContratoConectividadeTemporal):
 class IndicadorConectividadeMunicipio(_ContratoConectividadeTemporal):
     tipo: TipoMetricaConectividade
     unidade: str = Field(..., min_length=1)
+    regra_calculo: str = Field(..., min_length=1)
     quantidade_escolas_elegiveis: int = Field(..., ge=0)
     quantidade_escolas_validas: int = Field(..., ge=0)
     quantidade_escolas_sem_dados: int = Field(..., ge=0)
@@ -168,6 +169,7 @@ class MunicipioReferenciaConectividade(_ContratoConectividadeTemporal):
 class IndicadorComparacaoConectividade(_ContratoConectividadeTemporal):
     tipo: TipoMetricaConectividade
     unidade: str
+    regra_calculo: str = Field(..., min_length=1)
     quantidade_escolas_elegiveis: int = Field(..., ge=0)
     quantidade_escolas_validas: int = Field(..., ge=0)
     quantidade_escolas_sem_dados: int = Field(..., ge=0)
