@@ -4,6 +4,7 @@ from dataclasses import asdict
 from app.core.exceptions import NotFoundError, SourceDataInconsistentError
 from app.domain.acessibilidade_comparacao import (
     METRIC_KEYS,
+    normalizar_indicadores,
     agregar_composicao_municipal,
     calcular_comparacao_acessibilidade_ano,
 )
@@ -113,7 +114,7 @@ class AcessibilidadeComparacaoService:
                     "municipio_referencia": None,
                     "registro_historico_disponivel": True,
                     "municipio_historico_disponivel": False,
-                    "composicao_escola": registro.indicadores,
+                    "composicao_escola": normalizar_indicadores(registro.indicadores),
                     "composicao_municipal": None,
                 })
                 continue
