@@ -1,6 +1,10 @@
 import pytest
 
 from app.domain.conectividade_temporal import METRIC_KEYS
+from app.schemas.conectividade_temporal import (
+    ConectividadeComparacaoResponse,
+    ConectividadeMunicipioTemporalResponse,
+)
 from app.services.conectividade_temporal_service import ConectividadeTemporalService
 
 
@@ -60,10 +64,11 @@ async def test_serie_municipal_preserva_ano_sem_escolas_e_zero():
         co_municipio=1234567,
         ano_inicio=2022,
         ano_fim=2024,
-        indicadores=["in_internet"],
+        indicadores=["in_internet", "tp_rede_local", "qt_desktop_aluno"],
     )
+    resposta = ConectividadeMunicipioTemporalResponse.model_validate(resultado)
 
-    serie = resultado["data"]["serie"]
+    serie = resposta.data.serie
     assert [ponto["ano"] for ponto in serie] == [2022, 2023, 2024]
     assert serie[0]["indicadores"]["in_internet"]["percentual_presentes"] == 0.0
     assert serie[1]["situacao"] == "denominador_zero"
@@ -79,19 +84,20 @@ async def test_comparacao_escola_exclui_alvo_e_distingue_ano_sem_dados_e_sem_par
         co_entidade=10_000_001,
         ano_inicio=2022,
         ano_fim=2024,
-        indicadores=["in_internet"],
+        indicadores=["in_internet", "tp_rede_local", "qt_desktop_aluno"],
         rede_ensino=["Municipal"],
         pibid=True,
     )
+    resposta = ConectividadeComparacaoResponse.model_validate(resultado)
 
-    serie = resultado["data"]["serie"]
+    serie = resposta.data.serie
     assert serie[0]["quantidade_pares_elegiveis"] == 1
     assert serie[0]["comparacao_municipal"]["in_internet"]["percentual_presentes"] == 100.0
     assert serie[0]["comparacao_municipal"]["in_internet"]["diferenca_pontos_percentuais"] == -100.0
     assert serie[1]["situacao"] == "escola_sem_dados"
     assert serie[2]["situacao"] == "sem_pares_municipio"
     assert serie[2]["comparacao_municipal"]["in_internet"]["percentual_presentes"] is None
-    assert resultado["data"]["filtros"]["pibid"] is True
+    assert resposta.data.filtros.pibid is True
 
 
 @pytest.mark.asyncio
