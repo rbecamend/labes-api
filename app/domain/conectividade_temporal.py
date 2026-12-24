@@ -68,7 +68,9 @@ def normalizar_valor(metrica: str, valor: Any) -> int | None:
     tipo = METRIC_TYPES[metrica]
     if tipo == "presenca" and inteiro not in (0, 1):
         raise ValueError(f"{metrica} deve conter somente 0, 1 ou NULL.")
-    if tipo in ("categoria", "quantidade") and inteiro < 0:
+    if tipo == "categoria" and inteiro not in CATEGORY_LABELS:
+        raise ValueError(f"Código de categoria inválido para {metrica}: {inteiro}.")
+    if tipo == "quantidade" and inteiro < 0:
         raise ValueError(f"{metrica} não pode conter valor negativo.")
     return inteiro
 
