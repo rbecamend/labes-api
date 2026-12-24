@@ -215,7 +215,7 @@ class ConectividadeTemporalService:
                 raise SourceDataInconsistentError(
                     "O histórico da escola contém ano fora dos anos disponíveis."
                 )
-            self._validar_registro(registro, ano=ano)
+            self._validar_registro(registro, metricas=metricas, ano=ano)
             por_ano[ano] = registro
 
         registros_com_municipio = [
