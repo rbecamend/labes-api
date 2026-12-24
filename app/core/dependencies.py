@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import (
 from app.core.auth import get_current_user
 from app.core.config import settings
 from app.repositories.acessibilidade_repository import AcessibilidadeRepository
+from app.repositories.acessibilidade_comparacao_repository import AcessibilidadeComparacaoRepository
 from app.repositories.conectividade_repository import ConectividadeRepository
 from app.repositories.infraestrutura_repository import InfraestruturaRepository
 from app.repositories.distorcao_idade_serie_repository import DistorcaoIdadeSerieRepository
@@ -19,6 +20,7 @@ from app.repositories.gastos_comparacao_repository import GastosComparacaoReposi
 from app.repositories.gastos_escola_repository import GastosEscolaRepository
 from app.services.gastos_escola_service import GastosEscolaService
 from app.services.acessibilidade_service import AcessibilidadeService
+from app.services.acessibilidade_comparacao_service import AcessibilidadeComparacaoService
 from app.services.conectividade_service import ConectividadeService
 from app.services.filtros_service import FiltrosService
 from app.services.infraestrutura_service import InfraestruturaService
@@ -56,8 +58,6 @@ async def get_warehouse_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 def get_acessibilidade_repository() -> AcessibilidadeRepository:
-    # Injeta o sessionmaker (sessão-por-query) + o semáforo compartilhado, nunca
-    # uma sessão única — sessão única em código concorrente é o bug original.
     return AcessibilidadeRepository(
         SessionLocal, semaphore=warehouse_query_semaphore
     )
@@ -69,9 +69,21 @@ def get_acessibilidade_service(
     return AcessibilidadeService(repository)
 
 
+def get_acessibilidade_comparacao_repository() -> AcessibilidadeComparacaoRepository:
+    return AcessibilidadeComparacaoRepository(
+        SessionLocal, semaphore=warehouse_query_semaphore
+    )
+
+
+def get_acessibilidade_comparacao_service(
+    repository: AcessibilidadeComparacaoRepository = Depends(
+        get_acessibilidade_comparacao_repository
+    ),
+) -> AcessibilidadeComparacaoService:
+    return AcessibilidadeComparacaoService(repository)
+
+
 def get_conectividade_repository() -> ConectividadeRepository:
-    # Mesmo padrão de acessibilidade: sessionmaker (sessão-por-query) + o
-    # semáforo compartilhado de warehouse.
     return ConectividadeRepository(
         SessionLocal, semaphore=warehouse_query_semaphore
     )
@@ -84,8 +96,6 @@ def get_conectividade_service(
 
 
 def get_infraestrutura_repository() -> InfraestruturaRepository:
-    # Mesmo padrão de acessibilidade/conectividade: sessionmaker (sessão-por-query)
-    # + o semáforo compartilhado de warehouse.
     return InfraestruturaRepository(
         SessionLocal, semaphore=warehouse_query_semaphore
     )
@@ -100,8 +110,6 @@ def get_infraestrutura_service(
 def get_filtros_service(
     repository: AcessibilidadeRepository = Depends(get_acessibilidade_repository),
 ) -> FiltrosService:
-    # Reaproveita o mesmo repositório/pool/semáforo — filtros são dimensionais
-    # e compartilhados entre painéis.
     return FiltrosService(repository)
 
 
@@ -139,6 +147,8 @@ __all__ = [
     "get_warehouse_session",
     "get_acessibilidade_repository",
     "get_acessibilidade_service",
+    "get_acessibilidade_comparacao_repository",
+    "get_acessibilidade_comparacao_service",
     "get_conectividade_repository",
     "get_conectividade_service",
     "get_infraestrutura_repository",
