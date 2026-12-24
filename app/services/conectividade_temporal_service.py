@@ -76,13 +76,18 @@ class ConectividadeTemporalService:
             )
 
     @staticmethod
-    def _validar_registro(registro: dict, *, ano: int | None = None) -> None:
+    def _validar_registro(
+        registro: dict,
+        *,
+        metricas: list[str],
+        ano: int | None = None,
+    ) -> None:
         if ano is not None and int(registro["nu_ano_censo"]) != ano:
             raise SourceDataInconsistentError(
                 "A fonte retornou registro fora do ano solicitado."
             )
         try:
-            detalhar_escola(registro["indicadores"], list(METRIC_KEYS))
+            detalhar_escola(registro["indicadores"], metricas)
         except ValueError as exc:
             raise SourceDataInconsistentError(
                 f"A fonte retornou valor inválido em Conectividade: {exc}"
@@ -126,7 +131,7 @@ class ConectividadeTemporalService:
                 raise SourceDataInconsistentError(
                     "A fonte retornou ano fora do intervalo solicitado."
                 )
-            self._validar_registro(registro, ano=ano)
+            self._validar_registro(registro, metricas=metricas, ano=ano)
             por_ano[ano].append(registro)
 
         serie = []
@@ -265,7 +270,7 @@ class ConectividadeTemporalService:
             pares = pares_por_ano.get(ano, [])
             self._validar_unicidade(pares, contexto=f"dos pares municipais no ano {ano}")
             for par in pares:
-                self._validar_registro(par, ano=ano)
+                self._validar_registro(par, metricas=metricas, ano=ano)
                 if int(par["co_municipio"]) != int(registro["co_municipio"]):
                     raise SourceDataInconsistentError(
                         "A fonte retornou par fora do município histórico da escola."
