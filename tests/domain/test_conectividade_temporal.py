@@ -99,3 +99,32 @@ def test_codigo_nao_informado_de_rede_local_nao_entra_na_cobertura():
     assert resultado["categorias"][0]["descricao"] == "Sem rede local"
     assert informacao_disponivel({"tp_rede_local": 9}, ["tp_rede_local"]) is False
     assert informacao_disponivel({"tp_rede_local": 0}, ["tp_rede_local"]) is True
+
+
+
+def test_codigos_nove_em_presenca_sao_informacao_ausente():
+    from app.domain.conectividade_temporal import informacao_disponivel
+
+    resultado = agregar_metrica(
+        [0, 1, 9, None],
+        metrica="in_aces_internet_disp_pessoais",
+        quantidade_escolas_elegiveis=4,
+    )
+    comparacao = comparar_metrica(
+        "in_aces_internet_disp_pessoais",
+        9,
+        [0, 1, 9],
+    )
+
+    assert resultado["quantidade_escolas_validas"] == 2
+    assert resultado["quantidade_escolas_sem_dados"] == 2
+    assert resultado["percentual_presentes"] == 50.0
+    assert comparacao["valor_escola"] == 9
+    assert comparacao["escola_percentual"] is None
+    assert comparacao["diferenca_pontos_percentuais"] is None
+    assert comparacao["escola_informacao_disponivel"] is False
+    assert comparacao["descricao_valor_escola"] == "Não informado"
+    assert informacao_disponivel(
+        {"in_aces_internet_disp_pessoais": 9},
+        ["in_aces_internet_disp_pessoais"],
+    ) is False
