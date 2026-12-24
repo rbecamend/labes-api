@@ -68,19 +68,24 @@ async def test_consulta_grade_dad16_e_preenche_chaves_sem_registro(tmp_path, mon
     codigos = escrever_mapa(tmp_path)
     monkeypatch.setattr(repo, "DOCS", tmp_path)
     repo._ler_municipios_regioes.cache_clear()
-    sessao = Sessao([{
-        "co_municipio": codigos[0],
-        "exercicio": 2024,
-        "conta": "12",
-        "estagio": "liquidada",
-        "recorte_contabil": "exceto_intraorcamentarias",
-        "valor_centavos": 123456,
-        "estado_fonte": "declarado",
-        "url_dca": "https://fonte/dca",
-        "data_carga": datetime(2026, 12, 23, tzinfo=timezone.utc),
-        "disponivel": True,
-        "participacao_pct": None,
-    }])
+    linhas = []
+    for codigo in codigos:
+        for conta in repo.CONTAS_EDUCACAO:
+            declarado = codigo == codigos[0] and conta == "12"
+            linhas.append({
+                "co_municipio": codigo,
+                "exercicio": 2024,
+                "conta": conta,
+                "estagio": "liquidada",
+                "recorte_contabil": "exceto_intraorcamentarias",
+                "valor_centavos": 123456 if declarado else None,
+                "estado_fonte": "declarado" if declarado else "sem_linha",
+                "url_dca": "https://fonte/dca" if declarado else None,
+                "data_carga": datetime(2026, 12, 23, tzinfo=timezone.utc),
+                "disponivel": declarado,
+                "participacao_pct": None,
+            })
+    sessao = Sessao(linhas)
     repositorio = repo.GastosComparacaoRepository(
         fabricar_sessao(sessao), asyncio.Semaphore(1)
     )
@@ -95,7 +100,10 @@ async def test_consulta_grade_dad16_e_preenche_chaves_sem_registro(tmp_path, mon
     assert dados.registros[codigos[0], "12.361"].valor_brl is None
     sql = str(sessao.statement.compile(dialect=postgresql.dialect()))
     assert "silver.v_gasto_educacao_estagios" in sql
-    assert "exceto_intraorcamentarias" not in sql  # valor é bind, não interpolado na consulta
+    parametros = sessao.statement.compile(dialect=postgresql.dialect()).params
+    assert 2024 in parametros.values()
+    assert "liquidada" in parametros.values()
+    assert "exceto_intraorcamentarias" in parametros.values()
 
 
 @pytest.mark.asyncio
@@ -122,3 +130,28 @@ async def test_lote_dad16_divergente_bloqueia_comparacao(tmp_path, monkeypatch):
 
     with pytest.raises(SourceDataInconsistentError, match="Lote DAD16 divergente"):
         await repositorio.carregar(2024, "liquidada")
+
+@pytest.mark.asyncio
+async def test_grade_dad16_incompleta_e_rejeitada(tmp_path, monkeypatch):
+    codigos = escrever_mapa(tmp_path)
+    monkeypatch.setattr(repo, "DOCS", tmp_path)
+    repo._ler_municipios_regioes.cache_clear()
+    sessao = Sessao([{
+        "co_municipio": codigos[0],
+        "exercicio": 2024,
+        "conta": "12",
+        "estagio": "liquidada",
+        "recorte_contabil": "exceto_intraorcamentarias",
+        "valor_centavos": 123456,
+        "estado_fonte": "declarado",
+        "url_dca": "https://fonte/dca",
+        "data_carga": datetime(2026, 12, 23, tzinfo=timezone.utc),
+        "disponivel": True,
+        "participacao_pct": None,
+    }])
+    repositorio = repo.GastosComparacaoRepository(
+        fabricar_sessao(sessao), asyncio.Semaphore(1)
+    )
+    with pytest.raises(SourceDataInconsistentError, match="Grade DAD16 incompleta"):
+        await repositorio.carregar(2024, "liquidada")
+
