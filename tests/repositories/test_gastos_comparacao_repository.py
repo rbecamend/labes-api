@@ -97,7 +97,7 @@ async def test_consulta_grade_dad16_e_preserva_estados_por_estagio(tmp_path, mon
     assert dados.registros[codigos[0], "12"].valor_brl == Decimal("1234.56")
     assert dados.registros[codigos[0], "12"].estado_fonte == "declarado"
     assert dados.registros[codigos[0], "12"].data_carga.isoformat() == "2026-12-23"
-    assert dados.registros[codigos[0], "12.361"].estado_fonte == "sem_registro"
+    assert dados.registros[codigos[0], "12.361"].estado_fonte == "sem_linha"
     assert dados.registros[codigos[0], "12.361"].valor_brl is None
     sql = str(sessao.statement.compile(dialect=postgresql.dialect()))
     assert "silver.v_gasto_educacao_estagios" in sql
@@ -131,6 +131,7 @@ async def test_lote_dad16_divergente_bloqueia_comparacao(tmp_path, monkeypatch):
 
     with pytest.raises(SourceDataInconsistentError, match="Lote DAD16 divergente"):
         await repositorio.carregar(2024, "liquidada")
+
 
 @pytest.mark.asyncio
 async def test_grade_dad16_incompleta_e_rejeitada(tmp_path, monkeypatch):
