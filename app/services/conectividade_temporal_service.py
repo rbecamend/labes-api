@@ -4,6 +4,7 @@ from app.core.exceptions import NotFoundError, SourceDataInconsistentError
 from app.domain.conectividade_temporal import (
     METRIC_KEYS,
     METRIC_TYPES,
+    METRIC_FORMULAS,
     agregar_registros_municipais,
     comparar_metrica,
     detalhar_escola,
@@ -356,6 +357,7 @@ class ConectividadeTemporalService:
                         else "codigo_categoria" if METRIC_TYPES[key] == "categoria"
                         else "equipamentos"
                     ),
+                    "regra_calculo": METRIC_FORMULAS[key],
                     "valor": None,
                     "informacao_disponivel": False,
                     "descricao_valor": None,
