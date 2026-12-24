@@ -203,9 +203,14 @@ def comparar_metrica(
         metrica=metrica,
         quantidade_escolas_elegiveis=len(valores_referencia),
     )
+    valor_normalizado = normalizar_valor(metrica, valor_escola)
     resultado: dict[str, Any] = {
         **agregado,
-        "valor_escola": normalizar_valor(metrica, valor_escola),
+        "valor_escola": valor_normalizado,
+        "descricao_valor_escola": (
+            MISSING_CODE_LABELS.get(metrica, {}).get(valor_normalizado)
+            if valor_normalizado is not None else None
+        ),
     }
     if METRIC_TYPES[metrica] == "presenca":
         escola_valida = valor_informado(metrica, normalizar_valor(metrica, valor_escola))
