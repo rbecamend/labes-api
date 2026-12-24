@@ -96,32 +96,30 @@ class GastosComparacaoService:
         participacao, estado_participacao = self._participacao(registro, total, conta)
 
         pares_regionais = list(municipio.pares_possiveis)
-        referencia_regional = self._referencia(
+        referencia_regional, media_regional_valor, media_regional_percentual = self._referencia(
             dados, pares_regionais, conta, regional=True
         )
-        referencia_sie = self._referencia(
+        referencia_sie, media_sie_valor, media_sie_percentual = self._referencia(
             dados, universo_sie, conta, regional=False
         )
 
+        # As diferenças usam as médias sem arredondamento; as duas casas são
+        # aplicadas somente ao serializar os valores apresentados.
         diferenca_regional_valor = self._diferenca(
-            registro.valor_brl, referencia_regional.media_valor_brl
+            registro.valor_brl, media_regional_valor
         )
         diferenca_sie_valor = self._diferenca(
-            registro.valor_brl, referencia_sie.media_valor_brl
+            registro.valor_brl, media_sie_valor
         )
 
         percentual_aplicavel = conta != "12"
         diferenca_regional_percentual = (
-            self._diferenca(
-                participacao, referencia_regional.media_participacao_percentual
-            )
+            self._diferenca(participacao, media_regional_percentual)
             if percentual_aplicavel
             else None
         )
         diferenca_sie_percentual = (
-            self._diferenca(
-                participacao, referencia_sie.media_participacao_percentual
-            )
+            self._diferenca(participacao, media_sie_percentual)
             if percentual_aplicavel
             else None
         )
@@ -185,7 +183,7 @@ class GastosComparacaoService:
         conta: str,
         *,
         regional: bool,
-    ) -> ReferenciaComparacaoGastos:
+    ) -> tuple[ReferenciaComparacaoGastos, Decimal | None, Decimal | None]:
         codigos = sorted(codigos)
         denominador = len(codigos)
 
@@ -224,7 +222,7 @@ class GastosComparacaoService:
                 quantidade_percentual, denominador, regional=regional
             )
 
-        return ReferenciaComparacaoGastos(
+        referencia = ReferenciaComparacaoGastos(
             media_valor_brl=apresentar_decimal(media_valor),
             municipios_validos_valor=len(valores_validos),
             denominador_municipios=denominador,
@@ -239,6 +237,7 @@ class GastosComparacaoService:
             municipios_considerados_participacao=municipios_percentuais,
             disponibilidade_participacao=status_percentual,
         )
+        return referencia, media_valor, media_percentual
 
     @staticmethod
     def _diferenca(
