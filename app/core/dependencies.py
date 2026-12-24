@@ -10,6 +10,8 @@ from sqlalchemy.ext.asyncio import (
 
 from app.core.auth import get_current_user
 from app.core.config import settings
+from app.repositories.medidas_educacao_repository import MedidasEducacaoRepository
+from app.services.medidas_educacao_service import MedidasEducacaoService
 from app.repositories.acessibilidade_repository import AcessibilidadeRepository
 from app.repositories.conectividade_repository import ConectividadeRepository
 from app.repositories.infraestrutura_repository import InfraestruturaRepository
@@ -42,6 +44,16 @@ SessionLocal = async_sessionmaker(
 warehouse_query_semaphore = asyncio.Semaphore(
     settings.warehouse_max_concurrent_queries
 )
+
+
+def get_medidas_educacao_repository() -> MedidasEducacaoRepository:
+    return MedidasEducacaoRepository(SessionLocal, warehouse_query_semaphore)
+
+
+def get_medidas_educacao_service(
+    repository: MedidasEducacaoRepository = Depends(get_medidas_educacao_repository),
+) -> MedidasEducacaoService:
+    return MedidasEducacaoService(repository)
 
 
 async def get_warehouse_session() -> AsyncGenerator[AsyncSession, None]:

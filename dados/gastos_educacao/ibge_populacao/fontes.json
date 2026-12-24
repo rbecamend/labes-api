@@ -1,0 +1,17 @@
+{
+  "descricao": "DAD17 | Prévia para validação local. A lista dos 22 municípios vem da conferência independente da DAD16. O ano 2023 está sem referência anual nas tabelas consultadas. Manter a lacuna até validar eventual fonte oficial compatível. Arquivo derivado em UTF-8, delimitador vírgula.",
+  "fontes": {
+    "4714.json": {
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/2022/variaveis/93?localidades=N6%5BN3%5B15%5D%5D",
+      "sha256": "8be675531814ce6fab653dcd5ffd8ef6270b9f0c96466657138066999f7d0ffd"
+    },
+    "6579.json": {
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2024%7C2025/variaveis/9324?localidades=N6%5BN3%5B15%5D%5D",
+      "sha256": "da1fabe4a7bfb560b16f351bb9b22fec2feb8641b7b18804837de084bfd2f8f9"
+    },
+    "periodos_6579.json": {
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos",
+      "sha256": "a64fcf07c29f10eb88b3abe3ed4b67addf6900ad0525988b8f8b84fe4664c2e2"
+    }
+  }
+}

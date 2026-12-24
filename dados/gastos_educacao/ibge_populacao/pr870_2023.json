@@ -1,0 +1,16 @@
+{
+  "fonte": "Portaria IBGE PR-870/2023",
+  "url": "https://sintse.tse.jus.br/documentos/2023/Ago/31/para-conhecimento-geral/ibge-portaria-no-870-de-30-de-agosto-de-2023-divulga-relacao-da-populacao-residente-com-data-de-refe",
+  "publicacao": "2023-08-31",
+  "paginas": [
+    61,
+    74,
+    75
+  ],
+  "referencia": "2022-07-31",
+  "malha": "2023-04-30",
+  "unidade": "pessoas",
+  "arquivo": "pr870_2023.csv",
+  "sha256": "91e1bd4ce69950a2e8d632a971c525145d9457ed2fcaf10d47350f7f67797874",
+  "descricao": "Recorte derivado do DOU, seção 1, Pará. A ordem da publicação não é o código IBGE. Códigos conferidos por município e UF no nível N6. SHA-256 do recorte local."
+}

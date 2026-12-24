@@ -1,0 +1,347 @@
+{
+  "padrao": {
+    "primeira": {
+      "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "ambiente": "silver",
+      "chaves_populacao": 88,
+      "populacoes_validas": 66,
+      "posicoes": 1848,
+      "calculaveis": 886,
+      "por_ano": {
+        "2022": 302,
+        "2023": 0,
+        "2024": 308,
+        "2025": 276
+      },
+      "sha256_populacao": "c018a7f85456fcba3db0a0db381af57383706cd4a4c4d8ea3c4d68f3446ee315",
+      "sha256_visao": "6c8a0bcfd7bd51aaa8da451318c98a327cc1cfb5a6efce02982e11fd6a807754"
+    },
+    "segunda": {
+      "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "ambiente": "silver",
+      "chaves_populacao": 88,
+      "populacoes_validas": 66,
+      "posicoes": 1848,
+      "calculaveis": 886,
+      "por_ano": {
+        "2022": 302,
+        "2023": 0,
+        "2024": 308,
+        "2025": 276
+      },
+      "sha256_populacao": "c018a7f85456fcba3db0a0db381af57383706cd4a4c4d8ea3c4d68f3446ee315",
+      "sha256_visao": "6c8a0bcfd7bd51aaa8da451318c98a327cc1cfb5a6efce02982e11fd6a807754"
+    }
+  },
+  "simulacao_ibge_tcu": {
+    "primeira": {
+      "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "ambiente": "temporario",
+      "chaves_populacao": 88,
+      "populacoes_validas": 88,
+      "posicoes": 1848,
+      "calculaveis": 1189,
+      "por_ano": {
+        "2022": 302,
+        "2023": 303,
+        "2024": 308,
+        "2025": 276
+      },
+      "sha256_populacao": "268cab9f61e622fb312e89e74412a949994a310e2f021702b42604ed57e9487b",
+      "sha256_visao": "fd233eefc592efa8db97591133c8ba5cee72faa7499be8c4ae7fdd030175f864"
+    },
+    "segunda": {
+      "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "ambiente": "temporario",
+      "chaves_populacao": 88,
+      "populacoes_validas": 88,
+      "posicoes": 1848,
+      "calculaveis": 1189,
+      "por_ano": {
+        "2022": 302,
+        "2023": 303,
+        "2024": 308,
+        "2025": 276
+      },
+      "sha256_populacao": "268cab9f61e622fb312e89e74412a949994a310e2f021702b42604ed57e9487b",
+      "sha256_visao": "fd233eefc592efa8db97591133c8ba5cee72faa7499be8c4ae7fdd030175f864"
+    }
+  },
+  "por_ano": [
+    {
+      "exercicio": 2022,
+      "posicoes": 462,
+      "declaradas": 302,
+      "referencias": 22,
+      "calculaveis": 302
+    },
+    {
+      "exercicio": 2023,
+      "posicoes": 462,
+      "declaradas": 303,
+      "referencias": 0,
+      "calculaveis": 0
+    },
+    {
+      "exercicio": 2024,
+      "posicoes": 462,
+      "declaradas": 308,
+      "referencias": 22,
+      "calculaveis": 308
+    },
+    {
+      "exercicio": 2025,
+      "posicoes": 462,
+      "declaradas": 276,
+      "referencias": 22,
+      "calculaveis": 276
+    }
+  ],
+  "duplicidades": [],
+  "amostras": [
+    {
+      "co_municipio": 1501402,
+      "exercicio": 2023,
+      "valor_brl": "748602740.26000000",
+      "populacao": null,
+      "ano_referencia": null,
+      "data_malha": null,
+      "tipo_referencia": "sem_referencia",
+      "estado_calculo": "sem_referencia_anual_validada",
+      "apresentado": null
+    },
+    {
+      "co_municipio": 1504604,
+      "exercicio": 2023,
+      "valor_brl": "80367001.920000000000",
+      "populacao": null,
+      "ano_referencia": null,
+      "data_malha": null,
+      "tipo_referencia": "sem_referencia",
+      "estado_calculo": "sem_referencia_anual_validada",
+      "apresentado": null
+    },
+    {
+      "co_municipio": 1501402,
+      "exercicio": 2024,
+      "valor_brl": "862847902.51000000",
+      "populacao": 1398531,
+      "ano_referencia": 2024,
+      "data_malha": null,
+      "tipo_referencia": "estimativa",
+      "estado_calculo": "disponivel",
+      "apresentado": "616.97"
+    },
+    {
+      "co_municipio": 1504604,
+      "exercicio": 2024,
+      "valor_brl": "81320923.060000000000",
+      "populacao": 28821,
+      "ano_referencia": 2024,
+      "data_malha": null,
+      "tipo_referencia": "estimativa",
+      "estado_calculo": "disponivel",
+      "apresentado": "2821.59"
+    }
+  ],
+  "integridade_dad16": [
+    {
+      "estrutura": "complemento",
+      "registros": 1496,
+      "chaves": 1496,
+      "sha256": "ceda83028b5f39f776f22383f259c8f27601f1c609fc135cca9c25fbcad3805d"
+    },
+    {
+      "estrutura": "original",
+      "registros": 352,
+      "chaves": 352,
+      "sha256": "de93dd2f3df2b50e57328bd9a6704d25e2ad2835ad536b566f9d1d20933f3053"
+    },
+    {
+      "estrutura": "visao",
+      "registros": 1848,
+      "chaves": 1848,
+      "sha256": "c888ce4c3a84ebdc7bd9dde6cd0bafe73c2c30396a9140229f1a3efb3bf70fdd"
+    }
+  ],
+  "data": "2026-12-24",
+  "sha256_matriz": "e5b13c632dbd2b85195483cd9eca5caaa3601633fe76777e653d3b20cc281495",
+  "amostras_alternativa": [
+    {
+      "ibge": "1501402",
+      "municipio": "Belém",
+      "exercicio": "2023",
+      "conta": "12",
+      "nome_conta": "Educação",
+      "estagio": "liquidada",
+      "recorte_contabil": "exceto_intraorcamentarias",
+      "estado": "declarado",
+      "valor_brl": "748602740.26",
+      "populacao": 1303403,
+      "estado_populacao": "disponivel",
+      "tabela_sidra": "",
+      "variavel": "",
+      "tipo_referencia": "ibge_tcu",
+      "unidade_populacao": "pessoas",
+      "gasto_brl_por_habitante": "574.34",
+      "estado_calculo": "disponivel"
+    },
+    {
+      "ibge": "1504604",
+      "municipio": "Mocajuba",
+      "exercicio": "2023",
+      "conta": "12",
+      "nome_conta": "Educação",
+      "estagio": "liquidada",
+      "recorte_contabil": "exceto_intraorcamentarias",
+      "estado": "declarado",
+      "valor_brl": "80367001.92",
+      "populacao": 27198,
+      "estado_populacao": "disponivel",
+      "tabela_sidra": "",
+      "variavel": "",
+      "tipo_referencia": "ibge_tcu",
+      "unidade_populacao": "pessoas",
+      "gasto_brl_por_habitante": "2954.89",
+      "estado_calculo": "disponivel"
+    }
+  ],
+  "resposta_anual": {
+    "co_municipio": 1504604,
+    "filtros": {
+      "conta": "12",
+      "estagio": "liquidada",
+      "medida": "por_habitante",
+      "co_municipio_comparado": null,
+      "ano": 2024,
+      "ano_inicio": null,
+      "ano_fim": null
+    },
+    "recorte_contabil": "exceto_intraorcamentarias",
+    "dados": [
+      {
+        "co_municipio": 1504604,
+        "ano": 2024,
+        "valor": "2821.59",
+        "unidade": "R$/habitante",
+        "disponivel": true,
+        "motivo_indisponibilidade": null,
+        "estado_fonte": "declarado",
+        "url_dca": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo+I-E&id_ente=1504604",
+        "populacao": {
+          "habitantes": 28821,
+          "unidade": "pessoas",
+          "ano_referencia": 2024,
+          "data_referencia": null,
+          "data_malha": null,
+          "tipo": "estimativa",
+          "fonte": "SIDRA 6579 / 9324",
+          "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2024%7C2025/variaveis/9324?localidades=N6%5BN3%5B15%5D%5D",
+          "sha256": "da1fabe4a7bfb560b16f351bb9b22fec2feb8641b7b18804837de084bfd2f8f9",
+          "estado": "disponivel"
+        }
+      }
+    ]
+  },
+  "conferencia_documental_2023": {
+    "origem": "DAD17-IBGE-2023/fontes_2023.json",
+    "sha256_manifesto": "e9232baee44ad66a7481e576f1bafc28473bbd54c504a9c94d0434bdadb864fc",
+    "arquivos_conferidos": {
+      "dou-61.pdf": {
+        "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=515&pagina=61&data=31/08/2023&captchafield=firstAccess",
+        "sha256": "9776dbbbcdf195198d80f4ef4e5056f9c862c6415daa69e02b7cf63ca27ecaff"
+      },
+      "dou-74.pdf": {
+        "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=515&pagina=74&data=31/08/2023&captchafield=firstAccess",
+        "sha256": "bb120f1cb8aff89ae886aa1637c231cc46f5d6e27d9eb0f1dddc6a887accc65d"
+      },
+      "dou-75.pdf": {
+        "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=515&pagina=75&data=31/08/2023&captchafield=firstAccess",
+        "sha256": "70ed393fb8e3571e41edde3bdf51aece14c4449b5bd81edd9c4b5f2d49d10756"
+      },
+      "pib23.xlsx": {
+        "url": "https://ftp.ibge.gov.br/Pib_Municipios/2022_2023/xlsx/tabelas_completas_2023.xlsx",
+        "sha256": "3a0c51d647caca424c4356bd471f97c054827abd14c8fc31b551c1e152071fb8"
+      },
+      "sidra_6579_2023.json": {
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2023/variaveis/9324?localidades=N6%5BN3%5B15%5D%5D",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "4714.json": {
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/2022/variaveis/93?localidades=N6%5BN3%5B15%5D%5D",
+        "sha256": "8be675531814ce6fab653dcd5ffd8ef6270b9f0c96466657138066999f7d0ffd"
+      },
+      "periodos_6579.json": {
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos",
+        "sha256": "a64fcf07c29f10eb88b3abe3ed4b67addf6900ad0525988b8f8b84fe4664c2e2"
+      },
+      "referencia_tcu_2023_sie.csv": {
+        "origem": "Arquivo derivado para conferência do SIE",
+        "sha256": "5164e9d4838bc0f5d131a30c39e51dc9b2767219a2fa884b27da853642b2594b"
+      },
+      "simulacao_2023_opcional.csv": {
+        "origem": "Arquivo derivado para conferência do SIE",
+        "sha256": "84adc37b30bca770ab082f8b38c848b5c36923dfad656d4a272536bb664e2860"
+      }
+    },
+    "hashes_validos": 9,
+    "recorte_tse": {
+      "fonte": "Portaria IBGE PR-870/2023",
+      "url": "https://sintse.tse.jus.br/documentos/2023/Ago/31/para-conhecimento-geral/ibge-portaria-no-870-de-30-de-agosto-de-2023-divulga-relacao-da-populacao-residente-com-data-de-refe",
+      "publicacao": "2023-08-31",
+      "paginas": [
+        61,
+        74,
+        75
+      ],
+      "referencia": "2022-07-31",
+      "malha": "2023-04-30",
+      "unidade": "pessoas",
+      "arquivo": "pr870_2023.csv",
+      "sha256": "91e1bd4ce69950a2e8d632a971c525145d9457ed2fcaf10d47350f7f67797874",
+      "descricao": "Recorte derivado do DOU, seção 1, Pará. A ordem da publicação não é o código IBGE. Códigos conferidos por município e UF no nível N6. SHA-256 do recorte local."
+    },
+    "municipios_conferidos": [
+      "1500107",
+      "1500206",
+      "1500602",
+      "1500800",
+      "1501204",
+      "1501402",
+      "1501709",
+      "1501808",
+      "1502103",
+      "1502400",
+      "1502905",
+      "1503101",
+      "1503309",
+      "1503804",
+      "1504000",
+      "1504604",
+      "1505205",
+      "1505908",
+      "1506203",
+      "1507102",
+      "1508001",
+      "1508100"
+    ],
+    "divergencias": 0,
+    "campos": [
+      "ibge",
+      "municipio",
+      "uf",
+      "populacao",
+      "unidade",
+      "data_referencia_populacao",
+      "data_malha",
+      "data_publicacao",
+      "exercicio_financeiro_proposto",
+      "pagina_dou",
+      "ordem_pa",
+      "portaria_ibge",
+      "tipo_referencia"
+    ],
+    "validacao": "DOU, seção 1, artigo 1º na página 61 e 22 linhas nas páginas 74 e 75. PIB municipal, tabela 4 nota 2 e tabela 5 nota 3. Consulta SIDRA 6579 de 2023 sem registros.",
+    "simulacao_externa": "Apenas integridade do arquivo. Não foi carregada."
+  }
+}

@@ -1,0 +1,3 @@
+# Preservar os bytes das respostas e da matriz fornecida.
+*.json -text
+*.csv -text whitespace=cr-at-eol
