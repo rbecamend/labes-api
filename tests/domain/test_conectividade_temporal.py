@@ -32,8 +32,18 @@ def test_tipo_rede_local_e_agregado_como_categoria():
 
     assert resultado["tipo"] == "categoria"
     assert resultado["categorias"] == [
-        {"codigo": 1, "quantidade_escolas": 1, "percentual_validos": 33.33},
-        {"codigo": 2, "quantidade_escolas": 2, "percentual_validos": 66.67},
+        {
+            "codigo": 1,
+            "descricao": "Rede local a cabo",
+            "quantidade_escolas": 1,
+            "percentual_validos": 33.33,
+        },
+        {
+            "codigo": 2,
+            "descricao": "Rede local wireless",
+            "quantidade_escolas": 2,
+            "percentual_validos": 66.67,
+        },
     ]
     assert "percentual_presentes" not in resultado
 
