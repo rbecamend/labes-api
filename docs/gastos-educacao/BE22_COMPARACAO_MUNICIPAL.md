@@ -86,86 +86,41 @@ A participação usa os estados `disponivel`, `nao_aplicavel`, `total_ausente` e
 
 As referências retornam, por medida, a média, quantidade de municípios válidos, denominador, cobertura e os códigos IBGE efetivamente incluídos. A função 12 retorna participação e cobertura percentual como `null`, pois a medida não é aplicável.
 
-## Resposta resumida
+## Fragmento de resposta
+
+A resposta completa contém dois objetos em `data.municipios`, um para cada código recebido. Cada objeto contém as sete contas. Exemplo do item de Mocajuba para a conta 12.361, com os valores regionais conciliados:
 
 ```json
 {
-  "descricao": "comparacao_municipal_gastos_educacao",
-  "data": {
-    "exercicio": 2024,
-    "estagio": "liquidada",
-    "recorte_contabil": "exceto_intraorcamentarias",
-    "fonte": {
-      "nome": "DCA/Siconfi",
-      "anexo": "DCA-Anexo I-E",
-      "estagio": "liquidada",
-      "coluna": "Despesas Liquidadas",
-      "recorte_contabil": "exceto_intraorcamentarias",
-      "unidade": "BRL"
-    },
-    "universo_sie": "22 municípios do recorte auditado",
-    "municipios": [
-      {
-        "municipio": {
-          "co_municipio": 1504604,
-          "no_municipio": "Mocajuba",
-          "co_regiao_imediata": "150002",
-          "no_regiao_imediata": "Cametá"
-        },
-        "contas": [
-          {
-            "conta": "12.361",
-            "classificacao": "Ensino Fundamental",
-            "valor_municipal_brl": "68799916.83",
-            "estado_fonte": "declarado",
-            "participacao_municipal_percentual": "84.60",
-            "estado_participacao": "disponivel",
-            "data_carga": "2026-12-23",
-            "url_dca": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo+I-E&id_ente=1504604",
-            "referencia_regional": {
-              "media_valor_brl": "145951631.99",
-              "municipios_validos_valor": 3,
-              "denominador_municipios": 3,
-              "cobertura_valor_percentual": "100.00",
-              "municipios_considerados_valor": [1502103, 1504000, 1505205],
-              "disponibilidade_valor": "completa",
-              "media_participacao_percentual": "75.99",
-              "municipios_validos_participacao": 3,
-              "cobertura_participacao_percentual": "100.00",
-              "municipios_considerados_participacao": [1502103, 1504000, 1505205],
-              "disponibilidade_participacao": "completa"
-            },
-            "diferenca_regional_valor_brl": "-77151715.16",
-            "diferenca_regional_pontos_percentuais": "8.61",
-            "comparavel_regional_valor": true,
-            "comparavel_regional_percentual": true,
-            "referencia_sie": {
-              "media_valor_brl": null,
-              "municipios_validos_valor": 0,
-              "denominador_municipios": 22,
-              "cobertura_valor_percentual": "0.00",
-              "municipios_considerados_valor": [],
-              "disponibilidade_valor": "sem_dados_validos",
-              "media_participacao_percentual": null,
-              "municipios_validos_participacao": 0,
-              "cobertura_participacao_percentual": "0.00",
-              "municipios_considerados_participacao": [],
-              "disponibilidade_participacao": "sem_dados_validos"
-            },
-            "diferenca_sie_valor_brl": null,
-            "diferenca_sie_pontos_percentuais": null,
-            "comparavel_sie_valor": false,
-            "comparavel_sie_percentual": false
-          }
-        ]
-      }
-    ]
-  }
+  "conta": "12.361",
+  "classificacao": "Ensino Fundamental",
+  "valor_municipal_brl": "68799916.83",
+  "estado_fonte": "declarado",
+  "participacao_municipal_percentual": "84.60",
+  "estado_participacao": "disponivel",
+  "data_carga": null,
+  "url_dca": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo+I-E&id_ente=1504604",
+  "referencia_regional": {
+    "media_valor_brl": "145951631.99",
+    "municipios_validos_valor": 3,
+    "denominador_municipios": 3,
+    "cobertura_valor_percentual": "100.00",
+    "municipios_considerados_valor": [1502103, 1504000, 1505205],
+    "disponibilidade_valor": "completa",
+    "media_participacao_percentual": "75.99",
+    "municipios_validos_participacao": 3,
+    "cobertura_participacao_percentual": "100.00",
+    "municipios_considerados_participacao": [1502103, 1504000, 1505205],
+    "disponibilidade_participacao": "completa"
+  },
+  "diferenca_regional_valor_brl": "-77151715.16",
+  "diferenca_regional_pontos_percentuais": "8.61",
+  "comparavel_regional_valor": true,
+  "comparavel_regional_percentual": true
 }
 ```
 
-O exemplo acima mostra o formato e os valores regionais auditados. Os campos da média SIE são ilustrativos e devem ser preenchidos pela consulta DAD16 do ambiente.
-
+O item completo também contém `referencia_sie`, com a mesma estrutura de médias, quantidades válidas, denominador, cobertura e códigos utilizados. Nessa referência o denominador é 22 e os municípios selecionados permanecem incluídos quando possuem informação válida. O trecho acima é um fragmento de uma conta, não a resposta HTTP completa.
 ## Erros
 
 - `404 not_found`: município fora do universo de 22 municípios auditados do SIE.
@@ -173,6 +128,10 @@ O exemplo acima mostra o formato e os valores regionais auditados. Os campos da 
 - `503 warehouse_unavailable`: visão DAD16 indisponível ou mapa territorial ausente.
 - `503 source_data_inconsistent`: chave duplicada, valor/estado incompatível, mapa DAD15 inconsistente ou lote DAD16 divergente.
 
+
+## Dependência de publicação
+
+A rota depende da visão `silver.v_gasto_educacao_estagios`, criada a partir dos objetos DAD16. O deploy da API não executa a carga nem a migração DAD16. Antes de disponibilizar o endpoint no ambiente integrado, confirmar que a visão e o complemento DAD16 foram publicados no PostgreSQL e que o papel de leitura da API possui permissão SELECT. Sem a visão, a rota retorna 503 e não substitui a ausência da infraestrutura por zero.
 ## Validação automatizada incluída
 
 - Referência de Mocajuba/2024, conta 12.361, conciliada com a memória de cálculo DAD15.
