@@ -81,3 +81,21 @@ def test_valores_invalidos_nao_sao_convertidos_em_percentual():
         normalizar_valor("in_internet", 2)
     with pytest.raises(ValueError):
         normalizar_valor("qt_tablet_aluno", -1)
+
+
+
+def test_codigo_nao_informado_de_rede_local_nao_entra_na_cobertura():
+    from app.domain.conectividade_temporal import informacao_disponivel
+
+    resultado = agregar_metrica(
+        [0, 1, 2, 3, 9, None],
+        metrica="tp_rede_local",
+        quantidade_escolas_elegiveis=6,
+    )
+
+    assert resultado["quantidade_escolas_validas"] == 4
+    assert resultado["quantidade_escolas_sem_dados"] == 2
+    assert [item["codigo"] for item in resultado["categorias"]] == [0, 1, 2, 3]
+    assert resultado["categorias"][0]["descricao"] == "Sem rede local"
+    assert informacao_disponivel({"tp_rede_local": 9}, ["tp_rede_local"]) is False
+    assert informacao_disponivel({"tp_rede_local": 0}, ["tp_rede_local"]) is True
