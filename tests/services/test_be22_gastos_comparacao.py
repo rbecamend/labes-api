@@ -72,17 +72,6 @@ def dados_base():
     return DadosComparacao(municipios=municipios, registros=registros)
 
 
-def definir(registros, codigo, conta, valor, estado="declarado", percentual=None):
-    registros[codigo, conta] = RegistroFinanceiro(
-        codigo_municipio if False else codigo,
-        conta,
-        valor,
-        estado,
-        percentual,
-        date(2026, 12, 23) if estado == "declarado" else None,
-        None,
-    )
-
 
 @pytest.fixture
 def base():
