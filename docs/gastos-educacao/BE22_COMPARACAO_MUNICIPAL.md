@@ -66,7 +66,7 @@ Para Mocajuba (1504604), a matriz DAD16 de 2024 registra as sete contas nos trê
 | 12.366 | Educação de Jovens e Adultos | 435.108,50 | 435.108,50 | 435.108,50 |
 | 12.367 | Educação Especial | sem linha | sem linha | sem linha |
 
-As participações publicadas para as seis subfunções disponíveis são 84,60%, 1,61%, 0,10%, 6,26% e 0,54% para as contas declaradas nos estágios empenhada e liquidada; no estágio pago, a participação do Ensino Fundamental é 84,64%, enquanto as demais participações permanecem 1,61%, 0,10%, 6,26% e 0,54%. A conta 12.367 permanece `sem_linha` nos três estágios; ela não é convertida em zero.
+As participações publicadas para as cinco subfunções declaradas são 84,60%, 1,61%, 0,10%, 6,26% e 0,54% nos estágios empenhada e liquidada; no estágio pago, a participação do Ensino Fundamental é 84,64%, enquanto as demais participações permanecem 1,61%, 0,10%, 6,26% e 0,54%. A conta 12.367 permanece `sem_linha` nos três estágios; ela não é convertida em zero.
 
 Para a comparação regional da conta 12.361 em despesas liquidadas:
 
