@@ -357,6 +357,9 @@ class ConectividadeTemporalService:
                         else "equipamentos"
                     ),
                     "valor": None,
+                    "informacao_disponivel": False,
+                    "descricao_valor": None,
+                    **({"descricao_categoria": None} if METRIC_TYPES[key] == "categoria" else {}),
                     **({"valor_extremo": False} if METRIC_TYPES[key] == "quantidade" else {}),
                 }
                 for key in metricas
