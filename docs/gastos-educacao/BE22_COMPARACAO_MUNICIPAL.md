@@ -54,7 +54,21 @@ Para ambas as referências:
 
 ## Exemplo de referência — Mocajuba, 2024, liquidadas
 
-Para Mocajuba (1504604), conta 12.361:
+Para Mocajuba (1504604), a matriz DAD16 de 2024 registra as sete contas nos três estágios:
+
+| Conta | Classificação | Empenhada (R$) | Liquidada (R$) | Paga (R$) |
+|---|---|---:|---:|---:|
+| 12 | Educação | 81.320.923,06 | 81.320.923,06 | 81.288.311,72 |
+| 12.361 | Ensino Fundamental | 68.799.916,83 | 68.799.916,83 | 68.799.916,83 |
+| 12.362 | Ensino Médio | 1.311.732,56 | 1.311.732,56 | 1.311.732,56 |
+| 12.364 | Ensino Superior | 82.715,35 | 82.715,35 | 82.715,35 |
+| 12.365 | Educação Infantil | 5.088.757,69 | 5.088.757,69 | 5.088.757,69 |
+| 12.366 | Educação de Jovens e Adultos | 435.108,50 | 435.108,50 | 435.108,50 |
+| 12.367 | Educação Especial | sem linha | sem linha | sem linha |
+
+As participações publicadas para as seis subfunções disponíveis são 84,60%, 1,61%, 0,10%, 6,26% e 0,54% para as contas declaradas nos estágios empenhada e liquidada; no estágio pago, a participação do Ensino Fundamental é 84,64%, enquanto as demais participações permanecem 1,61%, 0,10%, 6,26% e 0,54%. A conta 12.367 permanece `sem_linha` nos três estágios; ela não é convertida em zero.
+
+Para a comparação regional da conta 12.361 em despesas liquidadas:
 
 | Medida | Valor |
 |---|---:|
