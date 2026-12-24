@@ -164,6 +164,8 @@ class IndicadorComparacaoConectividade(_ContratoConectividadeTemporal):
     diferenca_pontos_percentuais: float | None = Field(None, ge=-100, le=100)
     categorias: list[dict[str, Any]] | None = None
     escola_codigo_categoria: int | None = None
+    descricao_categoria_escola: str | None = None
+    escola_informacao_disponivel: bool | None = None
     quantidade_total: int | None = Field(None, ge=0)
     quantidade_escolas_com_quantidade: int | None = Field(None, ge=0)
     quantidade_escolas_com_valor_extremo: int | None = Field(None, ge=0)
