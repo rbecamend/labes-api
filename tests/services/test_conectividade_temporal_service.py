@@ -71,7 +71,9 @@ async def test_serie_municipal_preserva_ano_sem_escolas_e_zero():
     serie = resposta.data.serie
     assert [ponto["ano"] for ponto in serie] == [2022, 2023, 2024]
     assert serie[0]["indicadores"]["in_internet"]["percentual_presentes"] == 0.0
+    assert serie[0]["cobertura_informacao_percentual"] == 100.0
     assert serie[1]["situacao"] == "denominador_zero"
+    assert serie[1]["cobertura_informacao_percentual"] is None
     assert serie[1]["indicadores"]["in_internet"]["percentual_presentes"] is None
     assert serie[2]["indicadores"]["in_internet"]["percentual_presentes"] == 100.0
 
