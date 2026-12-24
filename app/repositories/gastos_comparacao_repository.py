@@ -221,6 +221,10 @@ class GastosComparacaoRepository:
                 raise SourceDataInconsistentError(
                     f"Participação percentual inválida para {codigo}/{conta}."
                 ) from exc
+            if participacao is not None and not participacao.is_finite():
+                raise SourceDataInconsistentError(
+                    f"Participação não finita para {codigo}/{conta}."
+                )
             if conta == "12" and participacao is not None:
                 raise SourceDataInconsistentError("A função 12 não pode possuir participação percentual.")
             if estado != "declarado" and participacao is not None:
@@ -259,5 +263,25 @@ class GastosComparacaoRepository:
                 "Grade DAD16 incompleta para o exercício/estágio solicitado; "
                 f"{len(faltantes)} de {esperadas} chaves ausentes."
             )
+
+        # A participação da subfunção só existe se ela e a Função 12
+        # estiverem declaradas e o total oficial for positivo.
+        for codigo in codigos:
+            total = registros[codigo, "12"]
+            for conta in CONTAS_EDUCACAO:
+                if conta == "12":
+                    continue
+                registro = registros[codigo, conta]
+                aplicavel = (
+                    registro.estado_fonte == "declarado"
+                    and total.estado_fonte == "declarado"
+                    and total.valor_brl is not None
+                    and total.valor_brl > 0
+                )
+                if aplicavel != (registro.participacao_percentual is not None):
+                    raise SourceDataInconsistentError(
+                        "Disponibilidade da participação diverge da subfunção "
+                        f"e do total oficial em {codigo}/{conta}."
+                    )
 
         return DadosComparacao(municipios=municipios, registros=registros)
