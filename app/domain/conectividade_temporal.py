@@ -64,7 +64,8 @@ METRIC_FORMULAS = {
     **{
         key: (
             "Percentual = 100 x escolas com resposta 1 / escolas com resposta válida "
-            "(0 ou 1); NULL e código 9 não informado ficam fora do denominador."
+            "(0 ou 1); NULL e códigos especiais de não informado, quando previstos "
+            "no campo, ficam fora do denominador."
         )
         for key in PRESENCE_KEYS
     },
