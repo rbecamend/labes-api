@@ -264,6 +264,9 @@ def agregar_registros_municipais(
         "quantidade_escolas_elegiveis": quantidade,
         "quantidade_escolas_com_informacao": com_info,
         "quantidade_escolas_sem_dados": quantidade - com_info,
+        "cobertura_informacao_percentual": (
+            round(100 * com_info / quantidade, 2) if quantidade else None
+        ),
         "situacao": (
             "denominador_zero" if quantidade == 0
             else "sem_dados" if com_info == 0
