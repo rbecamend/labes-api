@@ -64,7 +64,8 @@ def fabricar_sessao(sessao):
 
 
 @pytest.mark.asyncio
-async def test_consulta_grade_dad16_e_preenche_chaves_sem_registro(tmp_path, monkeypatch):
+@pytest.mark.parametrize("estagio", ["empenhada", "liquidada", "paga"])
+async def test_consulta_grade_dad16_e_preserva_estados_por_estagio(tmp_path, monkeypatch, estagio):
     codigos = escrever_mapa(tmp_path)
     monkeypatch.setattr(repo, "DOCS", tmp_path)
     repo._ler_municipios_regioes.cache_clear()
@@ -76,7 +77,7 @@ async def test_consulta_grade_dad16_e_preenche_chaves_sem_registro(tmp_path, mon
                 "co_municipio": codigo,
                 "exercicio": 2024,
                 "conta": conta,
-                "estagio": "liquidada",
+                "estagio": estagio,
                 "recorte_contabil": "exceto_intraorcamentarias",
                 "valor_centavos": 123456 if declarado else None,
                 "estado_fonte": "declarado" if declarado else "sem_linha",
@@ -90,7 +91,7 @@ async def test_consulta_grade_dad16_e_preenche_chaves_sem_registro(tmp_path, mon
         fabricar_sessao(sessao), asyncio.Semaphore(1)
     )
 
-    dados = await repositorio.carregar(2024, "liquidada")
+    dados = await repositorio.carregar(2024, estagio)
 
     assert len(dados.municipios) == 22
     assert dados.registros[codigos[0], "12"].valor_brl == Decimal("1234.56")
@@ -102,7 +103,7 @@ async def test_consulta_grade_dad16_e_preenche_chaves_sem_registro(tmp_path, mon
     assert "silver.v_gasto_educacao_estagios" in sql
     parametros = sessao.statement.compile(dialect=postgresql.dialect()).params
     assert 2024 in parametros.values()
-    assert "liquidada" in parametros.values()
+    assert estagio in parametros.values()
     assert "exceto_intraorcamentarias" in parametros.values()
 
 
